@@ -30,6 +30,7 @@ import SponsorRegistration from '../pages/SponsorRegistration'
 import TournamentManagement from '../pages/admin/TournamentManagement'
 import TeamRegistrations from '../pages/admin/TeamRegistrations'
 import Tournament from '../pages/Tournament'
+import ManageTournamentStages from '../pages/admin/ManageTournamentStages'
 
 export default function AppRouter() {
   return (
@@ -87,6 +88,7 @@ export default function AppRouter() {
           <Route path="schedule" element={<ManageSchedule />} />
           <Route path="upcoming-series" element={<ManageUpcomingSeries />} />
           <Route path="points-table" element={<ManagePointsTable />} />
+          <Route path="tournament-stages" element={<ManageTournamentStages />} />
           <Route path="messages" element={<ManageContactMessages />} />
 
           <Route
