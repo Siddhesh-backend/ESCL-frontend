@@ -20,7 +20,7 @@ export default function ManageTournamentStages() {
   const [matches, setMatches] = useState([])
   const [groupName, setGroupName] = useState('')
   const [teamName, setTeamName] = useState('')
-  const [match, setMatch] = useState({ roundName: 'Quarter Final', matchNumber: 1, team1Name: '', team2Name: '', team1Score: '', team2Score: '', winner: '', venue: '' })
+  const [match, setMatch] = useState({ roundName: 'Quarter Final', matchNumber: 1, team1Name: '', team2Name: '', team1Score: '', team2Score: '', winner: '', venue: '', nextMatchId: '', nextMatchSlot: 'TEAM1' })
   const [loading, setLoading] = useState(false)
 
   async function loadBase() {
@@ -104,9 +104,9 @@ export default function ManageTournamentStages() {
   async function addKnockout(e) {
     e.preventDefault()
     try {
-      await tournamentStageService.createKnockoutMatch({ ...match, season, matchNumber: Number(match.matchNumber), team1Score: match.team1Score === '' ? null : Number(match.team1Score), team2Score: match.team2Score === '' ? null : Number(match.team2Score) })
+      await tournamentStageService.createKnockoutMatch({ ...match, season, matchNumber: Number(match.matchNumber), team1Score: match.team1Score === '' ? null : Number(match.team1Score), team2Score: match.team2Score === '' ? null : Number(match.team2Score), nextMatchId: match.nextMatchId === '' ? null : Number(match.nextMatchId) })
       setMatches(await tournamentStageService.getKnockoutMatches(season))
-      setMatch({ roundName: 'Quarter Final', matchNumber: matches.length + 2, team1Name: '', team2Name: '', team1Score: '', team2Score: '', winner: '', venue: '' })
+      setMatch({ roundName: 'Quarter Final', matchNumber: matches.length + 2, team1Name: '', team2Name: '', team1Score: '', team2Score: '', winner: '', venue: '', nextMatchId: '', nextMatchSlot: 'TEAM1' })
       showToast('Knockout match added', 'success')
     } catch (e) { showToast(e.message || 'Could not add match', 'error') }
   }
@@ -160,7 +160,7 @@ export default function ManageTournamentStages() {
           {!teams.length && <p className="py-10 text-center text-sm text-slate-500">{loading?'Loading...':'No teams in this group yet.'}</p>}
         </section>
       </div> : <section className="space-y-5 rounded-2xl border border-[#243B53] bg-[#0B1B30] p-4">
-        <div><h2 className="text-xl font-bold">Knockout fixtures</h2><p className="text-xs text-slate-400">Each saved match is the single source for the match table and bracket view.</p></div>
+        <div><h2 className="text-xl font-bold">Knockout fixtures</h2><p className="text-xs text-slate-400">Each saved match is the single source for the match table and bracket view. Create the next-round match first, then set its ID and winner slot on the earlier match.</p></div>
         <form onSubmit={addKnockout} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <select className={inputClass} value={match.roundName} onChange={e=>setMatch(m=>({...m,roundName:e.target.value}))}>{['Quarter Final','Semi Final','Final'].map(x=><option key={x}>{x}</option>)}</select>
           <input className={inputClass} type="number" min="1" value={match.matchNumber} onChange={e=>setMatch(m=>({...m,matchNumber:e.target.value}))} placeholder="Match #"/>
@@ -170,6 +170,8 @@ export default function ManageTournamentStages() {
           <input className={inputClass} type="number" min="0" value={match.team2Score} onChange={e=>setMatch(m=>({...m,team2Score:e.target.value}))} placeholder="Team 2 score"/>
           <input className={inputClass} value={match.winner} onChange={e=>setMatch(m=>({...m,winner:e.target.value}))} placeholder="Winner (optional)"/>
           <input className={inputClass} value={match.venue} onChange={e=>setMatch(m=>({...m,venue:e.target.value}))} placeholder="Venue"/>
+          <input className={inputClass} type="number" min="1" value={match.nextMatchId} onChange={e=>setMatch(m=>({...m,nextMatchId:e.target.value}))} placeholder="Next match ID (optional)"/>
+          <select className={inputClass} value={match.nextMatchSlot} onChange={e=>setMatch(m=>({...m,nextMatchSlot:e.target.value}))}><option value="TEAM1">Winner advances to Team 1</option><option value="TEAM2">Winner advances to Team 2</option></select>
           <button className={buttonClass}><Plus size={16}/> Add knockout match</button>
         </form>
         <div className="grid gap-4 md:grid-cols-2">{matches.map(m=><article key={m.id} className="rounded-xl border border-[#30445C] bg-[#08182b] p-4"><div className="mb-3 flex justify-between text-xs font-bold uppercase text-orange-300"><span>{m.roundName} · Match {m.matchNumber || '-'}</span><button className="text-red-400" onClick={()=>deleteMatch(m.id)}><Trash2 size={15}/></button></div><div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center"><span className="font-semibold">{m.team1Name || 'TBD'}</span><span className="font-black text-orange-300">{m.team1Score ?? '-'} : {m.team2Score ?? '-'}</span><span className="font-semibold">{m.team2Name || 'TBD'}</span></div><p className="mt-3 text-center text-xs text-slate-400">Winner: {m.winner || 'Pending'} {m.venue ? '· '+m.venue : ''}</p><div className="mt-3 flex gap-2"><input className={inputClass} value={m.winner || ''} placeholder="Set winner" onChange={e=>setMatches(curr=>curr.map(x=>x.id===m.id?{...x,winner:e.target.value}:x))}/><button className={buttonClass} onClick={()=>updateMatch(m,{winner:m.winner})}>Save</button></div></article>)}</div>
