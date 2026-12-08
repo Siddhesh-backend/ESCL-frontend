@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Plus, Trash2, Trophy, RefreshCw, Save } from 'lucide-react'
 import tournamentStageService from '../../services/tournamentStageService'
+import api from '../../services/api'
 import { useToast } from '../../context/ToastContext'
 
 const inputClass = 'w-full rounded-lg border border-[#30445C] bg-[#08182b] px-3 py-2.5 text-sm text-white outline-none focus:border-orange-500'
@@ -9,7 +10,7 @@ const initialSettings = { winPoints: 2, tiePoints: 1, noResultPoints: 1, lossPoi
 
 export default function ManageTournamentStages() {
   const { showToast } = useToast()
-  const [season, setSeason] = useState('ESCL 2026')
+  const [season, setSeason] = useState('')
   const [stage, setStage] = useState('groups')
   const [settings, setSettings] = useState(initialSettings)
   const [groups, setGroups] = useState([])
@@ -39,7 +40,17 @@ export default function ManageTournamentStages() {
     } catch (e) { showToast(e.message || 'Unable to load tournament stages', 'error') }
     finally { setLoading(false) }
   }
-  useEffect(() => { loadBase() }, [season])
+  useEffect(() => {
+    if (!season) {
+      Promise.allSettled([api.get('/points-table'), api.get('/tournament-details')]).then(([points, details]) => {
+        const rows = points.status === 'fulfilled' && Array.isArray(points.value.data) ? points.value.data : []
+        const tournament = details.status === 'fulfilled' ? (Array.isArray(details.value.data) ? details.value.data[0] : details.value.data?.data || details.value.data) : null
+        setSeason(rows[0]?.season || tournament?.tournamentName || 'ESCL 2026')
+      })
+      return
+    }
+    loadBase()
+  }, [season])
   useEffect(() => {
     if (!groupId) { setTeams([]); return }
     Promise.all([tournamentStageService.getTeams(groupId), tournamentStageService.getGroupMatches(groupId)]).then(([t, m]) => { setTeams(t); setGroupMatches(m) }).catch(e => showToast(e.message || 'Unable to load group data', 'error'))
