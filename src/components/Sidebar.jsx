@@ -10,6 +10,7 @@ import {
   Home,
   Medal,
   ClipboardList,
+  GitBranch,
 } from 'lucide-react'
 
 const LINKS = [
@@ -48,6 +49,12 @@ const LINKS = [
     label: 'Tournament Management',
     shortLabel: 'Tournament',
     icon: Medal,
+  },
+  {
+    to: '/admin/tournament-stages',
+    label: 'Group & Knockout Stages',
+    shortLabel: 'Stages',
+    icon: GitBranch,
   },
   {
     to: '/admin/points-table',
