@@ -425,7 +425,7 @@ export default function Tournament() {
                         const teamResponse = await api.get(`/tournament-stages/groups/${nextGroupId}/teams`)
                         if (active) setGroupStandings(getArray(teamResponse.data))
                     } else setGroupStandings([])
-                } else {
+                } else if (selectedStage === 'knockout') {
                     const response = await api.get('/tournament-stages/knockout/matches', { params: { season: stageSeason } })
                     if (active) setKnockoutMatches(getArray(response.data))
                 }
