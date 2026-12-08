@@ -15,6 +15,8 @@ export default function ManageTournamentStages() {
   const [groups, setGroups] = useState([])
   const [groupId, setGroupId] = useState('')
   const [teams, setTeams] = useState([])
+  const [groupMatches, setGroupMatches] = useState([])
+  const [groupMatch, setGroupMatch] = useState({ matchTitle: '', team1Name: '', team2Name: '', team1Runs: '', team2Runs: '', team1Balls: '', team2Balls: '', noResult: false })
   const [matches, setMatches] = useState([])
   const [groupName, setGroupName] = useState('')
   const [teamName, setTeamName] = useState('')
@@ -33,14 +35,14 @@ export default function ManageTournamentStages() {
       setGroups(g); setMatches(k)
       const nextId = groupId && g.some(x => String(x.id) === String(groupId)) ? groupId : String(g[0]?.id || '')
       setGroupId(nextId)
-      if (nextId) setTeams(await tournamentStageService.getTeams(nextId)); else setTeams([])
+      if (nextId) { const [t, m] = await Promise.all([tournamentStageService.getTeams(nextId), tournamentStageService.getGroupMatches(nextId)]); setTeams(t); setGroupMatches(m) } else { setTeams([]); setGroupMatches([]) }
     } catch (e) { showToast(e.message || 'Unable to load tournament stages', 'error') }
     finally { setLoading(false) }
   }
   useEffect(() => { loadBase() }, [season])
   useEffect(() => {
     if (!groupId) { setTeams([]); return }
-    tournamentStageService.getTeams(groupId).then(setTeams).catch(e => showToast(e.message || 'Unable to load teams', 'error'))
+    Promise.all([tournamentStageService.getTeams(groupId), tournamentStageService.getGroupMatches(groupId)]).then(([t, m]) => { setTeams(t); setGroupMatches(m) }).catch(e => showToast(e.message || 'Unable to load group data', 'error'))
   }, [groupId])
 
   async function saveSettings() {
@@ -64,6 +66,33 @@ export default function ManageTournamentStages() {
     try { await tournamentStageService.addTeam(groupId, { teamName: teamName.trim() }); setTeamName(''); setTeams(await tournamentStageService.getTeams(groupId)); showToast('Team added', 'success') }
     catch (e) { showToast(e.message || 'Could not add team', 'error') }
   }
+  async function addGroupMatch(e) {
+    e.preventDefault()
+    if (!groupId) return
+    try {
+      await tournamentStageService.createGroupMatch(groupId, {
+        ...groupMatch,
+        team1Runs: Number(groupMatch.team1Runs || 0),
+        team2Runs: Number(groupMatch.team2Runs || 0),
+        team1Balls: Number(groupMatch.team1Balls || 0),
+        team2Balls: Number(groupMatch.team2Balls || 0),
+      })
+      const [nextTeams, nextMatches] = await Promise.all([tournamentStageService.getTeams(groupId), tournamentStageService.getGroupMatches(groupId)])
+      setTeams(nextTeams); setGroupMatches(nextMatches)
+      setGroupMatch({ matchTitle: '', team1Name: '', team2Name: '', team1Runs: '', team2Runs: '', team1Balls: '', team2Balls: '', noResult: false })
+      showToast('Match saved and group standings recalculated', 'success')
+    } catch (e) { showToast(e.message || 'Could not save group match', 'error') }
+  }
+  async function removeGroupMatch(id) {
+    if (!window.confirm('Delete this group match and recalculate standings?')) return
+    try {
+      await tournamentStageService.deleteGroupMatch(id)
+      const [nextTeams, nextMatches] = await Promise.all([tournamentStageService.getTeams(groupId), tournamentStageService.getGroupMatches(groupId)])
+      setTeams(nextTeams); setGroupMatches(nextMatches)
+      showToast('Match deleted and standings recalculated', 'success')
+    } catch (e) { showToast(e.message || 'Could not delete match', 'error') }
+  }
+
   async function updateStanding(row, field, value) {
     const updated = { ...row, [field]: field === 'teamName' ? value : Number(value), manualOverride: true }
     setTeams(current => current.map(t => t.id === row.id ? updated : t))
@@ -109,8 +138,24 @@ export default function ManageTournamentStages() {
           <div className="border-t border-[#243B53] pt-4"><h3 className="mb-3 font-bold">Custom points rules</h3>{[['winPoints','Win'],['tiePoints','Tie'],['noResultPoints','No Result'],['lossPoints','Loss']].map(([key,label])=><label key={key} className="mb-3 flex items-center justify-between gap-3 text-sm text-slate-300">{label}<input type="number" min="0" className="w-20 rounded-lg border border-[#30445C] bg-[#08182b] px-2 py-1.5 text-right text-white" value={settings[key]} onChange={e=>setSettings(s=>({...s,[key]:e.target.value}))}/></label>)}<button className={buttonClass} onClick={saveSettings}><Save size={15}/> Save rules</button></div>
         </aside>
         <section className="rounded-2xl border border-[#243B53] bg-[#0B1B30] p-4">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-xl font-bold">{groups.find(g=>String(g.id)===String(groupId))?.groupName || 'Select a group'}</h2><p className="text-xs text-slate-400">Edit standings manually; automatic match-based calculation will be connected in the next implementation step.</p></div></div>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-xl font-bold">{groups.find(g=>String(g.id)===String(groupId))?.groupName || 'Select a group'}</h2><p className="text-xs text-slate-400">Standings recalculate from saved match results. Edit Points to apply an Admin override.</p></div></div>
           {groupId && <form onSubmit={addTeam} className="mb-4 flex gap-2"><input className={inputClass} value={teamName} onChange={e=>setTeamName(e.target.value)} placeholder="Team name"/><button className={buttonClass}><Plus size={16}/> Add team</button></form>}
+          {groupId && <div className="mb-5 rounded-xl border border-[#30445C] bg-[#08182b] p-4">
+            <h3 className="mb-3 font-bold">Record group match result</h3>
+            <form onSubmit={addGroupMatch} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <input className={inputClass} value={groupMatch.matchTitle} onChange={e=>setGroupMatch(m=>({...m,matchTitle:e.target.value}))} placeholder="Match title (e.g. Match 1)" required/>
+              <select className={inputClass} value={groupMatch.team1Name} onChange={e=>setGroupMatch(m=>({...m,team1Name:e.target.value}))} required><option value="">Select Team 1</option>{teams.map(t=><option key={t.id} value={t.teamName}>{t.teamName}</option>)}</select>
+              <select className={inputClass} value={groupMatch.team2Name} onChange={e=>setGroupMatch(m=>({...m,team2Name:e.target.value}))} required><option value="">Select Team 2</option>{teams.map(t=><option key={t.id} value={t.teamName}>{t.teamName}</option>)}</select>
+              <input className={inputClass} type="number" min="0" value={groupMatch.team1Runs} onChange={e=>setGroupMatch(m=>({...m,team1Runs:e.target.value}))} placeholder="Team 1 runs"/>
+              <input className={inputClass} type="number" min="0" value={groupMatch.team2Runs} onChange={e=>setGroupMatch(m=>({...m,team2Runs:e.target.value}))} placeholder="Team 2 runs"/>
+              <input className={inputClass} type="number" min="0" value={groupMatch.team1Balls} onChange={e=>setGroupMatch(m=>({...m,team1Balls:e.target.value}))} placeholder="Team 1 balls faced"/>
+              <input className={inputClass} type="number" min="0" value={groupMatch.team2Balls} onChange={e=>setGroupMatch(m=>({...m,team2Balls:e.target.value}))} placeholder="Team 2 balls faced"/>
+              <label className="flex items-center gap-2 text-sm text-slate-300"><input type="checkbox" checked={groupMatch.noResult} onChange={e=>setGroupMatch(m=>({...m,noResult:e.target.checked}))}/> No Result</label>
+              <p className="text-xs text-slate-500 sm:col-span-2 lg:col-span-3">Enter legal balls faced (e.g. 10 overs = 60 balls). NRR uses cumulative runs and balls from completed results.</p>
+              <button className={buttonClass} disabled={teams.length<2}><Plus size={16}/> Save result & recalculate</button>
+            </form>
+            <div className="mt-4 space-y-2">{groupMatches.map(m=><div key={m.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#30445C] p-3 text-sm"><span>{m.matchTitle}: <b>{m.team1Name} {m.noResult?'NR':m.team1Runs+'-'+m.team2Runs} {m.team2Name}</b></span><button className="text-red-400" onClick={()=>removeGroupMatch(m.id)}><Trash2 size={15}/></button></div>)}</div>
+          </div>}
           <div className="overflow-x-auto"><table className="w-full min-w-[850px] text-left text-sm"><thead className="text-xs uppercase text-slate-400"><tr>{['Team','P','W','L','T','NR','NRR','Pts',''].map(x=><th className="p-2" key={x}>{x}</th>)}</tr></thead><tbody>{teams.map(row=><tr key={row.id} className="border-t border-[#243B53]"><td className="p-2"><input className={inputClass} value={row.teamName} onChange={e=>updateStanding(row,'teamName',e.target.value)}/></td>{[['matchesPlayed','P'],['won','W'],['lost','L'],['tie','T'],['noResult','NR'],['netRunRate','NRR'],['points','Pts']].map(([key])=><td className="p-2" key={key}><input className="w-20 rounded-md border border-[#30445C] bg-[#08182b] px-2 py-2 text-white" type="number" step={key==='netRunRate'?'0.001':'1'} value={row[key] ?? 0} onChange={e=>updateStanding(row,key,e.target.value)}/></td>)}<td className="p-2"><button className="text-orange-300" onClick={()=>saveStanding(row)} title="Save manual override"><Save size={16}/></button><button className="ml-2 text-red-400" onClick={async()=>{await tournamentStageService.deleteTeam(row.id);setTeams(await tournamentStageService.getTeams(groupId))}} title="Remove team"><Trash2 size={16}/></button></td></tr>)}</tbody></table></div>
           {!teams.length && <p className="py-10 text-center text-sm text-slate-500">{loading?'Loading...':'No teams in this group yet.'}</p>}
         </section>
