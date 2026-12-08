@@ -52,12 +52,12 @@ export default function ManageTournamentStages() {
     loadBase()
   }, [season])
   useEffect(() => {
-    if (!groupId) { setTeams([]); return }
+    if (!groupId) { setTeams([]); setGroupMatches([]); return }
     Promise.all([tournamentStageService.getTeams(groupId), tournamentStageService.getGroupMatches(groupId)]).then(([t, m]) => { setTeams(t); setGroupMatches(m) }).catch(e => showToast(e.message || 'Unable to load group data', 'error'))
   }, [groupId])
 
   async function saveSettings() {
-    try { await tournamentStageService.saveSettings({ season, ...Object.fromEntries(Object.entries(settings).map(([k,v]) => [k, Number(v)])) }); showToast('Points rules saved', 'success') }
+    try { await tournamentStageService.saveSettings({ season, ...Object.fromEntries(Object.entries(settings).map(([k,v]) => [k, Number(v)])) }); if (groupId) setTeams(await tournamentStageService.getTeams(groupId)); showToast('Points rules saved and standings recalculated', 'success') }
     catch (e) { showToast(e.message || 'Could not save points rules', 'error') }
   }
   async function addGroup(e) {
@@ -109,7 +109,7 @@ export default function ManageTournamentStages() {
     setTeams(current => current.map(t => t.id === row.id ? updated : t))
   }
   async function saveStanding(row) {
-    try { await tournamentStageService.updateTeam(row.id, row); showToast('Standing updated manually', 'success') }
+    try { await tournamentStageService.updateTeam(row.id, row); setTeams(await tournamentStageService.getTeams(groupId)); showToast('Standing updated manually', 'success') }
     catch (e) { showToast(e.message || 'Could not update standing', 'error') }
   }
   async function addKnockout(e) {
