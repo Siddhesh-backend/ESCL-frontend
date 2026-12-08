@@ -105,7 +105,7 @@ export default function ManageTournamentStages() {
   }
 
   async function updateStanding(row, field, value) {
-    const updated = { ...row, [field]: field === 'teamName' ? value : Number(value), manualOverride: true }
+    const updated = { ...row, [field]: field === 'teamName' ? value : Number(value), manualOverride: field === 'points' ? true : row.manualOverride }
     setTeams(current => current.map(t => t.id === row.id ? updated : t))
   }
   async function saveStanding(row) {
