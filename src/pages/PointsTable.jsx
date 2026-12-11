@@ -14,6 +14,7 @@ import useDebounce from '../hooks/useDebounce'
 import Loader from '../components/Loader'
 import EmptyState from '../components/EmptyState'
 import SearchBox from '../components/SearchBox'
+import { usePreferences } from '../context/PreferencesContext'
 
 const HERO_IMAGE = "url('/escl-stadium-hero.png')"
 const SECTION_IMAGE = "url('/escl-stadium-hero%20(1)%20copy.png')"
@@ -52,22 +53,23 @@ function getTournamentId(row) {
 }
 
 function SectionHeading({ eyebrow, title, description }) {
+  const { t } = usePreferences()
   return (
     <div>
       <div className="mb-3 flex items-center gap-2">
         <span className="h-px w-8 bg-orange-500" />
         <span className="font-display text-xs font-bold uppercase tracking-[0.22em] text-orange-400">
-          {eyebrow}
+          {t(eyebrow)}
         </span>
       </div>
 
       <h2 className="font-display text-3xl font-extrabold tracking-wide text-[#F3F0E8] sm:text-4xl">
-        {title}
+        {t(title)}
       </h2>
 
       {description && (
         <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
-          {description}
+          {t(description)}
         </p>
       )}
     </div>
@@ -75,6 +77,7 @@ function SectionHeading({ eyebrow, title, description }) {
 }
 
 function StatCard({ value, label, icon: Icon }) {
+  const { t } = usePreferences()
   return (
     <div className="escl-card flex min-w-[135px] items-center gap-4 rounded-2xl border border-white/10 bg-[#101D2D]/80 px-5 py-4 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-orange-500/40">
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-orange-400/20 bg-orange-500/10 text-orange-400">
@@ -86,7 +89,7 @@ function StatCard({ value, label, icon: Icon }) {
           {value}
         </p>
         <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400">
-          {label}
+          {t(label)}
         </p>
       </div>
     </div>
@@ -130,6 +133,7 @@ function StadiumSection({ children }) {
 }
 
 export default function PointsTable() {
+  const { t } = usePreferences()
   const { data, loading, error } = useFetch(
     () => pointsTableService.getAll(),
     []
@@ -367,20 +371,20 @@ export default function PointsTable() {
 
             {/* STAGE / GROUP FILTERS */}
             <div className="flex flex-col gap-2">
-              <label htmlFor="stageSelect" className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Points Table</label>
+              <label htmlFor="stageSelect" className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">{t('Points Table')}</label>
               <div className="relative">
                 <select id="stageSelect" value={selectedStage} onChange={(event) => { setSelectedStage(event.target.value); setSortKey('position'); setSortDir('asc') }} className="w-full appearance-none rounded-xl border border-white/10 bg-[#101F31] px-4 py-3 text-sm font-semibold text-[#F3F0E8] outline-none transition hover:border-orange-400/40 focus:border-orange-400">
-                  <option value="GROUP">Group Stage</option>
-                  <option value="KNOCKOUT">Knockout</option>
+                  <option value="GROUP">{t('Group Stage')}</option>
+                  <option value="KNOCKOUT">{t('Knockout')}</option>
                 </select>
                 <ChevronDown size={16} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-400" />
               </div>
             </div>
             {selectedStage === 'GROUP' && (
               <div className="flex flex-col gap-2">
-                <label htmlFor="groupSelect" className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Select Group</label>
+                <label htmlFor="groupSelect" className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">{t('Select Group')}</label>
                 <select id="groupSelect" value={activeGroupName} onChange={(event) => setSelectedGroupName(event.target.value)} disabled={!groupNames.length} className="w-full rounded-xl border border-white/10 bg-[#101F31] px-4 py-3 text-sm font-semibold text-[#F3F0E8] outline-none transition hover:border-orange-400/40 focus:border-orange-400 disabled:opacity-50">
-                  {groupNames.length ? groupNames.map((name) => <option key={name} value={name}>{name}</option>) : <option value="">No groups available</option>}
+                  {groupNames.length ? groupNames.map((name) => <option key={name} value={name}>{name}</option>) : <option value="">{t('No groups available')}</option>}
                 </select>
               </div>
             )}
