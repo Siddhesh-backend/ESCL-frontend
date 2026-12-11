@@ -352,7 +352,24 @@ const MARATHI_TRANSLATIONS = {
   "Reset Form": "फॉर्म रीसेट करा",
   "Submitting Enquiry...": "चौकशी सबमिट होत आहे...",
   "Submit Sponsorship Enquiry": "प्रायोजकत्व चौकशी सबमिट करा",
-  "Building Partnerships Through Cricket": "क्रिकेटद्वारे भागीदारी घडवणे"
+  "Building Partnerships Through Cricket": "क्रिकेटद्वारे भागीदारी घडवणे",
+  "Title Sponsor": "मुख्य प्रायोजक",
+  "Primary brand visibility across the tournament": "संपूर्ण स्पर्धेत ब्रँडला प्रमुख प्रसिद्धी",
+  "Associate Sponsor": "सहयोगी प्रायोजक",
+  "Brand presence alongside the main sponsor": "मुख्य प्रायोजकासोबत ब्रँडची उपस्थिती",
+  "Supporting Sponsor": "सहाय्यक प्रायोजक",
+  "Support the tournament and its activities": "स्पर्धा आणि उपक्रमांना पाठिंबा द्या",
+  "Team Sponsor": "संघ प्रायोजक",
+  "Support an individual participating team": "सहभागी संघाला पाठिंबा द्या",
+  "Prize Sponsor": "बक्षीस प्रायोजक",
+  "Sponsor awards, trophies or player prizes": "पुरस्कार, ट्रॉफी किंवा खेळाडूंच्या बक्षिसांसाठी प्रायोजकत्व द्या",
+  "In-kind Partner": "वस्तुरूप भागीदार",
+  "Provide products, services or equipment": "उत्पादने, सेवा किंवा उपकरणे उपलब्ध करा",
+  "Tournament banners": "स्पर्धेचे बॅनर",
+  "Social media promotion": "सोशल मीडिया प्रसिद्धी",
+  "Team jerseys": "संघाच्या जर्सी",
+  "Stall / Booth": "स्टॉल / बूथ",
+  "Digital branding": "डिजिटल ब्रँडिंग"
 }
 
 export default MARATHI_TRANSLATIONS
