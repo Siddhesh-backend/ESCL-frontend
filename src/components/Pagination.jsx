@@ -1,7 +1,9 @@
 
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { usePreferences } from '../context/PreferencesContext'
 
 export default function Pagination({ page, totalPages, onChange }) {
+  const { t } = usePreferences()
   if (totalPages <= 1) return null
 
   const buttonClass =
@@ -9,7 +11,7 @@ export default function Pagination({ page, totalPages, onChange }) {
 
   return (
     <nav
-      aria-label="Pagination"
+      aria-label={t("Pagination")}
       className="flex flex-wrap items-center justify-center gap-3 pt-6"
     >
       <button
@@ -17,14 +19,14 @@ export default function Pagination({ page, totalPages, onChange }) {
         onClick={() => onChange(page - 1)}
         disabled={page <= 1}
         className={buttonClass}
-        aria-label="Previous page"
+        aria-label={t("Previous page")}
       >
         <ChevronLeft size={18} />
       </button>
 
       <span className="rounded-xl border border-[#243B53] bg-[#0B1B30] px-4 py-2.5 text-sm font-medium text-slate-300">
-        Page <span className="font-bold text-orange-400">{page}</span>
-        <span className="mx-2 text-slate-600">of</span>
+        {t('Page')} <span className="font-bold text-orange-400">{page}</span>
+        <span className="mx-2 text-slate-600">{t('of')}</span>
         <span className="font-bold text-white">{totalPages}</span>
       </span>
 
@@ -33,7 +35,7 @@ export default function Pagination({ page, totalPages, onChange }) {
         onClick={() => onChange(page + 1)}
         disabled={page >= totalPages}
         className={buttonClass}
-        aria-label="Next page"
+        aria-label={t("Next page")}
       >
         <ChevronRight size={18} />
       </button>
