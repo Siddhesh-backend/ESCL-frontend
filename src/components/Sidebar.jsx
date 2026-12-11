@@ -1,5 +1,6 @@
 
 import { NavLink } from 'react-router-dom'
+import { usePreferences } from '../context/PreferencesContext'
 import {
   LayoutDashboard,
   Users,
@@ -64,6 +65,8 @@ const LINKS = [
 ]
 
 export default function Sidebar() {
+  const { t } = usePreferences()
+  const translate = (label) => ({ Dashboard: t('Dashboard', 'डॅशबोर्ड'), 'Manage Players': t('Manage Players', 'खेळाडू व्यवस्थापन'), 'Team Registrations': t('Team Registrations', 'संघ नोंदणी'), 'Manage Schedule': t('Manage Schedule', 'वेळापत्रक व्यवस्थापन'), 'Manage Series': t('Manage Series', 'मालिका व्यवस्थापन'), 'Tournament Management': t('Tournament Management', 'स्पर्धा व्यवस्थापन'), 'Manage Points Table': t('Manage Points Table', 'गुणतालिका व्यवस्थापन'), 'Manage Messages': t('Manage Messages', 'संदेश व्यवस्थापन') }[label] || label)
   const linkClass = ({ isActive }) =>
     `focus-ring flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${isActive
       ? 'bg-orange-500 text-white'
@@ -80,7 +83,7 @@ export default function Sidebar() {
           </span>
 
           <span className="font-display text-lg font-bold">
-            ESCL Admin
+            {t('ESCL Admin', 'ESCL प्रशासन')}
           </span>
         </div>
 
@@ -90,7 +93,7 @@ export default function Sidebar() {
         >
           <NavLink to="/" end className={linkClass}>
             <Home size={18} />
-            Visit Home page
+            {t('Visit Home page', 'मुख्यपृष्ठाला भेट द्या')}
           </NavLink>
 
           <div className="my-2 border-t border-white/10" />
@@ -102,7 +105,7 @@ export default function Sidebar() {
               className={linkClass}
             >
               <Icon size={18} />
-              <span>{label}</span>
+              <span>{translate(label)}</span>
             </NavLink>
           ))}
         </nav>
