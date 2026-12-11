@@ -201,6 +201,8 @@ export default function Home() {
   const [points, setPoints] = useState([])
   const [loading, setLoading] = useState(true)
   const [showAnnouncement, setShowAnnouncement] = useState(true)
+  const [selectedPointsStage, setSelectedPointsStage] = useState('GROUP')
+  const [selectedPointsGroup, setSelectedPointsGroup] = useState('')
 
   useEffect(() => {
     let active = true
@@ -229,7 +231,7 @@ export default function Home() {
       setPoints(
         pointsResult.status === 'fulfilled' &&
           Array.isArray(pointsResult.value)
-          ? pointsResult.value.slice(0, 5)
+          ? pointsResult.value
           : [],
       )
 
@@ -240,6 +242,17 @@ export default function Home() {
       active = false
     }
   }, [])
+
+  const homeGroupNames = [...new Set(points
+    .filter((row) => row.tableType === 'GROUP' && row.groupName)
+    .map((row) => row.groupName))].sort()
+  const activeHomeGroup = homeGroupNames.includes(selectedPointsGroup)
+    ? selectedPointsGroup
+    : (homeGroupNames[0] || '')
+  const visibleHomePoints = points
+    .filter((row) => row.tableType === selectedPointsStage)
+    .filter((row) => selectedPointsStage !== 'GROUP' || row.groupName === activeHomeGroup)
+    .sort((a, b) => Number(a.position || 0) - Number(b.position || 0))
 
   const stats = [
     { label: 'Teams Competing', value: '24', icon: ShieldCheck },
@@ -714,10 +727,27 @@ export default function Home() {
                 />
               </Reveal>
 
-              {points.length === 0 ? (
+              <div className="mb-5 grid max-w-2xl gap-4 sm:grid-cols-2">
+                <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-300/70">
+                  Select Points Table
+                  <select value={selectedPointsStage} onChange={(event) => setSelectedPointsStage(event.target.value)} className="rounded-xl border border-white/10 bg-[#0b2038] px-4 py-3 text-sm font-semibold normal-case tracking-normal text-white outline-none focus:border-orange-400">
+                    <option value="GROUP">Group Stage</option>
+                    <option value="KNOCKOUT">Knockout</option>
+                  </select>
+                </label>
+                {selectedPointsStage === 'GROUP' && (
+                  <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-300/70">
+                    Select Group
+                    <select value={activeHomeGroup} onChange={(event) => setSelectedPointsGroup(event.target.value)} disabled={!homeGroupNames.length} className="rounded-xl border border-white/10 bg-[#0b2038] px-4 py-3 text-sm font-semibold normal-case tracking-normal text-white outline-none focus:border-orange-400 disabled:opacity-50">
+                      {homeGroupNames.length ? homeGroupNames.map((name) => <option key={name} value={name}>{name}</option>) : <option value="">No groups available</option>}
+                    </select>
+                  </label>
+                )}
+              </div>
+              {visibleHomePoints.length === 0 ? (
                 <EmptyState
                   icon={Trophy}
-                  message="The points table will appear when standings are available."
+                  message={selectedPointsStage === 'GROUP' ? 'No standings available for this group yet.' : 'Knockout standings will appear here once published.'}
                 />
               ) : (
                 <Reveal>
@@ -762,7 +792,7 @@ export default function Home() {
                         </thead>
 
                         <tbody className="divide-y divide-white/[0.07]">
-                          {points.map((row, index) => (
+                          {visibleHomePoints.map((row, index) => (
                             <tr
                               key={row.id ?? index}
                               className="transition-colors duration-300 hover:bg-orange-500/[0.07]"
