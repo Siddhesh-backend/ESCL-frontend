@@ -1078,3 +1078,11 @@ html[data-theme="light"] section:has(> .escl-hero-background) [class*="text-[#f1
 html[data-theme="light"] section:has(> .escl-section-background) [class*="text-[#f1eee7"] {
   color: #f5f1e8 !important;
 }
+
+/* Preserve white foreground on orange and branded gradient actions */
+html[data-theme="light"] [class*="bg-orange-500"][class*="text-white"],
+html[data-theme="light"] [class*="bg-orange-600"][class*="text-white"],
+html[data-theme="light"] [class*="bg-gradient-to-br"][class*="text-white"],
+html[data-theme="light"] [class*="bg-gradient-to-r"][class*="text-white"] {
+  color: #ffffff !important;
+}
