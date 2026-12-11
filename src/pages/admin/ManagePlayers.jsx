@@ -486,7 +486,7 @@ export default function ManagePlayers() {
             </p>
 
             <p className="mt-3 inline-flex rounded-full border border-orange-400/20 bg-orange-500/10 px-3 py-1.5 text-xs font-semibold text-orange-300">
-              Total Players: {invitedPlayers.length + teamPlayers.length}
+              {t('Total Players:')} {invitedPlayers.length + teamPlayers.length}
             </p>
           </div>
 
@@ -608,7 +608,7 @@ export default function ManagePlayers() {
                 <>
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                     <p className="text-sm text-slate-400">
-                      Showing {filteredInvitedPlayers.length} of {invitedPlayers.length} invited players
+                      {t('Showing')} {filteredInvitedPlayers.length} {t('of')} {invitedPlayers.length} {t('invited players')}
                     </p>
                   </div>
 
@@ -687,7 +687,7 @@ export default function ManagePlayers() {
                     className="mt-3 flex items-center gap-2 text-sm font-semibold text-orange-400 hover:text-orange-300"
                   >
                     <RefreshCw size={15} />
-                    Retry
+                    {t('Retry')}
                   </button>
                 </div>
               )}
@@ -695,7 +695,7 @@ export default function ManagePlayers() {
               {!teamsLoading && !teamsError && (
                 <>
                   <p className="mb-3 text-sm text-slate-400">
-                    Showing {filteredTeamPlayers.length} of {teamPlayers.length} team players
+                    {t('Showing')} {filteredTeamPlayers.length} {t('of')} {teamPlayers.length} {t('team players')}
                   </p>
 
                   {filteredTeamPlayers.length === 0 ? (
