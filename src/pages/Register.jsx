@@ -107,11 +107,11 @@ export default function Register() {
           </span>
 
           <p className="mb-2 text-xs font-bold uppercase tracking-[0.28em] text-orange-400">
-            Engineering Students Cricket League
+            {t('Engineering Students Cricket League')}
           </p>
 
           <h1 className="font-display text-3xl font-black tracking-tight text-white sm:text-4xl md:text-5xl">
-            Player <span className="text-orange-400">Registration</span>
+            {t('Player')} <span className="text-orange-400">{t('Registration')}</span>
           </h1>
 
           <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-300 sm:text-base">
@@ -157,7 +157,7 @@ export default function Register() {
 
             <div className="flex w-fit items-center gap-2 rounded-full border border-orange-400/25 bg-orange-500/15 px-3 py-2 text-xs font-semibold text-orange-300">
               <ShieldCheck size={15} />
-              Player Registration
+              {t('Player Registration')}
             </div>
           </div>
 
