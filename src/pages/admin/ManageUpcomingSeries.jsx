@@ -169,7 +169,7 @@ export default function ManageUpcomingSeries() {
             onClick={() => openEdit(row)}
             className="rounded-lg p-2 text-sky-400 transition hover:bg-sky-400/10 hover:text-sky-300"
             aria-label={`Edit ${row.seriesName}`}
-            title="Edit Series"
+            title={t("Edit Series")}
           >
             <Pencil size={16} />
           </button>
@@ -179,7 +179,7 @@ export default function ManageUpcomingSeries() {
             onClick={() => setDeleteTarget(row)}
             className="rounded-lg p-2 text-red-400 transition hover:bg-red-500/10 hover:text-red-300"
             aria-label={`Delete ${row.seriesName}`}
-            title="Delete Series"
+            title={t("Delete Series")}
           >
             <Trash2 size={16} />
           </button>
@@ -335,7 +335,7 @@ export default function ManageUpcomingSeries() {
         <Modal
           open={!!deleteTarget}
           onClose={() => setDeleteTarget(null)}
-          title="Delete Series"
+          title={t("Delete Series")}
           footer={
             <>
               <Button
