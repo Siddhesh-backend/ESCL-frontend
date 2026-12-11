@@ -94,7 +94,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-5 lg:gap-7 md:flex">
+          <nav className="hidden items-center gap-5 lg:gap-7 lg:flex">
             {NAV_LINKS.map((link) => (
               <NavLink
                 key={link.to}
@@ -108,7 +108,7 @@ export default function Navbar() {
           </nav>
 
           {/* Desktop Authentication Actions */}
-          <div className="hidden items-center gap-2.5 md:flex">
+          <div className="hidden items-center gap-2.5 lg:flex">
             <PreferencesControl compact />
             {isAuthenticated ? (
               <>
@@ -178,7 +178,7 @@ export default function Navbar() {
               border border-white/10 bg-white/[0.05] text-white
               transition-all duration-200
               hover:border-orange-400/40 hover:bg-orange-500/10
-              md:hidden
+              lg:hidden
             "
             onClick={() => setOpen((value) => !value)}
             aria-label={open ? t('Close navigation menu', 'नेव्हिगेशन मेनू बंद करा') : t('Open navigation menu', 'नेव्हिगेशन मेनू उघडा')}
@@ -196,7 +196,7 @@ export default function Navbar() {
             className="
               border-t border-white/10 bg-[#0b1d35]
               px-4 pb-5 shadow-[0_15px_35px_rgba(0,0,0,0.3)]
-              md:hidden
+              lg:hidden
             "
           >
             <nav className="mx-auto flex max-w-7xl flex-col gap-1.5 pt-3">
@@ -296,7 +296,7 @@ export default function Navbar() {
           bg-[#0b1d35]/95
           shadow-[0_-4px_25px_rgba(0,0,0,0.3)]
           backdrop-blur-xl
-          md:hidden
+          lg:hidden
         "
       >
         <div className="mx-auto grid w-full max-w-lg grid-cols-5">
