@@ -120,7 +120,7 @@ export default function About() {
                 <div className="mb-4 h-1 w-12 rounded-full bg-orange-500" />
 
                 <h3 className="font-display text-lg font-semibold text-white">
-                  {organizer.name}
+                  {t(organizer.name)}
                 </h3>
 
                 <p className="mt-2 text-sm text-slate-400">
@@ -146,7 +146,7 @@ export default function About() {
           </div>
 
           <p className="text-sm text-slate-400">
-            Explore cricket highlights, celebrations and tournament videos.
+            {t('Explore cricket highlights, celebrations and tournament videos.')}
           </p>
         </div>
 
@@ -171,7 +171,7 @@ export default function About() {
               <div className="p-4">
                 <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-orange-400">
                   <PlayCircle size={14} />
-                  Cricket Video
+                  {t('Cricket Video')}
                 </div>
 
                 <h3 className="text-sm font-semibold leading-6 text-slate-200">
