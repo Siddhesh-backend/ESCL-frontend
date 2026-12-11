@@ -124,7 +124,7 @@ function SeriesCard({ series, index, onDetails }) {
 
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
-              {t('Official {t('Tournament')}')}
+              {t('Official Tournament')}
             </p>
             <p className="mt-1 text-xs font-semibold text-slate-200">
               {t('ESCL Championship')}
@@ -181,7 +181,7 @@ function SeriesCard({ series, index, onDetails }) {
           </p>
 
           <p className="mt-1 text-xs leading-5 text-slate-400">
-            {t('Official {t('ESCL Series')}')}
+            {t('Official ESCL Series')}
           </p>
         </div>
       </div>
@@ -192,7 +192,7 @@ function SeriesCard({ series, index, onDetails }) {
           onClick={() => onDetails(series)}
           className="group/button flex w-full items-center justify-between gap-3 rounded-xl border border-orange-500/30 bg-orange-500/10 px-4 py-3 text-sm font-bold text-orange-300 transition duration-200 hover:border-orange-400 hover:bg-orange-500 hover:text-[#07111F]"
         >
-          <span>{t('{t('Explore Series')} Details')}</span>
+          <span>{t('Explore Series Details')}</span>
           <ArrowRight
             size={17}
             className="transition-transform duration-200 group-hover/button:translate-x-1"
@@ -242,7 +242,7 @@ function SeriesDetailsModal({ series, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="{t('Close series details')}"
+            aria-label={t('Close series details')}
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:border-orange-400/40 hover:bg-orange-500/10 hover:text-orange-400"
           >
             <X size={20} />
@@ -369,9 +369,7 @@ export default function UpcomingSeries() {
 
 
             <p className="escl-rise mt-6 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base sm:leading-8 lg:text-lg">
-              Every championship has a beginning. Explore the upcoming ESCL
-              series, discover key dates, and get ready for the next chapter
-              of cricket action.
+              {t('Every championship has a beginning. Explore the upcoming ESCL series, discover key dates, and get ready for the next chapter of cricket action.')}
             </p>
 
             <div className="escl-rise mt-8 flex flex-wrap items-center gap-3">
@@ -379,7 +377,7 @@ export default function UpcomingSeries() {
                 href="#upcoming-series-list"
                 className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-extrabold text-[#07111F] shadow-lg shadow-orange-950/30 transition duration-200 hover:-translate-y-0.5 hover:bg-orange-400"
               >
-                Explore Series
+                {t('Explore Series')}
                 <ArrowRight size={17} />
               </a>
 
@@ -400,7 +398,7 @@ export default function UpcomingSeries() {
               />
 
               <StatCard
-                label="{t('Tournament')}"
+                label="Tournament"
                 value="ESCL"
                 icon={ShieldCheck}
               />
@@ -422,7 +420,7 @@ export default function UpcomingSeries() {
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <SectionHeading
               eyebrow="The Road Ahead"
-              title="{t('All Upcoming Series')}"
+              title="All Upcoming Series"
               description="Stay connected with the next ESCL series and keep track of the important dates."
             />
 
@@ -441,7 +439,7 @@ export default function UpcomingSeries() {
           {!loading && error && (
             <div className="rounded-2xl border border-red-400/20 bg-[#111B29]/90 p-5">
               <EmptyState
-                title="{t('Couldn\'t load series')}"
+                title="Couldn't load series"
                 description={error}
               />
             </div>
@@ -451,7 +449,7 @@ export default function UpcomingSeries() {
             <div className="rounded-2xl border border-white/10 bg-[#0C1929]/80 px-4 py-10">
               <EmptyState
                 icon={Trophy}
-                title="{t('No upcoming series')}"
+                title="No upcoming series"
                 description="Check back soon for announcements."
               />
             </div>
@@ -461,16 +459,16 @@ export default function UpcomingSeries() {
             <>
               <div className="mb-6 flex items-center justify-between gap-3">
                 <p className="text-sm text-slate-400">
-                  Showing{' '}
+                  {t('Showing')}{' '}
                   <span className="font-bold text-[#F3F0E8]">
                     {seriesList.length}
                   </span>{' '}
-                  {seriesList.length === 1 ? 'series' : 'series'}
+                  {t('series')}
                 </p>
 
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
                   <span className="h-2 w-2 rounded-full bg-orange-500 shadow-[0_0_10px_rgba(249,115,22,0.7)]" />
-                  ESCL Series
+                  {t('ESCL Series')}
                 </div>
               </div>
 
@@ -505,8 +503,7 @@ export default function UpcomingSeries() {
                 </h3>
 
                 <p className="mt-2 text-sm leading-6 text-slate-400">
-                  Check the match schedule and stay up to date with ESCL
-                  cricket action.
+                  {t('Check the match schedule and stay up to date with ESCL cricket action.')}
                 </p>
               </div>
 
