@@ -552,7 +552,16 @@ const MARATHI_TRANSLATIONS = {
   "Entry fee must be a whole number.": "प्रवेश शुल्क पूर्णांक असणे आवश्यक आहे.",
   "Unable to load team registrations.": "संघ नोंदणी लोड करता आली नाही.",
   "Unable to load entry fee settings. Check backend API.": "प्रवेश शुल्क सेटिंग्ज लोड करता आल्या नाहीत. Backend API तपासा.",
-  "Unable to update entry fee. Please try again.": "प्रवेश शुल्क अपडेट करता आले नाही. पुन्हा प्रयत्न करा."
+  "Unable to update entry fee. Please try again.": "प्रवेश शुल्क अपडेट करता आले नाही. पुन्हा प्रयत्न करा.",
+  "Set Pending": "प्रलंबित ठेवा",
+  "Verify Payment": "पेमेंट पडताळा",
+  "Reject Payment": "पेमेंट नाकारा",
+  "Approve Team": "संघ मंजूर करा",
+  "Reject Team": "संघ नाकारा",
+  "PENDING": "प्रलंबित",
+  "APPROVED": "मंजूर",
+  "REJECTED": "नाकारले",
+  "VERIFIED": "पडताळले"
 }
 
 export default MARATHI_TRANSLATIONS
