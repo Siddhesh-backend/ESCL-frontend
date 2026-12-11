@@ -414,7 +414,7 @@ export default function Home() {
                   </p>
 
                   <h2 className="mt-2 font-display text-2xl font-black sm:text-3xl">
-                    Season 06
+                    {t('Season')} 06
                   </h2>
                 </div>
 
@@ -481,7 +481,7 @@ export default function Home() {
 
                   <Link
                     to="/team-registration"
-                    aria-label="Go to team registration"
+                    aria-label={t("Go to team registration")}
                     className="rounded-lg bg-orange-500 p-2 text-white transition hover:bg-orange-400"
                   >
                     <ArrowRight size={17} />
@@ -490,7 +490,7 @@ export default function Home() {
                   <button
                     type="button"
                     onClick={() => setShowAnnouncement(false)}
-                    aria-label="Dismiss announcement"
+                    aria-label={t("Dismiss announcement")}
                     className="self-start rounded-lg p-1 text-white/45 transition hover:bg-white/10 hover:text-white"
                   >
                     <X size={15} />
@@ -545,7 +545,7 @@ export default function Home() {
                             </span>
 
                             <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white/55">
-                              Series {String(index + 1).padStart(2, '0')}
+                              {t('Series')} {String(index + 1).padStart(2, '0')}
                             </span>
                           </div>
 
