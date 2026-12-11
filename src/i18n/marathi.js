@@ -450,7 +450,12 @@ const MARATHI_TRANSLATIONS = {
   "Player registration preview.": "खेळाडू नोंदणी पूर्वावलोकन.",
   "Please make sure your details are correct before submitting. Your account will be created using the information provided.": "सबमिट करण्यापूर्वी तुमची माहिती अचूक असल्याची खात्री करा. दिलेल्या माहितीनुसार तुमचे खाते तयार केले जाईल.",
   "Registration Currently Unavailable": "नोंदणी सध्या उपलब्ध नाही",
-  "Registration is available only to invited participants.": "नोंदणी फक्त आमंत्रित सहभागींसाठी उपलब्ध आहे."
+  "Registration is available only to invited participants.": "नोंदणी फक्त आमंत्रित सहभागींसाठी उपलब्ध आहे.",
+  "Email Address": "ईमेल पत्ता",
+  "Password": "पासवर्ड",
+  "Enter your password": "तुमचा पासवर्ड टाका",
+  "Registration": "नोंदणी",
+  "Full table": "संपूर्ण गुणतालिका"
 }
 
 export default MARATHI_TRANSLATIONS
