@@ -29,7 +29,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const { user, isAuthenticated, logout } = useAuth()
   const { t } = usePreferences()
-  const translate = (label) => ({ Home: t('Home', 'मुख्यपृष्ठ'), Schedule: t('Schedule', 'सामन्यांचे वेळापत्रक'), 'Upcoming Series': t('Upcoming Series', 'आगामी मालिका'), 'Points Table': t('Points Table', 'गुणतालिका'), Contact: t('Contact', 'संपर्क'), Tournament: t('Tournament', 'स्पर्धा') }[label] || label)
+  const translate = (label) => ({ Home: t('Home', 'मुख्यपृष्ठ'), Schedule: t('Schedule', 'सामन्यांचे वेळापत्रक'), 'Upcoming Series': t('Upcoming Series', 'आगामी मालिका'), 'Points Table': t('Points Table', 'गुणतालिका'), Contact: t('Contact', 'संपर्क'), Tournament: t('Tournament', 'स्पर्धा'), Points: t('Points', 'गुण'), Dashboard: t('Dashboard', 'डॅशबोर्ड') }[label] || label)
 
   const isAdmin = user?.role === 'ADMIN'
 
@@ -179,7 +179,7 @@ export default function Navbar() {
               md:hidden
             "
             onClick={() => setOpen((value) => !value)}
-            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={open ? t('Close navigation menu', 'नेव्हिगेशन मेनू बंद करा') : t('Open navigation menu', 'नेव्हिगेशन मेनू उघडा')}
             aria-expanded={open}
             aria-controls="mobile-navigation-menu"
           >
