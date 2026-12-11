@@ -592,7 +592,12 @@ const MARATHI_TRANSLATIONS = {
   "Selected Tournament": "निवडलेली स्पर्धा",
   "Points Standings": "गुणतालिका",
   "Select a column heading to sort": "क्रमवारी लावण्यासाठी स्तंभाच्या शीर्षकावर क्लिक करा",
-  "Standings are displayed using the tournament and team data returned by the backend.": "Backend कडून मिळालेल्या स्पर्धा आणि संघांच्या माहितीवर आधारित गुणतालिका दाखवली आहे."
+  "Standings are displayed using the tournament and team data returned by the backend.": "Backend कडून मिळालेल्या स्पर्धा आणि संघांच्या माहितीवर आधारित गुणतालिका दाखवली आहे.",
+  "Tournament Operations": "स्पर्धा संचालन",
+  "Campus Sports Council": "कॅम्पस स्पोर्ट्स कौन्सिल",
+  "Governance & Compliance": "प्रशासन आणि नियमपालन",
+  "ESCL Media Desk": "ESCL मीडिया विभाग",
+  "Broadcast & Press": "प्रसारण आणि प्रसिद्धी"
 }
 
 export default MARATHI_TRANSLATIONS
