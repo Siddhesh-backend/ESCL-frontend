@@ -455,7 +455,19 @@ const MARATHI_TRANSLATIONS = {
   "Password": "पासवर्ड",
   "Enter your password": "तुमचा पासवर्ड टाका",
   "Registration": "नोंदणी",
-  "Full table": "संपूर्ण गुणतालिका"
+  "Full table": "संपूर्ण गुणतालिका",
+  "Roster": "खेळाडू यादी",
+  "About Us": "आमच्याविषयी",
+  "The Engineering Sports Championship League is a season-long cricket tournament that brings engineering campuses together under one professionally run competition.": "इंजिनिअरिंग स्पोर्ट्स चॅम्पियनशिप लीग ही संपूर्ण हंगाम चालणारी क्रिकेट स्पर्धा आहे जी अभियांत्रिकी महाविद्यालयांना एका व्यावसायिक व्यवस्थापनाखाली एकत्र आणते.",
+  "Our Mission": "आमचे ध्येय",
+  "To give every engineering campus access to a structured, fairly officiated cricket league that rewards consistent performance across a full season.": "प्रत्येक अभियांत्रिकी महाविद्यालयाला सुव्यवस्थित आणि निष्पक्ष क्रिकेट लीग उपलब्ध करून देणे, जिथे संपूर्ण हंगामातील सातत्यपूर्ण कामगिरीला महत्त्व दिले जाते.",
+  "Our Vision": "आमची दृष्टी",
+  "To become the benchmark inter-college cricket league, known for transparent standings, reliable scheduling and a genuinely competitive points race.": "पारदर्शक गुणतालिका, विश्वासार्ह वेळापत्रक आणि खऱ्या अर्थाने स्पर्धात्मक गुणांच्या शर्यतीसाठी ओळखली जाणारी आंतरमहाविद्यालयीन क्रिकेट लीग बनणे.",
+  "Organizers": "आयोजक",
+  "The teams and groups supporting ESCL operations.": "ESCL च्या कामकाजाला पाठिंबा देणारे संघ आणि गट.",
+  "ESCL Cricket Videos": "ESCL क्रिकेट व्हिडिओ",
+  "Explore cricket highlights, celebrations and tournament videos.": "क्रिकेट हायलाइट्स, सेलिब्रेशन आणि स्पर्धेचे व्हिडिओ पाहा.",
+  "Cricket Video": "क्रिकेट व्हिडिओ"
 }
 
 export default MARATHI_TRANSLATIONS
