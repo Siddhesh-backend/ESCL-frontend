@@ -369,7 +369,27 @@ const MARATHI_TRANSLATIONS = {
   "Social media promotion": "सोशल मीडिया प्रसिद्धी",
   "Team jerseys": "संघाच्या जर्सी",
   "Stall / Booth": "स्टॉल / बूथ",
-  "Digital branding": "डिजिटल ब्रँडिंग"
+  "Digital branding": "डिजिटल ब्रँडिंग",
+  "Required": "आवश्यक",
+  "Match updated": "सामना अपडेट केला",
+  "Match created": "सामना तयार केला",
+  "Match deleted": "सामना हटवला",
+  "Save failed": "सेव्ह करता आले नाही",
+  "Delete failed": "हटवता आले नाही",
+  "No records found.": "नोंदी आढळल्या नाहीत.",
+  "Create, edit and manage match fixtures.": "सामन्यांचे वेळापत्रक तयार करा, संपादित करा आणि व्यवस्थापित करा.",
+  "Try changing your search or status filter.": "शोध किंवा स्थिती फिल्टर बदलून पाहा.",
+  "Add your first fixture to get started.": "सुरुवात करण्यासाठी पहिला सामना जोडा.",
+  "Save Changes": "बदल जतन करा",
+  "Create Match": "सामना तयार करा",
+  "Match Status": "सामन्याची स्थिती",
+  "Are you sure you want to delete": "तुम्हाला खरोखर हटवायचे आहे का",
+  "? This action cannot be undone.": "? ही कृती पूर्ववत करता येणार नाही.",
+  "UPCOMING": "आगामी",
+  "SCHEDULED": "नियोजित",
+  "COMPLETED": "पूर्ण",
+  "LIVE": "थेट",
+  "CANCELLED": "रद्द"
 }
 
 export default MARATHI_TRANSLATIONS
