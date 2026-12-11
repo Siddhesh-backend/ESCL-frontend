@@ -978,3 +978,42 @@ html[data-theme="light"] .escl-preferences-dock button:hover {
     transition: none !important;
   }
 }
+
+/* Navigation-integrated preference controls */
+.escl-preferences-control {
+  flex-shrink: 0;
+}
+.escl-preferences-control > div,
+.escl-preferences-control > button {
+  min-height: 38px;
+  border-color: rgb(148 163 184 / 24%);
+  border-radius: 11px;
+  background: rgb(255 255 255 / 5%);
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.escl-preferences-control > button:hover {
+  transform: translateY(-1px);
+  border-color: rgb(249 115 22 / 65%);
+}
+.escl-preferences-control select {
+  min-height: 34px;
+  color: inherit;
+  outline: none;
+}
+.escl-admin-toolbar {
+  min-height: 62px;
+}
+html[data-theme="light"] .escl-preferences-control > div,
+html[data-theme="light"] .escl-preferences-control > button {
+  border-color: #d7e0eb;
+  background: #f8fafc;
+  color: #172033;
+}
+html[data-theme="light"] .escl-preferences-control > button:hover {
+  border-color: #f97316;
+  background: #fff7ed;
+}
+html[data-theme="light"] .escl-admin-toolbar {
+  border-color: #dce4ef;
+  background: rgb(255 255 255 / 92%);
+}
