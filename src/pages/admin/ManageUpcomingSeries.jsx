@@ -279,7 +279,7 @@ export default function ManageUpcomingSeries() {
               <div className="mt-5">
                 <Button variant="primary" onClick={openCreate}>
                   <Plus size={16} />
-                  Add Series
+                  {t('Add Series')}
                 </Button>
               </div>
             )}
@@ -342,7 +342,7 @@ export default function ManageUpcomingSeries() {
                 variant="ghost"
                 onClick={() => setDeleteTarget(null)}
               >
-                Cancel
+                {t('Cancel')}
               </Button>
 
               <Button
