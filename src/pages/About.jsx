@@ -27,6 +27,7 @@ const VIDEOS = [
 ]
 
 export default function About() {
+  const { t } = usePreferences()
   return (
     <div className="min-h-screen overflow-hidden bg-[#061326] text-white">
       {/* ABOUT HERO */}
@@ -47,17 +48,15 @@ export default function About() {
 
         <div className="relative mx-auto max-w-3xl px-4">
           <span className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-orange-400">
-            About Us
+            {t('About Us')}
           </span>
 
           <h1 className="mt-3 font-display text-4xl font-bold sm:text-5xl">
-            About ESCL
+            {t('About ESCL')}
           </h1>
 
           <p className="mt-5 text-sm leading-relaxed text-slate-300 sm:text-base">
-            The Engineering Sports Championship League is a season-long
-            cricket tournament that brings engineering campuses together
-            under one professionally run competition.
+            {t('The Engineering Sports Championship League is a season-long cricket tournament that brings engineering campuses together under one professionally run competition.')}
           </p>
         </div>
       </section>
@@ -71,13 +70,11 @@ export default function About() {
             </div>
 
             <h2 className="font-display text-xl font-semibold text-white">
-              Our Mission
+              {t('Our Mission')}
             </h2>
 
             <p className="mt-3 text-sm leading-7 text-slate-400">
-              To give every engineering campus access to a structured,
-              fairly officiated cricket league that rewards consistent
-              performance across a full season.
+              {t('To give every engineering campus access to a structured, fairly officiated cricket league that rewards consistent performance across a full season.')}
             </p>
           </Card>
 
@@ -87,13 +84,11 @@ export default function About() {
             </div>
 
             <h2 className="font-display text-xl font-semibold text-white">
-              Our Vision
+              {t('Our Vision')}
             </h2>
 
             <p className="mt-3 text-sm leading-7 text-slate-400">
-              To become the benchmark inter-college cricket league,
-              known for transparent standings, reliable scheduling and
-              a genuinely competitive points race.
+              {t('To become the benchmark inter-college cricket league, known for transparent standings, reliable scheduling and a genuinely competitive points race.')}
             </p>
           </Card>
         </div>
@@ -109,12 +104,12 @@ export default function About() {
               </div>
 
               <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
-                Organizers
+                {t('Organizers')}
               </h2>
             </div>
 
             <p className="text-sm text-slate-400">
-              The teams and groups supporting ESCL operations.
+              {t('The teams and groups supporting ESCL operations.')}
             </p>
           </div>
 
@@ -145,7 +140,7 @@ export default function About() {
             </div>
 
             <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
-              ESCL Cricket Videos
+              {t('ESCL Cricket Videos')}
             </h2>
           </div>
 
