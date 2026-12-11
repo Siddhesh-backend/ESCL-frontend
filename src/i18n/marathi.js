@@ -626,7 +626,8 @@ const MARATHI_TRANSLATIONS = {
   "Choose Overall, Group or Knockout to view the latest official standings.": "नवीनतम अधिकृत क्रमवारी पाहण्यासाठी एकूण, गट फेरी किंवा बाद फेरी निवडा.",
   "Points table not available": "गुणतालिका उपलब्ध नाही",
   "Ready to play or partner with us?": "खेळण्यासाठी किंवा भागीदारीसाठी तयार आहात?",
-  "Explore registration options and become part of the ESCL community.": "नोंदणीचे पर्याय पाहा आणि ESCL समुदायाचा भाग बना."
+  "Explore registration options and become part of the ESCL community.": "नोंदणीचे पर्याय पाहा आणि ESCL समुदायाचा भाग बना.",
+  "Season": "हंगाम"
 }
 
 export default MARATHI_TRANSLATIONS
