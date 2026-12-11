@@ -34,10 +34,6 @@ export default function AppRouter() {
   return (
     <>
       <ScrollToTop />
-      <div className="escl-preferences-dock">
-        <PreferencesControl />
-      </div>
-
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
