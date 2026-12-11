@@ -133,7 +133,7 @@ function SeriesCard({ series, index, onDetails }) {
         </div>
 
         <span className="shrink-0 rounded-full border border-orange-400/25 bg-orange-500/10 px-3 py-1.5 font-mono text-[10px] font-bold tracking-wider text-orange-300">
-          SERIES {String(index + 1).padStart(2, '0')}
+          {t('SERIES')} {String(index + 1).padStart(2, '0')}
         </span>
       </div>
 
