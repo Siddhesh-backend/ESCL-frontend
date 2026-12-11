@@ -5,7 +5,7 @@ export default function PreferencesControl({ compact = false }) {
   const { theme, language, setLanguage, toggleTheme, t } = usePreferences()
 
   return (
-    <div className={`flex items-center gap-2 ${compact ? 'justify-center' : ''}`}>
+    <div className={`escl-preferences-control flex items-center gap-2 ${compact ? 'justify-center' : ''}`}>
       <label className="sr-only" htmlFor="escl-language">Language</label>
       <div className="flex h-10 items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-3 text-sm text-current shadow-sm">
         <Languages size={16} aria-hidden="true" />
