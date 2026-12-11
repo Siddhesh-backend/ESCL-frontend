@@ -404,7 +404,7 @@ const MARATHI_TRANSLATIONS = {
   "Table Category": "गुणतालिकेचा प्रकार",
   "Group Standings": "गट फेरीची क्रमवारी",
   "Knockout Standings": "बाद फेरीची क्रमवारी",
-  "Tournament Standings": "स्पर्धेची क्रमवारी",
+  "Tournament Standings": "स्पर्धेची गुणतालिका",
   "Each group and the knockout stage has its own clearly separated table.": "प्रत्येक गट आणि बाद फेरीसाठी स्वतंत्र गुणतालिका आहे.",
   "Showing only the selected points table category.": "फक्त निवडलेल्या गुणतालिकेचा प्रकार दाखवला आहे.",
   "Teams": "संघ",
@@ -583,7 +583,16 @@ const MARATHI_TRANSLATIONS = {
   "The next big moment awaits.": "पुढील मोठा क्षण तुमची वाट पाहत आहे.",
   "Discover the upcoming series and follow the ESCL journey.": "आगामी मालिका पाहा आणि ESCL च्या प्रवासाचा मागोवा घ्या.",
   "ESCL Fixture": "ESCL सामना",
-  "Time to be announced": "वेळ लवकरच जाहीर केली जाईल"
+  "Time to be announced": "वेळ लवकरच जाहीर केली जाईल",
+  "Explore tournament standings, compare team performances, and follow every team's journey on the road to the title.": "स्पर्धेची गुणतालिका पाहा, संघांच्या कामगिरीची तुलना करा आणि अजिंक्यपदाच्या प्रवासाचा मागोवा घ्या.",
+  "Select Tournament": "स्पर्धा निवडा",
+  "All Tournaments": "सर्व स्पर्धा",
+  "Search Team": "संघ शोधा",
+  "Currently Viewing": "सध्या पाहत आहात",
+  "Selected Tournament": "निवडलेली स्पर्धा",
+  "Points Standings": "गुणतालिका",
+  "Select a column heading to sort": "क्रमवारी लावण्यासाठी स्तंभाच्या शीर्षकावर क्लिक करा",
+  "Standings are displayed using the tournament and team data returned by the backend.": "Backend कडून मिळालेल्या स्पर्धा आणि संघांच्या माहितीवर आधारित गुणतालिका दाखवली आहे."
 }
 
 export default MARATHI_TRANSLATIONS
