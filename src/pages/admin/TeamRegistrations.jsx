@@ -375,7 +375,7 @@ export default function TeamRegistrations() {
 
                 {error && (
                     <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300">
-                        {error}
+                        {t(error)}
                     </div>
                 )}
 
@@ -390,7 +390,7 @@ export default function TeamRegistrations() {
                         <Users className="mx-auto mb-3 text-slate-500" size={36} />
                         <h3 className="font-semibold">{t('No Team Registrations Yet')}</h3>
                         <p className="mt-2 text-sm text-slate-400">
-                            New team registrations will appear here.
+                            {t('New team registrations will appear here.')}
                         </p>
                     </div>
                 ) : (
@@ -483,7 +483,7 @@ export default function TeamRegistrations() {
                                                 </div>
 
                                                 <span className={`w-fit rounded-full border px-3 py-1.5 text-xs font-semibold ${statusStyle(team.paymentStatus)}`}>
-                                                    {team.paymentStatus || 'PENDING'}
+                                                    {t(team.paymentStatus || 'PENDING')}
                                                 </span>
                                             </div>
 
@@ -552,7 +552,6 @@ export default function TeamRegistrations() {
                                                 <div>
                                                     <h3 className="font-semibold text-white">{t('Team Status Management')}</h3>
                                                     <p className="mt-1 text-xs text-slate-400">
-                                                        Admin can change team status at any time.
                                                         {t('Admin can change team status at any time. Approval requires verified payment.')}
                                                     </p>
                                                 </div>
