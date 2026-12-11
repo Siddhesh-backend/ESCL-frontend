@@ -627,7 +627,9 @@ const MARATHI_TRANSLATIONS = {
   "Points table not available": "गुणतालिका उपलब्ध नाही",
   "Ready to play or partner with us?": "खेळण्यासाठी किंवा भागीदारीसाठी तयार आहात?",
   "Explore registration options and become part of the ESCL community.": "नोंदणीचे पर्याय पाहा आणि ESCL समुदायाचा भाग बना.",
-  "Season": "हंगाम"
+  "Season": "हंगाम",
+  "ESCL · Engineering Students Cricket League": "ESCL · इंजिनिअरिंग स्टुडंट्स क्रिकेट लीग",
+  "Sponsorship enquiry": "प्रायोजकत्व चौकशी"
 }
 
 export default MARATHI_TRANSLATIONS
