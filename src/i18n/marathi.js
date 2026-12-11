@@ -697,7 +697,9 @@ const MARATHI_TRANSLATIONS = {
   "Rules & Regulations": "नियम आणि अटी",
   "Tournament Videos": "स्पर्धेचे व्हिडिओ",
   "Video management is available in the Highlights section. Videos added there are stored in the Tournament Media module and displayed together in Highlights.": "व्हिडिओ व्यवस्थापन हायलाइट्स विभागात उपलब्ध आहे. तेथे जोडलेले व्हिडिओ स्पर्धा मीडिया विभागात साठवले जातात आणि हायलाइट्समध्ये एकत्र दाखवले जातात.",
-  "Manage Highlights": "हायलाइट्स व्यवस्थापित करा"
+  "Manage Highlights": "हायलाइट्स व्यवस्थापित करा",
+  "Go to team registration": "संघ नोंदणीवर जा",
+  "Dismiss announcement": "घोषणा बंद करा"
 }
 
 export default MARATHI_TRANSLATIONS
