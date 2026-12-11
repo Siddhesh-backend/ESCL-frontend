@@ -1,5 +1,6 @@
 import { Target, Eye, Users, PlayCircle } from 'lucide-react'
 import Card from '../components/Card'
+import { usePreferences } from '../context/PreferencesContext'
 
 const ORGANIZERS = [
   { name: 'League Office', role: 'Tournament Operations' },
