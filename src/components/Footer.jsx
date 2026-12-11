@@ -132,8 +132,8 @@ export default function Footer() {
               <a
                 key={label}
                 href={href}
-                aria-label={label}
-                title={label}
+                aria-label={t(label)}
+                title={t(label)}
                 className={`flex h-10 w-10 items-center justify-center rounded-xl border border-[#243B53] bg-[#0B1B30] text-slate-300 transition-all duration-300 hover:-translate-y-1 hover:border-orange-500/60 hover:bg-[#10243B] ${color}`}
               >
                 <Icon size={17} />
