@@ -145,7 +145,7 @@ export default function Sidebar() {
             <NavLink
               key={to}
               to={to}
-              aria-label={shortLabel}
+              aria-label={translate(shortLabel)}
               className={({ isActive }) =>
                 `focus-ring flex min-w-0 flex-col items-center justify-center gap-1 px-0.5 py-3 text-center transition-colors ${isActive
                   ? 'text-orange-400'
