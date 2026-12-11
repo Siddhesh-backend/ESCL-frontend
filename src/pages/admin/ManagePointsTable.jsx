@@ -47,6 +47,13 @@ export default function ManagePointsTable() {
 
   const [search, setSearch] = useState('')
   const debouncedSearch = useDebounce(search)
+  const [selectedTableType, setSelectedTableType] = useState('OVERALL')
+  const [selectedGroupName, setSelectedGroupName] = useState('')
+  const groupNames = useMemo(
+    () => [...new Set((data || []).filter((row) => row.tableType === 'GROUP' && row.groupName).map((row) => row.groupName))].sort(),
+    [data],
+  )
+  const activeGroupName = groupNames.includes(selectedGroupName) ? selectedGroupName : (groupNames[0] || '')
   const [modalOpen, setModalOpen] = useState(false)
   const [editingId, setEditingId] = useState(null)
   const [form, setForm] = useState(EMPTY_FORM)
@@ -56,15 +63,15 @@ export default function ManagePointsTable() {
   const [deleting, setDeleting] = useState(false)
 
   const filtered = useMemo(() => {
-    const list = data || []
-
-    if (!debouncedSearch) return list
-
-    return list.filter((row) =>
-      row.teamName?.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
-      row.groupName?.toLowerCase().includes(debouncedSearch.toLowerCase()),
-    )
-  }, [data, debouncedSearch])
+    const query = debouncedSearch.toLowerCase()
+    return (data || [])
+      .filter((row) => (row.tableType || 'OVERALL') === selectedTableType)
+      .filter((row) => selectedTableType !== 'GROUP' || row.groupName === activeGroupName)
+      .filter((row) => !query ||
+        row.teamName?.toLowerCase().includes(query) ||
+        row.groupName?.toLowerCase().includes(query))
+      .sort((left, right) => Number(left.position || 0) - Number(right.position || 0))
+  }, [data, debouncedSearch, selectedTableType, activeGroupName])
 
   function openCreate() {
     setEditingId(null)
@@ -216,25 +223,53 @@ export default function ManagePointsTable() {
           </Button>
         </div>
 
-        <div className="mb-5 rounded-2xl border border-[#243B53] bg-[#0B1B30] p-4">
-          <div className="mb-3 text-sm font-semibold text-slate-200">
-            Search standings
+        <div className="mb-5 rounded-2xl border border-[#243B53] bg-[#0B1B30] p-4 sm:p-5">
+          <div className="mb-4">
+            <h2 className="text-sm font-semibold text-white">Points Table View</h2>
+            <p className="mt-1 text-xs text-slate-400">Choose a category to manage its standings separately.</p>
           </div>
-
-          <SearchBox
-            value={search}
-            onChange={setSearch}
-            placeholder="Search by team name..."
-          />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+              Table Category
+              <select
+                value={selectedTableType}
+                onChange={(event) => setSelectedTableType(event.target.value)}
+                className="w-full rounded-xl border border-[#30445C] bg-[#08182b] px-4 py-3 text-sm font-semibold normal-case tracking-normal text-white outline-none transition focus:border-orange-500"
+              >
+                <option value="OVERALL">Overall Points Table</option>
+                <option value="GROUP">Group Stage</option>
+                <option value="KNOCKOUT">Knockout</option>
+              </select>
+            </label>
+            {selectedTableType === 'GROUP' && (
+              <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                Select Group
+                <select
+                  value={activeGroupName}
+                  onChange={(event) => setSelectedGroupName(event.target.value)}
+                  disabled={groupNames.length === 0}
+                  className="w-full rounded-xl border border-[#30445C] bg-[#08182b] px-4 py-3 text-sm font-semibold normal-case tracking-normal text-white outline-none transition focus:border-orange-500 disabled:opacity-50"
+                >
+                  {groupNames.length > 0
+                    ? groupNames.map((name) => <option key={name} value={name}>{name}</option>)
+                    : <option value="">No groups available</option>}
+                </select>
+              </label>
+            )}
+          </div>
+          <div className="mt-4 border-t border-[#243B53] pt-4">
+            <div className="mb-2 text-xs font-semibold text-slate-400">Search within selected table</div>
+            <SearchBox value={search} onChange={setSearch} placeholder="Search by team name..." />
+          </div>
         </div>
 
         <div className="overflow-hidden rounded-2xl border border-[#243B53] bg-[#0B1B30] shadow-lg shadow-black/10">
           <div className="flex items-center justify-between gap-3 border-b border-[#243B53] bg-[#10243B] px-4 py-4 sm:px-5">
             <div>
-              <h2 className="font-semibold text-white">Team Standings</h2>
-              <p className="mt-1 text-xs text-slate-400">
-                Tournament performance and points
-              </p>
+              <h2 className="font-semibold text-white">
+                {selectedTableType === 'GROUP' ? `${activeGroupName || 'Group'} Standings` : selectedTableType === 'KNOCKOUT' ? 'Knockout Standings' : 'Overall Standings'}
+              </h2>
+              <p className="mt-1 text-xs text-slate-400">Showing only the selected points table category.</p>
             </div>
 
             {!loading && !error && (
