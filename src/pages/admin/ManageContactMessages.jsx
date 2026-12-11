@@ -261,7 +261,7 @@ export default function ManageContactMessages() {
               variant="ghost"
               onClick={() => setDeleteTarget(null)}
             >
-              Cancel
+              {t('Cancel')}
             </Button>
 
             <Button
@@ -270,7 +270,7 @@ export default function ManageContactMessages() {
               onClick={handleDelete}
             >
               <Trash2 size={16} />
-              Delete
+              {t('Delete')}
             </Button>
           </>
         }
