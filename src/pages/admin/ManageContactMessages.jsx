@@ -72,7 +72,7 @@ export default function ManageContactMessages() {
             type="button"
             onClick={() => setViewTarget(row)}
             className="focus-ring rounded-lg border border-[#30445C] bg-[#10243B] p-2 text-orange-400 transition hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-300"
-            aria-label="View message"
+            aria-label={t("View message")}
           >
             <Eye size={16} />
           </button>
@@ -81,7 +81,7 @@ export default function ManageContactMessages() {
             type="button"
             onClick={() => setDeleteTarget(row)}
             className="focus-ring rounded-lg border border-red-500/20 bg-red-500/10 p-2 text-red-400 transition hover:bg-red-500/20 hover:text-red-300"
-            aria-label="Delete message"
+            aria-label={t("Delete message")}
           >
             <Trash2 size={16} />
           </button>
