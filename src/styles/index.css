@@ -818,3 +818,25 @@ html[data-theme="light"] .schedule-page select option {
     border-radius: 13px;
   }
 }
+
+html[data-theme="light"] header .text-white,
+html[data-theme="light"] aside.bg-navy-900 .text-white,
+html[data-theme="light"] aside.bg-navy-900 {
+  color: #172033 !important;
+}
+html[data-theme="light"] header .bg-gradient-to-br.text-white {
+  color: #ffffff !important;
+}
+html[data-theme="light"] aside.bg-navy-900 .text-white\/70,
+html[data-theme="light"] aside.bg-navy-900 .text-white\/65 {
+  color: #475569 !important;
+}
+html[data-theme="light"] aside.bg-navy-900 .bg-orange-500,
+html[data-theme="light"] header .bg-orange-500,
+html[data-theme="light"] header .bg-orange-600 {
+  color: #ffffff !important;
+}
+html[data-theme="light"] .escl-preferences-dock select {
+  background: transparent !important;
+  border: 0 !important;
+}
