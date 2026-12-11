@@ -1095,3 +1095,9 @@ html[data-theme="light"] .text-navy-700,
 html[data-theme="light"] .text-navy-600 {
   color: #475569 !important;
 }
+
+html[data-theme="light"] [class*="bg-[#0"][class*="text-white"],
+html[data-theme="light"] [class*="bg-[#1"][class*="text-white"],
+html[data-theme="light"] [class*="bg-[#2"][class*="text-white"] {
+  color: #172033 !important;
+}
