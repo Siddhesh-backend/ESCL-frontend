@@ -25,9 +25,9 @@ const MARATHI_TRANSLATIONS = {
   "Loading dashboard...": "डॅशबोर्ड लोड होत आहे...",
   "Loading fee...": "शुल्क लोड होत आहे...",
   "Couldn't load schedule": "वेळापत्रक लोड करता आले नाही",
-  "No matches found": "सामने आढळले नाहीत",
+  "No matches found": "सामने सापडले नाहीत",
   "Couldn't load series": "मालिका लोड करता आली नाही",
-  "No upcoming series": "आगामी मालिका उपलब्ध नाहीत",
+  "No upcoming series": "आगामी मालिका नाहीत",
   "Couldn't load points table": "गुणतालिका लोड करता आली नाही",
   "No standings found": "क्रमवारी उपलब्ध नाही",
   "Couldn't load players": "खेळाडू लोड करता आले नाहीत",
@@ -51,11 +51,11 @@ const MARATHI_TRANSLATIONS = {
   "Enter a valid 10-digit phone number": "वैध १० अंकी फोन नंबर टाका",
   "Message is required": "संदेश आवश्यक आहे",
   "Could not send your message": "तुमचा संदेश पाठवता आला नाही",
-  "Quick Links": "महत्त्वाच्या लिंक्स",
-  "Contact Us": "आमच्याशी संपर्क साधा",
-  "Follow ESCL": "ESCL ला फॉलो करा",
+  "Quick Links": "महत्त्वाचे दुवे",
+  "Contact Us": "संपर्क साधा",
+  "Follow ESCL": "ESCL शी जोडलेले राहा",
   "Stay connected for tournament updates, match highlights and league announcements.": "स्पर्धेच्या अपडेट्स, सामन्यांचे हायलाइट्स आणि लीगच्या घोषणांसाठी संपर्कात राहा.",
-  "Engineering Sports Championship League — where campus cricket meets professional-grade competition.": "इंजिनिअरिंग स्पोर्ट्स चॅम्पियनशिप लीग — जिथे महाविद्यालयीन क्रिकेटला व्यावसायिक स्पर्धेची जोड मिळते.",
+  "Engineering Sports Championship League — where campus cricket meets professional-grade competition.": "इंजिनिअरिंग स्पोर्ट्स चॅम्पियनशिप लीग — जिथे महाविद्यालयीन क्रिकेटला व्यावसायिक दर्जाची स्पर्धा मिळते.",
   "Pune, Maharashtra, India": "पुणे, महाराष्ट्र, भारत",
   "All rights reserved.": "सर्व हक्क राखीव.",
   "Built for the love of cricket": "क्रिकेटवरील प्रेमासाठी तयार केले",
@@ -740,7 +740,10 @@ const MARATHI_TRANSLATIONS = {
   "Check back soon for announcements.": "नवीन घोषणांसाठी पुन्हा भेट द्या.",
   "Available Series": "उपलब्ध मालिका",
   "series": "मालिका",
-  "SERIES": "मालिका"
+  "SERIES": "मालिका",
+  "Open navigation menu": "नेव्हिगेशन मेनू उघडा",
+  "Close navigation menu": "नेव्हिगेशन मेनू बंद करा",
+  "Loading upcoming series...": "आगामी मालिका लोड होत आहेत..."
 }
 
 export default MARATHI_TRANSLATIONS
