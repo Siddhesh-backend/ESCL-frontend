@@ -499,7 +499,26 @@ const MARATHI_TRANSLATIONS = {
   "Venue to be announced": "मैदान लवकरच जाहीर केले जाईल",
   "Date not available": "तारीख उपलब्ध नाही",
   "Official Partner": "अधिकृत भागीदार",
-  "Tournament Highlight": "स्पर्धेतील हायलाइट"
+  "Tournament Highlight": "स्पर्धेतील हायलाइट",
+  "Manage invited players and team registration rosters separately.": "आमंत्रित खेळाडू आणि संघ नोंदणीतील खेळाडूंच्या याद्या स्वतंत्रपणे व्यवस्थापित करा.",
+  "Total Players:": "एकूण खेळाडू:",
+  "Download PDF": "PDF डाउनलोड करा",
+  "Invited Players PDF": "आमंत्रित खेळाडूंची PDF",
+  "players": "खेळाडू",
+  "Team Registration PDF": "संघ नोंदणी PDF",
+  "Invited Player Registrations": "आमंत्रित खेळाडू नोंदणी",
+  "Players registered through the invited player form.": "आमंत्रित खेळाडू फॉर्मद्वारे नोंदणी केलेले खेळाडू.",
+  "Showing": "दाखवत आहे",
+  "invited players": "आमंत्रित खेळाडू",
+  "Team Registration Players": "संघ नोंदणीतील खेळाडू",
+  "Players registered as part of a team roster.": "संघाच्या यादीचा भाग म्हणून नोंदणी केलेले खेळाडू.",
+  "Loading team registration players...": "संघ नोंदणीतील खेळाडू लोड होत आहेत...",
+  "team players": "संघातील खेळाडू",
+  "Create Player": "खेळाडू तयार करा",
+  "Player Details": "खेळाडूचा तपशील",
+  "Open Profile": "प्रोफाइल उघडा",
+  "CricHeroes URL": "CricHeroes URL",
+  "Base Price": "मूळ किंमत"
 }
 
 export default MARATHI_TRANSLATIONS
