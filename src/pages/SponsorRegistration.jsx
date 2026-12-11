@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 
 import api from '../services/api'
+import { usePreferences } from '../context/PreferencesContext'
 import './SponsorRegistrationAnimation.css'
 
 const initialForm = {
@@ -75,6 +76,7 @@ const promotionOptions = [
 ]
 
 function SectionHeading({ number, icon: Icon, title, description }) {
+    const { t } = usePreferences()
     return (
         <div className="sponsor-section-heading mb-6 flex items-start gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-500/10 text-orange-400">
@@ -83,19 +85,20 @@ function SectionHeading({ number, icon: Icon, title, description }) {
             <div>
                 <h2 className="text-lg font-bold text-white">
                     <span className="mr-2 text-orange-400">{number}.</span>
-                    {title}
+                    {t(title)}
                 </h2>
-                <p className="mt-1 text-sm text-gray-400">{description}</p>
+                <p className="mt-1 text-sm text-gray-400">{t(description)}</p>
             </div>
         </div>
     )
 }
 
 function Field({ label, required = false, children }) {
+    const { t } = usePreferences()
     return (
         <div className="min-w-0">
             <label className={labelClass}>
-                {label}
+                {t(label)}
                 {required && <span className="ml-1 text-orange-400">*</span>}
             </label>
             {children}
@@ -104,6 +107,7 @@ function Field({ label, required = false, children }) {
 }
 
 export default function SponsorRegistration() {
+    const { t } = usePreferences()
     const [form, setForm] = useState(initialForm)
     const [notice, setNotice] = useState('')
     const [noticeType, setNoticeType] = useState('success')
@@ -234,7 +238,7 @@ export default function SponsorRegistration() {
                     className="sponsor-back mb-6 inline-flex items-center gap-2 text-sm text-gray-400 transition hover:text-orange-400"
                 >
                     <ArrowLeft size={18} />
-                    Back to Home
+                    {t('Back to Home')}
                 </Link>
 
                 {/* Premium Hero */}
@@ -252,17 +256,15 @@ export default function SponsorRegistration() {
                         <div className="flex-1">
                             <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-orange-400">
                                 <Sparkles size={14} />
-                                Engineering Students Cricket League
+                                {t('Engineering Students Cricket League')}
                             </p>
 
                             <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
-                                Sponsorship Enquiry
+                                {t('Sponsorship Enquiry')}
                             </h1>
 
                             <p className="mt-3 max-w-2xl text-sm leading-6 text-gray-400 sm:text-base">
-                                Become a part of the ESCL championship.
-                                Partner with us, support emerging cricketing
-                                talent and put your brand in the spotlight.
+                                {t('Become a part of the ESCL championship. Partner with us, support emerging cricketing talent and put your brand in the spotlight.')}
                             </p>
                         </div>
 
@@ -277,15 +279,15 @@ export default function SponsorRegistration() {
                         </span>
 
                         <span className="rounded-full border border-white/10 px-3 py-2">
-                            Corporate Partnerships
+                            {t('Corporate Partnerships')}
                         </span>
 
                         <span className="rounded-full border border-white/10 px-3 py-2">
-                            Tournament Branding
+                            {t('Tournament Branding')}
                         </span>
 
                         <span className="rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-2 text-orange-300">
-                            Official ESCL Partnership
+                            {t('Official ESCL Partnership')}
                         </span>
                     </div>
                 </header>
@@ -337,16 +339,16 @@ export default function SponsorRegistration() {
                                     onChange={updateField}
                                     required
                                 >
-                                    <option value="">Select industry</option>
-                                    <option>IT & Technology</option>
-                                    <option>Education</option>
-                                    <option>Banking & Finance</option>
-                                    <option>Healthcare</option>
-                                    <option>Sports & Fitness</option>
-                                    <option>Retail & E-commerce</option>
-                                    <option>Food & Beverage</option>
-                                    <option>Manufacturing</option>
-                                    <option>Other</option>
+                                    <option value="">{t('Select industry')}</option>
+                                    <option>{t('IT & Technology')}</option>
+                                    <option>{t('Education')}</option>
+                                    <option>{t('Banking & Finance')}</option>
+                                    <option>{t('Healthcare')}</option>
+                                    <option>{t('Sports & Fitness')}</option>
+                                    <option>{t('Retail & E-commerce')}</option>
+                                    <option>{t('Food & Beverage')}</option>
+                                    <option>{t('Manufacturing')}</option>
+                                    <option>{t('Other')}</option>
                                 </select>
                             </Field>
 
@@ -450,9 +452,9 @@ export default function SponsorRegistration() {
                                     onChange={updateField}
                                     required
                                 >
-                                    <option>Email</option>
-                                    <option>Phone Call</option>
-                                    <option>WhatsApp</option>
+                                    <option>{t('Email')}</option>
+                                    <option>{t('Phone Call')}</option>
+                                    <option>{t('WhatsApp')}</option>
                                 </select>
                             </Field>
 
@@ -494,11 +496,11 @@ export default function SponsorRegistration() {
 
                                             <span>
                                                 <span className="block text-sm font-semibold text-white">
-                                                    {option.title}
+                                                    {t(option.title)}
                                                 </span>
 
                                                 <span className="mt-1 block text-xs leading-5 text-gray-400">
-                                                    {option.description}
+                                                    {t(option.description)}
                                                 </span>
                                             </span>
                                         </label>
@@ -517,13 +519,13 @@ export default function SponsorRegistration() {
                                     onChange={updateField}
                                     required
                                 >
-                                    <option value="">Select budget range</option>
-                                    <option>Below ₹10,000</option>
+                                    <option value="">{t('Select budget range')}</option>
+                                    <option>{t('Below ₹10,000')}</option>
                                     <option>₹10,000 – ₹25,000</option>
                                     <option>₹25,001 – ₹50,000</option>
                                     <option>₹50,001 – ₹1,00,000</option>
-                                    <option>Above ₹1,00,000</option>
-                                    <option>To be discussed</option>
+                                    <option>{t('Above ₹1,00,000')}</option>
+                                    <option>{t('To be discussed')}</option>
                                 </select>
                             </Field>
 
@@ -535,11 +537,11 @@ export default function SponsorRegistration() {
                                     onChange={updateField}
                                     required
                                 >
-                                    <option value="">Select contribution</option>
-                                    <option>Financial Sponsorship</option>
-                                    <option>Products / Equipment</option>
-                                    <option>Services / Facilities</option>
-                                    <option>Mixed Contribution</option>
+                                    <option value="">{t('Select contribution')}</option>
+                                    <option>{t('Financial Sponsorship')}</option>
+                                    <option>{t('Products / Equipment')}</option>
+                                    <option>{t('Services / Facilities')}</option>
+                                    <option>{t('Mixed Contribution')}</option>
                                     <option>To be discussed</option>
                                 </select>
                             </Field>
@@ -560,7 +562,7 @@ export default function SponsorRegistration() {
                                                 onChange={() => togglePromotion(option)}
                                                 className="h-4 w-4 accent-orange-500"
                                             />
-                                            {option}
+                                            {t(option)}
                                         </label>
                                     ))}
                                 </div>
@@ -608,8 +610,7 @@ export default function SponsorRegistration() {
                                 />
 
                                 <span>
-                                    I confirm that the information provided is accurate
-                                    to the best of my knowledge.
+                                    {t('I confirm that the information provided is accurate to the best of my knowledge.')}
                                     <span className="ml-1 text-orange-400">*</span>
                                 </span>
                             </label>
@@ -624,8 +625,7 @@ export default function SponsorRegistration() {
                                 />
 
                                 <span>
-                                    I agree to be contacted by the ESCL team regarding
-                                    this sponsorship enquiry.
+                                    {t('I agree to be contacted by the ESCL team regarding this sponsorship enquiry.')}
                                 </span>
                             </label>
 
@@ -633,9 +633,7 @@ export default function SponsorRegistration() {
 
                         <div className="mt-7 rounded-xl border border-orange-500/20 bg-[#0B1220] p-4 text-xs leading-5 text-gray-400">
                             <strong className="text-orange-300">Please note:</strong>{' '}
-                            Your sponsorship enquiry will be securely submitted to ESCL.
-                            Our team will review your details and contact you regarding
-                            the next steps.
+                            {t('Your sponsorship enquiry will be securely submitted to ESCL. Our team will review your details and contact you regarding the next steps.')}
                         </div>
 
                         {/* Premium Submit Area */}
@@ -657,8 +655,8 @@ export default function SponsorRegistration() {
                             >
                                 <span>
                                     {isSubmitting
-                                        ? 'Submitting Enquiry...'
-                                        : 'Submit Sponsorship Enquiry'}
+                                        ? t('Submitting Enquiry...')
+                                        : t('Submit Sponsorship Enquiry')}
                                 </span>
                                 <Send size={18} />
                             </button>
@@ -670,7 +668,7 @@ export default function SponsorRegistration() {
                 <footer className="sponsor-footer py-8 text-center text-xs text-gray-500">
                     ESCL · Engineering Students Cricket League
                     <span className="mx-2 text-orange-500">✦</span>
-                    Building Partnerships Through Cricket
+                    {t('Building Partnerships Through Cricket')}
                 </footer>
             </div>
         </main>
