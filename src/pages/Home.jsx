@@ -24,21 +24,23 @@ import pointsTableService from '../services/pointsTableService'
 import Button from '../components/Button'
 import Loader from '../components/Loader'
 import { formatDate, statusColor } from '../utils/formatters'
+import { usePreferences } from '../context/PreferencesContext'
 
 const HERO_IMAGE = "url('/escl-stadium-hero.png')"
 const SECTION_IMAGE = "url('/escl-stadium-hero%20(1)%20copy.png')"
 
 function SectionHeader({ eyebrow, title, action }) {
+  const { t } = usePreferences()
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
       <div>
         <p className="mb-3 flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.25em] text-orange-400 sm:text-xs">
           <span className="h-[2px] w-7 bg-orange-500" />
-          {eyebrow}
+          {t(eyebrow)}
         </p>
 
         <h2 className="font-display text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
-          {title}
+          {t(title)}
           <span className="ml-1 text-orange-400">.</span>
         </h2>
       </div>
@@ -49,12 +51,13 @@ function SectionHeader({ eyebrow, title, action }) {
 }
 
 function SectionAction({ to, children }) {
+  const { t } = usePreferences()
   return (
     <Link
       to={to}
       className="group inline-flex items-center gap-2 rounded-xl border border-orange-400/25 bg-orange-500/[0.08] px-4 py-3 text-xs font-extrabold text-orange-200 transition duration-300 hover:-translate-y-0.5 hover:border-orange-400/60 hover:bg-orange-500/15 sm:text-sm"
     >
-      {children}
+      {t(children)}
       <ChevronRight
         size={16}
         className="transition-transform duration-300 group-hover:translate-x-1"
@@ -103,13 +106,14 @@ function GlassCard({ children, className = '' }) {
 }
 
 function EmptyState({ icon: Icon, message }) {
+  const { t } = usePreferences()
   return (
     <div className="rounded-2xl border border-dashed border-white/15 bg-[#0b1b30]/65 px-4 py-9 text-center backdrop-blur-xl sm:px-6 sm:py-12">
       <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-orange-400/20 bg-orange-500/10 text-orange-400">
         <Icon size={26} />
       </div>
 
-      <p className="mt-4 text-sm text-white/60">{message}</p>
+      <p className="mt-4 text-sm text-white/60">{t(message)}</p>
     </div>
   )
 }
@@ -162,6 +166,7 @@ function Reveal({ children, className = '', delay = 0 }) {
 }
 
 function StatCard({ label, value, icon: Icon, index }) {
+  const { t } = usePreferences()
   return (
     <div
       className="group/stat rounded-xl border border-white/10 bg-[#071426]/75 p-3.5 transition duration-300 hover:border-orange-400/35 hover:bg-orange-500/[0.07] sm:p-4"
@@ -196,6 +201,7 @@ function LoadingSection() {
 }
 
 export default function Home() {
+  const { t } = usePreferences()
   const [schedule, setSchedule] = useState([])
   const [series, setSeries] = useState([])
   const [points, setPoints] = useState([])
@@ -310,26 +316,25 @@ export default function Home() {
               </span>
 
               <Radio size={14} className="shrink-0" />
-              Engineering Students Cricket League
+              {t('Engineering Students Cricket League')}
             </div>
 
 
             <h1 className="mt-7 pb-1 font-display text-[2.8rem] font-black leading-[1.15] tracking-tight min-[380px]:text-5xl sm:text-6xl lg:text-7xl">
               <span className="escl-animated-heading block">
-                Engineering SportClub
+                {t('Engineering SportClub')}
               </span>
 
               <span className="mt-2 block pb-2">
                 <span className="escl-animated-heading">
-                  Cricket League
+                  {t('Cricket League')}
                 </span>
               </span>
             </h1>
 
 
             <p className="mt-6 max-w-xl text-sm leading-7 text-slate-200/80 sm:text-lg sm:leading-8">
-              More than a game. A stage for campus rivalries, unforgettable
-              performances and the pursuit of the championship.
+              {t('More than a game. A stage for campus rivalries, unforgettable performances and the pursuit of the championship.')}
             </p>
 
             <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap">
@@ -338,7 +343,7 @@ export default function Home() {
                   variant="primary"
                   className="!w-full !gap-2 !rounded-xl !px-5 !py-3.5 !font-bold !shadow-[0_8px_30px_rgba(249,115,22,.28)] transition-all duration-300 hover:-translate-y-0.5 hover:!shadow-[0_12px_40px_rgba(249,115,22,.4)] min-[420px]:!w-auto sm:!px-6"
                 >
-                  Explore Tournament
+                  {t('Explore Tournament')}
                   <ArrowRight size={18} />
                 </Button>
               </Link>
@@ -349,7 +354,7 @@ export default function Home() {
                   className="!w-full !gap-2 !rounded-xl !border-white/25 !bg-white/[0.06] !px-5 !py-3.5 !font-bold !text-white backdrop-blur-lg hover:!border-orange-400/50 hover:!bg-orange-500/10 min-[420px]:!w-auto sm:!px-6"
                 >
                   <CalendarDays size={18} />
-                  View Fixtures
+                  {t('View Fixtures')}
                 </Button>
               </Link>
             </div>
@@ -360,7 +365,7 @@ export default function Home() {
                 className="group inline-flex items-center gap-2 text-white/70 transition-colors hover:text-orange-300"
               >
                 <Users size={16} className="text-orange-400" />
-                Register your team
+                {t('Register your team')}
                 <ArrowRight
                   size={13}
                   className="transition-transform group-hover:translate-x-1"
@@ -372,7 +377,7 @@ export default function Home() {
                 className="group inline-flex items-center gap-2 text-white/70 transition-colors hover:text-orange-300"
               >
                 <Trophy size={16} className="text-orange-400" />
-                Become a sponsor
+                {t('Become a sponsor')}
                 <ArrowRight
                   size={13}
                   className="transition-transform group-hover:translate-x-1"
@@ -383,12 +388,12 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-5 text-xs font-medium text-white/55">
               <span className="flex items-center gap-2">
                 <ShieldCheck size={15} className="text-orange-400" />
-                Competitive cricket
+                {t('Competitive cricket')}
               </span>
 
               <span className="flex items-center gap-2">
                 <Trophy size={15} className="text-orange-400" />
-                Campus pride
+                {t('Campus pride')}
               </span>
             </div>
           </div>
@@ -405,7 +410,7 @@ export default function Home() {
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-[10px] font-extrabold uppercase tracking-[.24em] text-orange-300">
-                    The championship
+                    {t('The championship')}
                   </p>
 
                   <h2 className="mt-2 font-display text-2xl font-black sm:text-3xl">
@@ -428,15 +433,15 @@ export default function Home() {
 
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-widest text-white/50">
-                      The ultimate goal
+                      {t('The ultimate goal')}
                     </p>
 
                     <p className="mt-1 text-lg font-black sm:text-xl">
-                      Lift the Trophy.
+                      {t('Lift the Trophy.')}
                     </p>
 
                     <p className="mt-1 text-xs text-white/60">
-                      Earn your place in ESCL history.
+                      {t('Earn your place in ESCL history.')}
                     </p>
                   </div>
                 </div>
@@ -453,8 +458,7 @@ export default function Home() {
               </div>
 
               <p className="mt-4 text-[10px] leading-5 text-white/40">
-                Illustrative season statistics — confirm figures with the
-                league manager before publishing.
+                {t('Illustrative season statistics — confirm figures with the league manager before publishing.')}
               </p>
             </div>
 
@@ -467,11 +471,11 @@ export default function Home() {
 
                   <div className="min-w-0 flex-1">
                     <p className="text-[9px] font-extrabold uppercase tracking-[.14em] text-orange-300 sm:text-[10px] sm:tracking-[.16em]">
-                      Be part of the league
+                      {t('Be part of the league')}
                     </p>
 
                     <p className="mt-1 text-[11px] font-semibold text-white/85 sm:text-sm">
-                      Your team. Your campus. Your moment.
+                      {t('Your team. Your campus. Your moment.')}
                     </p>
                   </div>
 
@@ -516,7 +520,7 @@ export default function Home() {
                   title="Upcoming Series"
                   action={
                     <SectionAction to="/upcoming-series">
-                      View all series
+                      {t('View all series')}
                     </SectionAction>
                   }
                 />
@@ -590,7 +594,7 @@ export default function Home() {
                   title="Latest Fixtures"
                   action={
                     <SectionAction to="/schedule">
-                      Full schedule
+                      {t('Full schedule')}
                     </SectionAction>
                   }
                 />
@@ -694,7 +698,7 @@ export default function Home() {
                               to="/schedule"
                               className="group/link inline-flex items-center gap-2 text-sm font-bold text-orange-300 transition hover:text-orange-200"
                             >
-                              Match details
+                              {t('Match details')}
                               <ArrowRight
                                 size={15}
                                 className="transition-transform group-hover/link:translate-x-1"
@@ -729,17 +733,17 @@ export default function Home() {
 
               <div className="mb-5 grid max-w-2xl gap-4 sm:grid-cols-2">
                 <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-300/70">
-                  Select Points Table
+                  {t('Select Points Table')}
                   <select value={selectedPointsStage} onChange={(event) => setSelectedPointsStage(event.target.value)} className="rounded-xl border border-white/10 bg-[#0b2038] px-4 py-3 text-sm font-semibold normal-case tracking-normal text-white outline-none focus:border-orange-400">
-                    <option value="GROUP">Group Stage</option>
-                    <option value="KNOCKOUT">Knockout</option>
+                    <option value="GROUP">{t('Group Stage')}</option>
+                    <option value="KNOCKOUT">{t('Knockout')}</option>
                   </select>
                 </label>
                 {selectedPointsStage === 'GROUP' && (
                   <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-300/70">
                     Select Group
                     <select value={activeHomeGroup} onChange={(event) => setSelectedPointsGroup(event.target.value)} disabled={!homeGroupNames.length} className="rounded-xl border border-white/10 bg-[#0b2038] px-4 py-3 text-sm font-semibold normal-case tracking-normal text-white outline-none focus:border-orange-400 disabled:opacity-50">
-                      {homeGroupNames.length ? homeGroupNames.map((name) => <option key={name} value={name}>{name}</option>) : <option value="">No groups available</option>}
+                      {homeGroupNames.length ? homeGroupNames.map((name) => <option key={name} value={name}>{name}</option>) : <option value="">{t('No groups available')}</option>}
                     </select>
                   </label>
                 )}
@@ -838,7 +842,7 @@ export default function Home() {
                     </div>
 
                     <p className="px-4 py-3 text-[10px] text-white/35 sm:px-6">
-                      Swipe horizontally to view all standings on mobile.
+                      {t('Swipe horizontally to view all standings on mobile.')}
                     </p>
                   </div>
                 </Reveal>
@@ -857,27 +861,25 @@ export default function Home() {
             <div>
               <p className="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[.25em] text-orange-400 sm:text-xs">
                 <span className="h-[2px] w-7 bg-orange-500" />
-                Beyond the boundary
+                {t('Beyond the boundary')}
               </p>
 
               <h2 className="mt-4 font-display text-3xl font-black leading-tight sm:text-5xl">
-                Built by engineers.
+                {t('Built by engineers.')}
                 <span className="mt-1 block text-orange-400">
-                  Played for glory.
+                  {t('Played for glory.')}
                 </span>
               </h2>
 
               <p className="mt-5 max-w-xl text-sm leading-7 text-white/65 sm:text-base">
-                ESCL brings engineering students together through cricket,
-                teamwork and healthy competition. Every fixture is a new
-                challenge. Every team has a story.
+                {t('ESCL brings engineering students together through cricket, teamwork and healthy competition. Every fixture is a new challenge. Every team has a story.')}
               </p>
 
               <Link
                 to="/about"
                 className="mt-7 inline-flex items-center gap-2 rounded-xl border border-orange-400/30 bg-orange-500/10 px-5 py-3 text-sm font-bold text-orange-200 transition-all hover:-translate-y-0.5 hover:bg-orange-500/20"
               >
-                Discover ESCL
+                {t('Discover ESCL')}
                 <ArrowRight size={16} />
               </Link>
             </div>
@@ -921,17 +923,15 @@ export default function Home() {
               <div>
                 <p className="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[.22em] text-orange-300 sm:text-xs">
                   <Sparkles size={15} />
-                  Join the journey
+                  {t('Join the journey')}
                 </p>
 
                 <h2 className="mt-4 max-w-2xl font-display text-3xl font-black leading-tight sm:text-4xl lg:text-5xl">
-                  Help build the next
-                  <span className="text-orange-400"> ESCL story.</span>
-                </h2>
+                  {t('Help build the next ESCL story.')}
+                  </h2>
 
                 <p className="mt-4 max-w-xl text-sm leading-7 text-white/65 sm:text-base">
-                  Bring your team to the league or partner with us to support
-                  campus cricket.
+                  {t('Bring your team to the league or partner with us to support campus cricket.')}
                 </p>
               </div>
 
@@ -941,7 +941,7 @@ export default function Home() {
                     variant="primary"
                     className="!w-full !gap-2 !rounded-xl !px-5 !py-3.5 !font-bold"
                   >
-                    Register Team
+                    {t('Register Team')}
                     <ArrowRight size={17} />
                   </Button>
                 </Link>
@@ -951,7 +951,7 @@ export default function Home() {
                     variant="outline"
                     className="!w-full !rounded-xl !border-white/20 !bg-white/[0.04] !px-5 !py-3.5 !font-bold !text-white hover:!border-orange-400/50"
                   >
-                    Become a Sponsor
+                    {t('Become a Sponsor')}
                   </Button>
                 </Link>
               </div>
