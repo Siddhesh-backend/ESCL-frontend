@@ -15,6 +15,7 @@ import {
 import { Link } from 'react-router-dom'
 import TeamRegistrationBackground from '../components/TeamRegistrationBackground'
 import api from '../services/api'
+import { usePreferences } from '../context/PreferencesContext'
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024
 
@@ -42,6 +43,7 @@ const createPlayer = () => ({
 })
 
 function SectionHeading({ number, title, description }) {
+    const { t } = usePreferences()
     return (
         <div className="mb-6 flex items-start gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-orange-400/20 bg-orange-500/10 text-sm font-bold text-orange-400 shadow-lg shadow-orange-950/10">
@@ -50,10 +52,10 @@ function SectionHeading({ number, title, description }) {
 
             <div>
                 <h2 className="text-lg font-bold text-white sm:text-xl">
-                    {title}
+                    {t(title)}
                 </h2>
                 <p className="mt-1 text-sm leading-5 text-slate-400">
-                    {description}
+                    {t(description)}
                 </p>
             </div>
         </div>
@@ -70,10 +72,11 @@ function Field({
     required = false,
     ...props
 }) {
+    const { t } = usePreferences()
     return (
         <div>
             <label htmlFor={id} className={labelClass}>
-                {label}
+                {t(label)}
                 {required && <span className="ml-1 text-orange-400">*</span>}
             </label>
 
@@ -83,7 +86,7 @@ function Field({
                 type={type}
                 value={value}
                 onChange={onChange}
-                placeholder={placeholder}
+                placeholder={t(placeholder)}
                 required={required}
                 className={inputClass}
                 {...props}
@@ -93,17 +96,19 @@ function Field({
 }
 
 function SummaryItem({ label, value }) {
+    const { t } = usePreferences()
     return (
         <div className="flex items-center justify-between gap-3 border-b border-slate-800/80 py-3 last:border-0">
-            <span className="text-sm text-slate-400">{label}</span>
+            <span className="text-sm text-slate-400">{t(label)}</span>
             <span className="max-w-[60%] break-words text-right text-sm font-semibold text-slate-200">
-                {value || 'Not provided'}
+                {value || t('Not provided')}
             </span>
         </div>
     )
 }
 
 export default function TeamRegistration() {
+    const { t } = usePreferences()
     const [team, setTeam] = useState(initialTeam)
     const [players, setPlayers] = useState([createPlayer()])
     const [transactionReference, setTransactionReference] = useState('')
@@ -325,7 +330,7 @@ export default function TeamRegistration() {
                     className="mb-8 inline-flex items-center gap-2 rounded-lg text-sm font-medium text-slate-400 transition hover:text-orange-400"
                 >
                     <ArrowLeft size={18} />
-                    Back to Home
+                    {t('Back to Home')}
                 </Link>
 
                 {/* Header */}
@@ -336,16 +341,15 @@ export default function TeamRegistration() {
                     </div>
 
                     <p className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-orange-400 sm:text-sm">
-                        ESCL · Season Registration
+                        {t('ESCL · Season Registration')}
                     </p>
 
                     <h1 className="text-3xl font-black tracking-tight sm:text-5xl">
-                        Team Registration
+                        {t('Team Registration')}
                     </h1>
 
                     <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
-                        Build your squad, represent your college and compete in the
-                        Engineering Students Cricket League.
+                        {t('Build your squad, represent your college and compete in the Engineering Students Cricket League.')}
                     </p>
 
                     {/* Registration overview */}
@@ -366,7 +370,7 @@ export default function TeamRegistration() {
                                 </p>
 
                                 <p className="mt-2 text-[11px] font-semibold text-slate-200 sm:text-sm">
-                                    {step.label}
+                                    {t(step.label)}
                                 </p>
                             </div>
                         ))}
@@ -483,7 +487,7 @@ export default function TeamRegistration() {
                         <div className="mb-6 flex items-center gap-3 rounded-xl border border-orange-400/20 bg-orange-400/5 p-4">
                             <Users size={20} className="shrink-0 text-orange-400" />
                             <p className="text-xs leading-5 text-slate-300 sm:text-sm">
-                                Add your team squad. A maximum of 15 players can be registered.
+                                {t('Add your team squad. A maximum of 15 players can be registered.')}
                             </p>
                         </div>
 
@@ -588,7 +592,7 @@ export default function TeamRegistration() {
                             className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-orange-400/40 bg-orange-500/5 px-4 py-3.5 text-sm font-bold text-orange-400 transition hover:border-orange-400 hover:bg-orange-500/10 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
                         >
                             <Plus size={18} />
-                            Add Another Player
+                            {t('Add Another Player')}
                         </button>
 
                         <p className="mt-3 text-xs text-slate-500">
@@ -620,10 +624,10 @@ export default function TeamRegistration() {
 
                                     <div>
                                         <p className="font-bold text-white">
-                                            Team Entry Fee
+                                            {t('Team Entry Fee')}
                                         </p>
                                         <p className="mt-1 text-xs text-slate-400">
-                                            Current registration fee
+                                            {t('Current registration fee')}
                                         </p>
                                     </div>
                                 </div>
@@ -639,7 +643,7 @@ export default function TeamRegistration() {
 
                             <div>
                                 <label htmlFor="paymentMethod" className={labelClass}>
-                                    Payment Method
+                                    {t('Payment Method')}
                                     <span className="ml-1 text-orange-400">*</span>
                                 </label>
 
@@ -678,14 +682,14 @@ export default function TeamRegistration() {
                             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                                 <div>
                                     <h3 className="text-sm font-bold text-white">
-                                        Payment Screenshot
+                                        {t('Payment Screenshot')}
                                     </h3>
                                     <p className="mt-1 text-xs text-slate-400">
-                                        Attach payment proof if available.
+                                        {t('Attach payment proof if available.')}
                                     </p>
                                 </div>
                                 <span className="rounded-full border border-slate-700 bg-slate-800/70 px-2.5 py-1 text-[11px] font-semibold text-slate-400">
-                                    Optional
+                                    {t('Optional')}
                                 </span>
                             </div>
 
@@ -707,14 +711,14 @@ export default function TeamRegistration() {
                                     </span>
                                     <span className="min-w-0 flex-1">
                                         <span className="block text-sm font-semibold text-slate-200">
-                                            Choose payment screenshot
+                                            {t('Choose payment screenshot')}
                                         </span>
                                         <span className="mt-1 block text-xs text-slate-500">
-                                            JPG or PNG · Maximum 5 MB
+                                            {t('JPG or PNG · Maximum 5 MB')}
                                         </span>
                                     </span>
                                     <span className="shrink-0 rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-2 text-xs font-semibold text-orange-300 transition group-hover:border-orange-400/40">
-                                        Browse
+                                        {t('Browse')}
                                     </span>
                                 </label>
                             ) : (
@@ -742,7 +746,7 @@ export default function TeamRegistration() {
                                         htmlFor="paymentScreenshot"
                                         className="shrink-0 cursor-pointer rounded-lg border border-slate-700 px-2.5 py-2 text-xs font-semibold text-orange-300 transition hover:border-orange-400/50 hover:bg-orange-400/5"
                                     >
-                                        Change
+                                        {t('Change')}
                                     </label>
                                     <button
                                         type="button"
@@ -761,7 +765,7 @@ export default function TeamRegistration() {
                                 </p>
                             )}
                             <p className="mt-2 text-[11px] leading-5 text-slate-500">
-                                You can continue without uploading a screenshot. Payment verification will be handled separately.
+                                {t('You can continue without uploading a screenshot. Payment verification will be handled separately.')}
                             </p>
                         </div>
 
@@ -772,7 +776,7 @@ export default function TeamRegistration() {
                                     className="mt-0.5 shrink-0 text-orange-400"
                                 />
                                 <p className="text-xs leading-5 text-slate-400">
-                                    Do not enter your UPI PIN, ATM PIN, card number or banking password. Only provide your transaction reference if available.
+                                    {t('Do not enter your UPI PIN, ATM PIN, card number or banking password. Only provide your transaction reference if available.')}
                                 </p>
                             </div>
                         </div>
@@ -789,10 +793,10 @@ export default function TeamRegistration() {
 
                             <div>
                                 <h2 className="font-bold text-white">
-                                    Registration Summary
+                                    {t('Registration Summary')}
                                 </h2>
                                 <p className="text-xs text-slate-400">
-                                    Review your information before proceeding.
+                                    {t('Review your information before proceeding.')}
                                 </p>
                             </div>
                         </div>
@@ -879,7 +883,7 @@ export default function TeamRegistration() {
                             to="/"
                             className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-300 transition hover:border-slate-500 hover:bg-slate-800"
                         >
-                            Cancel
+                            {t('Cancel')}
                         </Link>
 
                         <button
@@ -888,7 +892,7 @@ export default function TeamRegistration() {
                             className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-8 py-3 font-bold text-white shadow-lg shadow-orange-950/30 transition hover:-translate-y-1 hover:shadow-orange-500/20 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                         >
                             <ShieldCheck size={19} />
-                            {isSubmitting ? 'Submitting...' : 'Submit Team Registration'}
+                            {isSubmitting ? t('Submitting...') : t('Submit Team Registration')}
                         </button>
 
                     </div>
@@ -900,7 +904,7 @@ export default function TeamRegistration() {
                         ESCL · ENGINEERING STUDENTS CRICKET LEAGUE
                     </p>
                     <p className="mt-2 text-[10px] text-slate-600">
-                        Play Together. Compete Together. Win Together.
+                        {t('Play Together. Compete Together. Win Together.')}
                     </p>
                 </footer>
 
