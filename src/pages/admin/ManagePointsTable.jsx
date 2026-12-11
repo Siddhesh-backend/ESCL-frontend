@@ -15,6 +15,8 @@ import { isNotEmpty } from '../../utils/validators'
 
 const EMPTY_FORM = {
   season: '',
+  tableType: 'OVERALL',
+  groupName: '',
   position: '',
   teamName: '',
   matchesPlayed: '',
@@ -59,7 +61,8 @@ export default function ManagePointsTable() {
     if (!debouncedSearch) return list
 
     return list.filter((row) =>
-      row.teamName?.toLowerCase().includes(debouncedSearch.toLowerCase()),
+      row.teamName?.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
+      row.groupName?.toLowerCase().includes(debouncedSearch.toLowerCase()),
     )
   }, [data, debouncedSearch])
 
@@ -72,7 +75,7 @@ export default function ManagePointsTable() {
 
   function openEdit(row) {
     setEditingId(row.id)
-    setForm({ ...EMPTY_FORM, ...row })
+    setForm({ ...EMPTY_FORM, ...row, tableType: row.tableType || 'OVERALL' })
     setErrors({})
     setModalOpen(true)
   }
@@ -86,6 +89,7 @@ export default function ManagePointsTable() {
 
     if (!isNotEmpty(form.season)) next.season = 'Required'
     if (!isNotEmpty(form.teamName)) next.teamName = 'Required'
+    if (form.tableType === 'GROUP' && !isNotEmpty(form.groupName)) next.groupName = 'Required'
 
       ;['position', 'matchesPlayed', 'won', 'lost', 'points'].forEach((field) => {
         if (!isNotEmpty(String(form[field]))) next[field] = 'Required'
@@ -101,7 +105,7 @@ export default function ManagePointsTable() {
     setSaving(true)
 
     try {
-      const payload = { ...form }
+      const payload = { ...form, groupName: form.tableType === 'GROUP' ? form.groupName.trim() : null }
 
       NUMERIC_FIELDS.forEach((field) => {
         payload[field] =
@@ -147,6 +151,7 @@ export default function ManagePointsTable() {
 
   const columns = [
     { key: 'season', label: 'Season' },
+    { key: 'tableType', label: 'Create For', render: (row) => row.tableType === 'GROUP' ? `Group - ${row.groupName || ''}` : row.tableType === 'KNOCKOUT' ? 'Knockout' : 'Overall' },
     { key: 'position', label: 'Pos' },
     { key: 'teamName', label: 'Team' },
     { key: 'matchesPlayed', label: 'P' },
@@ -291,6 +296,30 @@ export default function ManagePointsTable() {
         }
       >
         <div className="grid max-h-[60vh] grid-cols-1 gap-4 overflow-y-auto pr-1 sm:grid-cols-2">
+          <div className="sm:col-span-2">
+            <label htmlFor="pt-table-type" className="mb-1.5 block text-sm font-medium text-slate-300">Create For</label>
+            <select
+              id="pt-table-type"
+              value={form.tableType}
+              onChange={(e) => update('tableType', e.target.value)}
+              className="w-full rounded-lg border border-[#30445C] bg-[#08182b] px-3 py-2.5 text-sm text-white outline-none focus:border-orange-500"
+            >
+              <option value="OVERALL">Overall</option>
+              <option value="GROUP">Group</option>
+              <option value="KNOCKOUT">Knockout</option>
+            </select>
+          </div>
+
+          {form.tableType === 'GROUP' && (
+            <Input
+              id="pt-group-name"
+              label="Group Name"
+              value={form.groupName}
+              error={errors.groupName}
+              onChange={(e) => update('groupName', e.target.value)}
+            />
+          )}
+
           <Input
             id="pt-season"
             label="Season"
