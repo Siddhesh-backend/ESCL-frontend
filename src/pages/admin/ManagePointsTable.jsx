@@ -286,20 +286,20 @@ export default function ManagePointsTable() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-              Table Category
+              {t('Table Category')}
               <select
                 value={selectedTableType}
                 onChange={(event) => setSelectedTableType(event.target.value)}
                 className="w-full rounded-xl border border-[#30445C] bg-[#08182b] px-4 py-3 text-sm font-semibold normal-case tracking-normal text-white outline-none transition focus:border-orange-500"
               >
-                <option value="OVERALL">All Tables</option>
-                <option value="GROUP">Group Stage</option>
-                <option value="KNOCKOUT">Knockout</option>
+                <option value="OVERALL">{t("All Tables")}</option>
+                <option value="GROUP">{t("Group Stage")}</option>
+                <option value="KNOCKOUT">{t("Knockout")}</option>
               </select>
             </label>
             {selectedTableType === 'GROUP' && (
               <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-                Select Group
+                {t('Select Group')}
                 <select
                   value={activeGroupName}
                   onChange={(event) => setSelectedGroupName(event.target.value)}
@@ -308,7 +308,7 @@ export default function ManagePointsTable() {
                 >
                   {groupNames.length > 0
                     ? groupNames.map((name) => <option key={name} value={name}>{name}</option>)
-                    : <option value="">No groups available</option>}
+                    : <option value="">{t("No groups available")}</option>}
                 </select>
               </label>
             )}
@@ -352,15 +352,15 @@ export default function ManagePointsTable() {
                     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#30445C] bg-[#10243B] px-4 py-3">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="font-semibold text-white">{section.title}</h3>
-                          {section.key.startsWith('group-') && <span className="rounded-full border border-sky-400/20 bg-sky-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-300">Group Stage</span>}
-                          {section.key === 'knockout' && <span className="rounded-full border border-orange-400/20 bg-orange-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-orange-300">Knockout</span>}
-                          {section.key === 'legacy-overall' && <span className="rounded-full border border-slate-400/20 bg-slate-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">Legacy</span>}
+                          <h3 className="font-semibold text-white">{t(section.title)}</h3>
+                          {section.key.startsWith('group-') && <span className="rounded-full border border-sky-400/20 bg-sky-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-300">{t('Group Stage')}</span>}
+                          {section.key === 'knockout' && <span className="rounded-full border border-orange-400/20 bg-orange-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-orange-300">{t('Knockout')}</span>}
+                          {section.key === 'legacy-overall' && <span className="rounded-full border border-slate-400/20 bg-slate-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">{t('Legacy')}</span>}
                         </div>
-                        <p className="mt-1 text-xs text-slate-400">{section.description}</p>
+                        <p className="mt-1 text-xs text-slate-400">{t(section.description)}</p>
                       </div>
                       <span className="rounded-full border border-[#30445C] bg-[#0B1B30] px-3 py-1 text-xs font-semibold text-slate-300">
-                        {section.data.length} {section.data.length === 1 ? 'Team' : 'Teams'}
+                        {section.data.length} {t(section.data.length === 1 ? 'Team' : 'Teams')}
                       </span>
                     </div>
                     <div className="p-2 sm:p-3">
@@ -404,7 +404,7 @@ export default function ManagePointsTable() {
       >
         <div className="grid max-h-[60vh] grid-cols-1 gap-4 overflow-y-auto pr-1 sm:grid-cols-2">
           <div className="sm:col-span-2">
-            <label htmlFor="pt-table-type" className="mb-1.5 block text-sm font-medium text-slate-300">Create For</label>
+            <label htmlFor="pt-table-type" className="mb-1.5 block text-sm font-medium text-slate-300">{t("Create For")}</label>
             <select
               id="pt-table-type"
               value={form.tableType}
@@ -413,7 +413,7 @@ export default function ManagePointsTable() {
             >
               <option value="OVERALL">{t('Overall')}</option>
               <option value="GROUP">{t('Group')}</option>
-              <option value="KNOCKOUT">Knockout</option>
+              <option value="KNOCKOUT">{t("Knockout")}</option>
             </select>
           </div>
 
