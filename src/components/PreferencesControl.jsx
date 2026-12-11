@@ -1,16 +1,18 @@
+import { useId } from 'react'
 import { Languages, Moon, Sun } from 'lucide-react'
 import { usePreferences } from '../context/PreferencesContext'
 
 export default function PreferencesControl({ compact = false }) {
   const { theme, language, setLanguage, toggleTheme, t } = usePreferences()
+  const languageId = useId()
 
   return (
     <div className={`escl-preferences-control flex items-center gap-2 ${compact ? 'justify-center' : ''}`}>
-      <label className="sr-only" htmlFor="escl-language">Language</label>
+      <label className="sr-only" htmlFor={languageId}>{t('Language', 'भाषा')}</label>
       <div className="flex h-10 items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-3 text-sm text-current shadow-sm">
         <Languages size={16} aria-hidden="true" />
         <select
-          id="escl-language"
+          id={languageId}
           value={language}
           onChange={(event) => setLanguage(event.target.value)}
           className="max-w-[105px] bg-transparent text-current outline-none"
