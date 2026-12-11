@@ -84,8 +84,8 @@ const STAT_CONFIG = [
   },
 ]
 
-function getCurrentDate() {
-  return new Intl.DateTimeFormat('en-IN', {
+function getCurrentDate(language = 'en') {
+  return new Intl.DateTimeFormat(language === 'mr' ? 'mr-IN' : 'en-IN', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
@@ -176,7 +176,7 @@ function AnalyticsPlaceholder({ icon: Icon, title, description }) {
 
 export default function Dashboard() {
   const { user } = useAuth()
-  const { t } = usePreferences()
+  const { t, language } = usePreferences()
   const [stats, setStats] = useState(null)
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState(false)
