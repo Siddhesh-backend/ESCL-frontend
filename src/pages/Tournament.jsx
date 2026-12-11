@@ -332,7 +332,7 @@ export default function Tournament() {
     const [data, setData] = useState(emptyData)
     const [loading, setLoading] = useState(true)
     const [apiErrors, setApiErrors] = useState([])
-    const [selectedStage, setSelectedStage] = useState('OVERALL')
+    const [selectedStage, setSelectedStage] = useState('GROUP')
     const [selectedGroupName, setSelectedGroupName] = useState('')
 
 
@@ -410,7 +410,7 @@ export default function Tournament() {
     const activeGroupName = groupNames.includes(selectedGroupName)
         ? selectedGroupName : (groupNames[0] || '')
     const visibleStandings = data.standings
-        .filter(row => (row.tableType || 'OVERALL') === selectedStage)
+        .filter(row => row.tableType === selectedStage)
         .filter(row => selectedStage !== 'GROUP' || row.groupName === activeGroupName)
         .sort((a, b) => Number(a.position || 0) - Number(b.position || 0))
 
@@ -749,7 +749,7 @@ export default function Tournament() {
                                                 onChange={(event) => setSelectedStage(event.target.value)}
                                                 className="rounded-xl border border-white/10 bg-[#0b2038] px-4 py-3 text-sm font-semibold normal-case tracking-normal text-white outline-none transition focus:border-orange-400"
                                             >
-                                                <option value="OVERALL">Overall</option>
+                                                
                                                 <option value="GROUP">Group Stage</option>
                                                 <option value="KNOCKOUT">Knockout</option>
                                             </select>
@@ -914,8 +914,8 @@ export default function Tournament() {
                                     <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
                                         Select Points Table
                                         <select value={selectedStage} onChange={e => setSelectedStage(e.target.value)} className="rounded-xl border border-white/10 bg-[#0b2038] px-4 py-3 text-sm font-semibold text-white outline-none focus:border-orange-400">
-                                            <option value="OVERALL">Overall</option>
-                                            <option value="GROUP">Group</option>
+                                            
+                                            <option value="GROUP">Group Stage</option>
                                             <option value="KNOCKOUT">Knockout</option>
                                         </select>
                                     </label>
