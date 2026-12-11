@@ -108,7 +108,8 @@ export default function Navbar() {
           </nav>
 
           {/* Desktop Authentication Actions */}
-          <div className="hidden items-center gap-2.5 md:flex">\n            <PreferencesControl compact />
+          <div className="hidden items-center gap-2.5 md:flex">
+            <PreferencesControl compact />
             {isAuthenticated ? (
               <>
                 {isAdmin && (
@@ -216,7 +217,11 @@ export default function Navbar() {
                 </NavLink>
               ))}
 
-              <div className="mb-3 flex justify-end border-b border-white/10 pb-3">\n                <PreferencesControl compact />\n              </div>\n\n              {/* Mobile Authentication Actions */}
+              <div className="mb-3 flex justify-end border-b border-white/10 pb-3">
+                <PreferencesControl compact />
+              </div>
+
+              {/* Mobile Authentication Actions */}
               <div className="mt-3 border-t border-white/10 pt-4">
                 {isAuthenticated ? (
                   <div className="flex gap-2.5">
