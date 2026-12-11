@@ -1,11 +1,13 @@
 
 import { Search } from 'lucide-react'
+import { usePreferences } from '../context/PreferencesContext'
 
 export default function SearchBox({
   value,
   onChange,
   placeholder = 'Search...',
 }) {
+  const { t } = usePreferences()
   return (
     <div className="relative w-full sm:max-w-xs">
       <Search
@@ -17,7 +19,7 @@ export default function SearchBox({
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
+        placeholder={t(placeholder)}
         className="
           focus-ring w-full rounded-xl
           border border-[#30445C]
