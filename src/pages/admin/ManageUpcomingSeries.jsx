@@ -13,6 +13,7 @@ import Input from '../../components/Input'
 import Loader from '../../components/Loader'
 import EmptyState from '../../components/EmptyState'
 import { useToast } from '../../context/ToastContext'
+import { usePreferences } from '../../context/PreferencesContext'
 import { isNotEmpty } from '../../utils/validators'
 import { formatDate } from '../../utils/formatters'
 
@@ -22,6 +23,7 @@ const EMPTY_FORM = {
 }
 
 export default function ManageUpcomingSeries() {
+  const { t } = usePreferences()
   const { data, loading, error, refetch } = useFetch(
     () => upcomingSeriesService.getAll(),
     []
@@ -204,18 +206,18 @@ export default function ManageUpcomingSeries() {
               </div>
 
               <h1 className="font-display text-2xl font-black tracking-tight text-white sm:text-3xl">
-                Manage Upcoming Series
+                {t('Manage Upcoming Series')}
               </h1>
             </div>
 
             <p className="text-sm text-slate-400 sm:ml-[58px]">
-              Create, edit and manage your upcoming cricket series.
+              {t('Create, edit and manage your upcoming cricket series.')}
             </p>
           </div>
 
           <Button variant="primary" onClick={openCreate}>
             <Plus size={17} />
-            Add Series
+            {t('Add Series')}
           </Button>
         </div>
 
@@ -264,13 +266,13 @@ export default function ManageUpcomingSeries() {
             </div>
 
             <h3 className="text-lg font-bold text-white">
-              {search ? 'No matching series' : 'No series yet'}
+              {search ? t('No matching series') : t('No series yet')}
             </h3>
 
             <p className="mt-2 text-sm text-slate-400">
               {search
-                ? 'Try another search term.'
-                : 'Add your first upcoming series to get started.'}
+                ? t('Try another search term.')
+                : t('Add your first upcoming series to get started.')}
             </p>
 
             {!search && (
@@ -295,7 +297,7 @@ export default function ManageUpcomingSeries() {
                 variant="ghost"
                 onClick={() => setModalOpen(false)}
               >
-                Cancel
+                {t('Cancel')}
               </Button>
 
               <Button
@@ -303,7 +305,7 @@ export default function ManageUpcomingSeries() {
                 loading={saving}
                 onClick={handleSave}
               >
-                {editingId ? 'Save Changes' : 'Create Series'}
+                {editingId ? t('Save Changes') : t('Create Series')}
               </Button>
             </>
           }
@@ -348,17 +350,17 @@ export default function ManageUpcomingSeries() {
                 loading={deleting}
                 onClick={handleDelete}
               >
-                Delete Series
+                {t('Delete Series')}
               </Button>
             </>
           }
         >
           <p className="text-sm leading-6 text-slate-300">
-            Are you sure you want to delete{' '}
+            {t('Are you sure you want to delete')}{' '}
             <strong className="text-white">
               {deleteTarget?.seriesName}
             </strong>
-            ? This action cannot be undone.
+            {t('? This action cannot be undone.')}
           </p>
         </Modal>
       </div>
