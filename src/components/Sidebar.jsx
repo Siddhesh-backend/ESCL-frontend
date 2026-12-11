@@ -66,7 +66,7 @@ const LINKS = [
 
 export default function Sidebar() {
   const { t } = usePreferences()
-  const translate = (label) => ({ Dashboard: t('Dashboard', 'डॅशबोर्ड'), 'Manage Players': t('Manage Players', 'खेळाडू व्यवस्थापन'), 'Team Registrations': t('Team Registrations', 'संघ नोंदणी'), 'Manage Schedule': t('Manage Schedule', 'वेळापत्रक व्यवस्थापन'), 'Manage Series': t('Manage Series', 'मालिका व्यवस्थापन'), 'Tournament Management': t('Tournament Management', 'स्पर्धा व्यवस्थापन'), 'Manage Points Table': t('Manage Points Table', 'गुणतालिका व्यवस्थापन'), 'Manage Messages': t('Manage Messages', 'संदेश व्यवस्थापन') }[label] || label)
+  const translate = (label) => ({ Dashboard: t('Dashboard', 'डॅशबोर्ड'), 'Manage Players': t('Manage Players', 'खेळाडू व्यवस्थापन'), 'Team Registrations': t('Team Registrations', 'संघ नोंदणी'), 'Manage Schedule': t('Manage Schedule', 'वेळापत्रक व्यवस्थापन'), 'Manage Series': t('Manage Series', 'मालिका व्यवस्थापन'), 'Tournament Management': t('Tournament Management', 'स्पर्धा व्यवस्थापन'), 'Manage Points Table': t('Manage Points Table', 'गुणतालिका व्यवस्थापन'), 'Manage Messages': t('Manage Messages', 'संदेश व्यवस्थापन'), Players: t('Players', 'खेळाडू'), Teams: t('Teams', 'संघ'), Schedule: t('Schedule', 'वेळापत्रक'), Series: t('Series', 'मालिका'), Tournament: t('Tournament', 'स्पर्धा'), Points: t('Points', 'गुण'), Messages: t('Messages', 'संदेश') }[label] || label)
   const linkClass = ({ isActive }) =>
     `focus-ring flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${isActive
       ? 'bg-orange-500 text-white'
