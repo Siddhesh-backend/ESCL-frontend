@@ -243,7 +243,27 @@ const MARATHI_TRANSLATIONS = {
   "Join the journey": "या प्रवासात सहभागी व्हा",
   "Help build the next ESCL story.": "ESCL ची पुढील कहाणी घडवण्यात मदत करा.",
   "Bring your team to the league or partner with us to support campus cricket.": "तुमचा संघ लीगमध्ये आणा किंवा महाविद्यालयीन क्रिकेटला पाठिंबा देण्यासाठी आमचे भागीदार बना.",
-  "Loading tournament information...": "स्पर्धेची माहिती लोड होत आहे..."
+  "Loading tournament information...": "स्पर्धेची माहिती लोड होत आहे...",
+  "All": "सर्व",
+  "Close": "बंद करा",
+  "Pagination": "पृष्ठक्रमांकन",
+  "Previous page": "मागील पृष्ठ",
+  "Next page": "पुढील पृष्ठ",
+  "Page": "पृष्ठ",
+  "of": "पैकी",
+  "Dismiss notification": "सूचना बंद करा",
+  "Scheduled": "नियोजित",
+  "Completed": "पूर्ण",
+  "Finished": "समाप्त",
+  "Live": "थेट",
+  "Upcoming": "आगामी",
+  "Cancelled": "रद्द",
+  "League Office": "लीग कार्यालय",
+  "Date to be announced": "तारीख लवकरच जाहीर केली जाईल",
+  "Scheduled Match": "नियोजित सामना",
+  "Tournament Match": "स्पर्धेतील सामना",
+  "Group - ": "गट - ",
+  "Overall": "एकूण"
 }
 
 export default MARATHI_TRANSLATIONS
