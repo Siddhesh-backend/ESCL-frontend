@@ -359,13 +359,13 @@ export default function Dashboard() {
             <div className="grid gap-5 xl:grid-cols-2">
               <AnalyticsPlaceholder
                 icon={TrendingUp}
-                title="Registrations Over Time"
+                title={localizeDashboard("Registrations Over Time", t)}
                 description="Track player registration trends across the season."
               />
 
               <AnalyticsPlaceholder
                 icon={Trophy}
-                title="Points Table Movement"
+                title={localizeDashboard("Points Table Movement", t)}
                 description="Follow team standings and performance over time."
               />
             </div>
