@@ -1,10 +1,13 @@
 
+import { usePreferences } from '../context/PreferencesContext'
+
 export default function EmptyState({
   icon: Icon,
   title,
   description,
   action,
 }) {
+  const { t } = usePreferences()
   return (
     <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#30445C] bg-[#0B1B30]/70 px-6 py-14 text-center sm:py-16">
       {Icon && (
@@ -14,12 +17,12 @@ export default function EmptyState({
       )}
 
       <h3 className="mt-2 text-lg font-bold text-white">
-        {title}
+        {t(title)}
       </h3>
 
       {description && (
         <p className="mt-2 max-w-sm text-sm leading-6 text-slate-400">
-          {description}
+          {t(description)}
         </p>
       )}
 
