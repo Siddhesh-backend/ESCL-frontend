@@ -65,7 +65,7 @@ export default function ManagePointsTable() {
   const filtered = useMemo(() => {
     const query = debouncedSearch.toLowerCase()
     return (data || [])
-      .filter((row) => (row.tableType || 'OVERALL') === selectedTableType)
+      .filter((row) => selectedTableType === 'OVERALL' || row.tableType === selectedTableType)
       .filter((row) => selectedTableType !== 'GROUP' || row.groupName === activeGroupName)
       .filter((row) => !query ||
         row.teamName?.toLowerCase().includes(query) ||
@@ -267,9 +267,9 @@ export default function ManagePointsTable() {
           <div className="flex items-center justify-between gap-3 border-b border-[#243B53] bg-[#10243B] px-4 py-4 sm:px-5">
             <div>
               <h2 className="font-semibold text-white">
-                {selectedTableType === 'GROUP' ? `${activeGroupName || 'Group'} Standings` : selectedTableType === 'KNOCKOUT' ? 'Knockout Standings' : 'Overall Standings'}
+                {selectedTableType === 'GROUP' ? `${activeGroupName || 'Group'} Standings` : selectedTableType === 'KNOCKOUT' ? 'Knockout Standings' : 'All Points Tables'}
               </h2>
-              <p className="mt-1 text-xs text-slate-400">Showing only the selected points table category.</p>
+              <p className="mt-1 text-xs text-slate-400">{selectedTableType === 'OVERALL' ? 'Group Stage and Knockout standings are shown together, with their categories clearly labelled.' : 'Showing only the selected points table category.'}</p>
             </div>
 
             {!loading && !error && (
