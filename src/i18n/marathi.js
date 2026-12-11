@@ -561,7 +561,15 @@ const MARATHI_TRANSLATIONS = {
   "PENDING": "प्रलंबित",
   "APPROVED": "मंजूर",
   "REJECTED": "नाकारले",
-  "VERIFIED": "पडताळले"
+  "VERIFIED": "पडताळले",
+  "We're Here to Help": "आम्ही मदतीसाठी येथे आहोत",
+  "Contact the league office for enquiries about matches, registrations and sponsorships.": "सामने, नोंदणी आणि प्रायोजकत्वाबद्दल चौकशीसाठी लीग कार्यालयाशी संपर्क साधा.",
+  "Message sent successfully!": "संदेश यशस्वीरित्या पाठवला!",
+  "Thanks for reaching out. The ESCL team typically replies within 2 business days.": "संपर्क साधल्याबद्दल धन्यवाद. ESCL टीम साधारणपणे २ कामकाजाच्या दिवसांत उत्तर देते.",
+  "Send Another Message": "आणखी एक संदेश पाठवा",
+  "Match Interest": "सामन्याबद्दल आवड",
+  "Select an option": "पर्याय निवडा",
+  "Send Message": "संदेश पाठवा"
 }
 
 export default MARATHI_TRANSLATIONS
