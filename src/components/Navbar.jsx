@@ -37,7 +37,7 @@ export default function Navbar() {
   const closeMenu = () => setOpen(false)
 
   const linkClass = ({ isActive }) =>
-    `group relative py-2 text-sm font-semibold uppercase tracking-wide
+    `group relative py-2 text-[13px] font-semibold uppercase tracking-[0.045em] whitespace-nowrap
      transition-all duration-300
      ${isActive ? 'text-orange-400' : 'text-white/75 hover:text-white'}
      after:absolute after:-bottom-1 after:left-0 after:h-[2px]
@@ -59,7 +59,7 @@ export default function Navbar() {
       >
         <div
           className="
-            mx-auto flex h-[72px] max-w-7xl
+            mx-auto flex h-[68px] max-w-7xl
             items-center justify-between
             px-4 sm:px-6 lg:px-8
           "
@@ -94,7 +94,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-5 lg:gap-7 lg:flex">
+          <nav className="hidden items-center gap-3 xl:gap-5 lg:flex">
             {NAV_LINKS.map((link) => (
               <NavLink
                 key={link.to}
@@ -109,7 +109,6 @@ export default function Navbar() {
 
           {/* Desktop Authentication Actions */}
           <div className="hidden items-center gap-2.5 lg:flex">
-            <PreferencesControl compact />
             {isAuthenticated ? (
               <>
                 {isAdmin && (
@@ -168,6 +167,7 @@ export default function Navbar() {
                 </Link>
               </>
             )}
+            <PreferencesControl compact />
           </div>
 
           {/* Mobile Dropdown Toggle */}
