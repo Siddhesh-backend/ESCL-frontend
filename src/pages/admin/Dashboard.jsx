@@ -10,7 +10,7 @@ import {
   Activity,
   BarChart3,
   ShieldCheck,
-  RefreshCw,
+  {t('Refresh', 'रिफ्रेश')}Cw,
   Clock3,
 } from 'lucide-react'
 
@@ -21,6 +21,29 @@ import contactService from '../../services/contactService'
 import Card from '../../components/Card'
 import Loader from '../../components/Loader'
 import { useAuth } from '../../context/AuthContext'
+import { usePreferences } from '../../context/PreferencesContext'
+
+const MR = {
+  'Registered Players': 'नोंदणीकृत खेळाडू', 'Total player profiles': 'एकूण खेळाडू प्रोफाइल',
+  'Scheduled Matches': 'नियोजित सामने', 'Matches in the schedule': 'वेळापत्रकातील सामने',
+  'Upcoming Series': 'आगामी मालिका', 'Published series': 'प्रकाशित मालिका',
+  'Contact Messages': 'संपर्क संदेश', 'Messages received': 'प्राप्त झालेले संदेश',
+  Total: 'एकूण', 'Analytics not connected yet': 'विश्लेषण अद्याप जोडलेले नाही',
+  'Connect historical data to display accurate trends and visual reports here.': 'अचूक ट्रेंड आणि अहवाल पाहण्यासाठी ऐतिहासिक डेटा जोडा.',
+  '{t('ESCL Administration', 'ESCL प्रशासन')}': 'ESCL प्रशासन', '{t('Welcome back', 'पुन्हा स्वागत आहे')}': 'पुन्हा स्वागत आहे',
+  '{t('Monitor your league activity, registrations and upcoming cricket events from one place.', 'लीगची हालचाल, नोंदणी आणि आगामी क्रिकेट सामने एकाच ठिकाणी पाहा.')}': 'लीगची हालचाल, नोंदणी आणि आगामी क्रिकेट सामने एकाच ठिकाणी पाहा.',
+  {t('Refresh', 'रिफ्रेश')}: 'रिफ्रेश', '{t('League Overview', 'लीगचा आढावा')}': 'लीगचा आढावा',
+  '{t('Summary based on available ESCL records', 'उपलब्ध ESCL नोंदींवर आधारित सारांश')}': 'उपलब्ध ESCL नोंदींवर आधारित सारांश',
+  '{t('Admin overview', 'प्रशासकीय आढावा')}': 'प्रशासकीय आढावा', 'Some data could not be loaded. Failed sections are shown as unavailable; try {t('Refresh', 'रिफ्रेश')} to retry.': 'काही माहिती लोड झाली नाही. संबंधित विभाग उपलब्ध नाहीत; पुन्हा प्रयत्न करण्यासाठी रिफ्रेश करा.',
+  '{t('Analytics & Insights', 'विश्लेषण आणि माहिती')}': 'विश्लेषण आणि माहिती',
+  '{t('Visual reporting will be available when historical analytics data is connected.', 'ऐतिहासिक विश्लेषण डेटा जोडल्यानंतर दृश्य अहवाल उपलब्ध होतील.')}': 'ऐतिहासिक विश्लेषण डेटा जोडल्यानंतर दृश्य अहवाल उपलब्ध होतील.',
+  '{t('Registrations Over Time', 'कालावधीनुसार नोंदणी')}': 'कालावधीनुसार नोंदणी', '{t('Track player registration trends across the season.', 'संपूर्ण हंगामातील खेळाडू नोंदणीचा कल पाहा.')}': 'संपूर्ण हंगामातील खेळाडू नोंदणीचा कल पाहा.',
+  '{t('Points Table Movement', 'गुणतालिकेतील बदल')}': 'गुणतालिकेतील बदल', '{t('Follow team standings and performance over time.', 'संघांची क्रमवारी आणि कामगिरीतील बदल पाहा.')}': 'संघांची क्रमवारी आणि कामगिरीतील बदल पाहा.',
+  '{t('ESCL Admin Dashboard', 'ESCL प्रशासकीय डॅशबोर्ड')}': 'ESCL प्रशासकीय डॅशबोर्ड',
+  '{t('Statistics reflect the records currently returned by the services.', 'आकडेवारी सध्या सेवांकडून मिळालेल्या नोंदींवर आधारित आहे.')}': 'आकडेवारी सध्या सेवांकडून मिळालेल्या नोंदींवर आधारित आहे.'
+}
+
+function localize(text, t) { return t(text, MR[text] || text) }
 
 const STAT_CONFIG = [
   {
@@ -72,6 +95,7 @@ function getCurrentDate() {
 
 function DashboardStat({ item, value }) {
   const Icon = item.icon
+  const { t } = usePreferences()
 
   return (
     <Card>
@@ -81,10 +105,10 @@ function DashboardStat({ item, value }) {
         <div className="relative flex items-start justify-between gap-3">
           <div>
             <p className="text-sm font-medium text-slate-400">
-              {item.label}
+              {localize(item.label, t)}
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              {item.description}
+              {localize(item.description, t)}
             </p>
           </div>
 
@@ -117,6 +141,7 @@ function DashboardStat({ item, value }) {
 }
 
 function AnalyticsPlaceholder({ icon: Icon, title, description }) {
+  const { t } = usePreferences()
   return (
     <Card>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -124,7 +149,7 @@ function AnalyticsPlaceholder({ icon: Icon, title, description }) {
           <h2 className="font-display text-lg font-bold text-white">
             {title}
           </h2>
-          <p className="mt-1 text-sm text-slate-400">{description}</p>
+          <p className="mt-1 text-sm text-slate-400">{localize(description, t)}</p>
         </div>
 
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-orange-400">
@@ -151,10 +176,11 @@ function AnalyticsPlaceholder({ icon: Icon, title, description }) {
 
 export default function Dashboard() {
   const { user } = useAuth()
+  const { t } = usePreferences()
   const [stats, setStats] = useState(null)
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState(false)
-  const [refreshKey, setRefreshKey] = useState(0)
+  const [refreshKey, set{t('Refresh', 'रिफ्रेश')}Key] = useState(0)
 
   useEffect(() => {
     let active = true
@@ -222,12 +248,12 @@ export default function Dashboard() {
             <div className="mb-3 flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-orange-400 shadow-[0_0_12px_rgba(251,146,60,0.55)]" />
               <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-orange-400">
-                ESCL Administration
+                {t('ESCL Administration', 'ESCL प्रशासन')}
               </p>
             </div>
 
             <h1 className="font-display text-3xl font-black tracking-tight text-white sm:text-4xl">
-              Welcome back
+              {t('Welcome back', 'पुन्हा स्वागत आहे')}
               {firstName ? (
                 <>
                   <span className="text-orange-400">, {firstName}</span>
@@ -236,7 +262,7 @@ export default function Dashboard() {
             </h1>
 
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400 sm:text-base">
-              Monitor your league activity, registrations and upcoming cricket events from one place.
+              {t('Monitor your league activity, registrations and upcoming cricket events from one place.', 'लीगची हालचाल, नोंदणी आणि आगामी क्रिकेट सामने एकाच ठिकाणी पाहा.')}
             </p>
           </div>
 
@@ -250,15 +276,15 @@ export default function Dashboard() {
 
             <button
               type="button"
-              onClick={() => setRefreshKey((key) => key + 1)}
+              onClick={() => set{t('Refresh', 'रिफ्रेश')}Key((key) => key + 1)}
               disabled={loading}
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-orange-400/25 bg-orange-500/10 px-4 py-3 text-sm font-semibold text-orange-300 transition hover:border-orange-400/50 hover:bg-orange-500/15 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <RefreshCw
+              <{t('Refresh', 'रिफ्रेश')}Cw
                 size={16}
                 className={loading ? 'animate-spin' : ''}
               />
-              Refresh
+              {t('Refresh', 'रिफ्रेश')}
             </button>
           </div>
         </header>
@@ -271,15 +297,15 @@ export default function Dashboard() {
                 id="overview-heading"
                 className="font-display text-xl font-bold text-white"
               >
-                League Overview
+                {t('League Overview', 'लीगचा आढावा')}
               </h2>
               <p className="mt-1 text-xs text-slate-500">
-                Summary based on available ESCL records
+                {t('Summary based on available ESCL records', 'उपलब्ध ESCL नोंदींवर आधारित सारांश')}
               </p>
             </div>
 
             <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400">
-              Admin overview
+              {t('Admin overview', 'प्रशासकीय आढावा')}
             </span>
           </div>
 
@@ -294,7 +320,7 @@ export default function Dashboard() {
                   role="status"
                   className="mb-4 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3 text-sm leading-6 text-amber-200"
                 >
-                  Some data could not be loaded. Failed sections are shown as unavailable; try Refresh to retry.
+                  Some data could not be loaded. Failed sections are shown as unavailable; try {t('Refresh', 'रिफ्रेश')} to retry.
                 </div>
               )}
 
@@ -323,24 +349,24 @@ export default function Dashboard() {
                 id="analytics-heading"
                 className="font-display text-xl font-bold text-white"
               >
-                Analytics & Insights
+                {t('Analytics & Insights', 'विश्लेषण आणि माहिती')}
               </h2>
               <p className="mt-1 text-xs text-slate-500">
-                Visual reporting will be available when historical analytics data is connected.
+                {t('Visual reporting will be available when historical analytics data is connected.', 'ऐतिहासिक विश्लेषण डेटा जोडल्यानंतर दृश्य अहवाल उपलब्ध होतील.')}
               </p>
             </div>
 
             <div className="grid gap-5 xl:grid-cols-2">
               <AnalyticsPlaceholder
                 icon={TrendingUp}
-                title="Registrations Over Time"
-                description="Track player registration trends across the season."
+                title="{t('Registrations Over Time', 'कालावधीनुसार नोंदणी')}"
+                description="{t('Track player registration trends across the season.', 'संपूर्ण हंगामातील खेळाडू नोंदणीचा कल पाहा.')}"
               />
 
               <AnalyticsPlaceholder
                 icon={Trophy}
-                title="Points Table Movement"
-                description="Follow team standings and performance over time."
+                title="{t('Points Table Movement', 'गुणतालिकेतील बदल')}"
+                description="{t('Follow team standings and performance over time.', 'संघांची क्रमवारी आणि कामगिरीतील बदल पाहा.')}"
               />
             </div>
           </section>
@@ -350,11 +376,11 @@ export default function Dashboard() {
         <footer className="mt-8 flex flex-col gap-3 border-t border-white/[0.08] pt-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2 text-xs text-slate-500">
             <ShieldCheck size={15} className="text-orange-400" />
-            <span>ESCL Admin Dashboard</span>
+            <span>{t('ESCL Admin Dashboard', 'ESCL प्रशासकीय डॅशबोर्ड')}</span>
           </div>
 
           <p className="text-xs text-slate-500">
-            Statistics reflect the records currently returned by the services.
+            {t('Statistics reflect the records currently returned by the services.', 'आकडेवारी सध्या सेवांकडून मिळालेल्या नोंदींवर आधारित आहे.')}
           </p>
         </footer>
       </div>
