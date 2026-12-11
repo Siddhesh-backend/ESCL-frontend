@@ -72,7 +72,7 @@ function ContactInfoCard({ icon: Icon, label, value }) {
         </p>
 
         <p className="mt-1 break-words text-sm font-semibold leading-6 text-[#F3F0E8]">
-          {value}
+          {t(value)}
         </p>
       </div>
     </div>
@@ -89,7 +89,7 @@ function PanelHeader({ icon: Icon, title, subtitle }) {
 
       <div>
         <h3 className="font-display text-lg font-bold text-[#F3F0E8]">
-          {title}
+          {t(title)}
         </h3>
         <p className="mt-1 text-xs text-slate-400">
           {t(subtitle)}
@@ -334,13 +334,12 @@ export default function Contact() {
                 <div className="flex items-center gap-2 text-orange-300">
                   <Sparkles size={15} />
                   <span className="text-xs font-bold uppercase tracking-wider">
-                    We're Here to Help
+                    {t("We're Here to Help")}
                   </span>
                 </div>
 
                 <p className="mt-2 text-xs leading-6 text-slate-400">
-                  Contact the league office for enquiries about matches,
-                  registrations and sponsorships.
+                  {t('Contact the league office for enquiries about matches, registrations and sponsorships.')}
                 </p>
               </div>
             </div>
@@ -364,12 +363,11 @@ export default function Contact() {
                     </div>
 
                     <h3 className="mt-5 font-display text-2xl font-extrabold text-[#F3F0E8]">
-                      Message sent successfully!
+                      {t('Message sent successfully!')}
                     </h3>
 
                     <p className="mt-3 max-w-md text-sm leading-7 text-slate-400">
-                      Thanks for reaching out. The ESCL team typically
-                      replies within 2 business days.
+                      {t('Thanks for reaching out. The ESCL team typically replies within 2 business days.')}
                     </p>
 
                     <Button
@@ -378,7 +376,7 @@ export default function Contact() {
                       onClick={() => setSubmitted(false)}
                       className="mt-6"
                     >
-                      Send Another Message
+                      {t('Send Another Message')}
                     </Button>
                   </div>
                 </>
@@ -445,7 +443,7 @@ export default function Contact() {
                         htmlFor="matchInterest"
                         className="text-sm font-semibold text-[#D8DEE8]"
                       >
-                        Match Interest
+                        {t('Match Interest')}
                       </label>
 
                       <select
@@ -477,7 +475,7 @@ export default function Contact() {
                         htmlFor="message"
                         className="text-sm font-semibold text-[#D8DEE8]"
                       >
-                        Message
+                        {t('Message')}
                       </label>
 
                       <textarea
@@ -509,7 +507,7 @@ export default function Contact() {
                         loading={loading}
                         className="w-full"
                       >
-                        Send Message
+                        {t('Send Message')}
                         <Send size={17} />
                       </Button>
                     </div>
