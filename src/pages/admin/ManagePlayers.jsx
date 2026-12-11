@@ -25,6 +25,7 @@ import Input from '../../components/Input'
 import Loader from '../../components/Loader'
 import EmptyState from '../../components/EmptyState'
 import { useToast } from '../../context/ToastContext'
+import { usePreferences } from '../../context/PreferencesContext'
 import {
   isValidEmail,
   isNotEmpty,
@@ -60,6 +61,7 @@ const getList = (data) => {
 }
 
 export default function ManagePlayers() {
+  const { t } = usePreferences()
   const { data, loading, error, refetch } = useFetch(
     () => playerService.getAll(),
     []
@@ -476,11 +478,11 @@ export default function ManagePlayers() {
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#243B53] pb-6">
           <div>
             <h1 className="font-display text-3xl font-black tracking-tight text-white">
-              Manage Players
+              {t('Manage Players')}
             </h1>
 
             <p className="mt-1 text-sm text-slate-400">
-              Manage invited players and team registration rosters separately.
+              {t('Manage invited players and team registration rosters separately.')}
             </p>
 
             <p className="mt-3 inline-flex rounded-full border border-orange-400/20 bg-orange-500/10 px-3 py-1.5 text-xs font-semibold text-orange-300">
@@ -496,7 +498,7 @@ export default function ManagePlayers() {
                 onClick={() => setPdfMenuOpen((current) => !current)}
               >
                 <FileDown size={16} />
-                Download PDF
+                {t('Download PDF')}
                 <ChevronDown size={16} />
               </Button>
 
@@ -510,7 +512,7 @@ export default function ManagePlayers() {
                     <FileDown size={17} className="text-orange-400" />
                     <span>
                       <span className="block font-semibold">
-                        Invited Players PDF
+                        {t('Invited Players PDF')}
                       </span>
                       <span className="text-xs text-slate-400">
                         {invitedPlayers.length} players
@@ -528,7 +530,7 @@ export default function ManagePlayers() {
                     <FileDown size={17} className="text-sky-400" />
                     <span>
                       <span className="block font-semibold">
-                        Team Registration PDF
+                        {t('Team Registration PDF')}
                       </span>
                       <span className="text-xs text-slate-400">
                         {teamPlayers.length} players
@@ -544,7 +546,7 @@ export default function ManagePlayers() {
               onClick={openCreate}
             >
               <Plus size={16} />
-              Add Player
+              {t('Add Player')}
             </Button>
           </div>
         </div>
@@ -572,10 +574,10 @@ export default function ManagePlayers() {
 
               <div>
                 <h2 className="text-lg font-bold text-white">
-                  Invited Player Registrations
+                  {t('Invited Player Registrations')}
                 </h2>
                 <p className="mt-1 text-xs text-slate-400">
-                  Players registered through the invited player form.
+                  {t('Players registered through the invited player form.')}
                 </p>
               </div>
 
@@ -647,10 +649,10 @@ export default function ManagePlayers() {
 
               <div>
                 <h2 className="text-lg font-bold text-white">
-                  Team Registration Players
+                  {t('Team Registration Players')}
                 </h2>
                 <p className="mt-1 text-xs text-slate-400">
-                  Players registered as part of a team roster.
+                  {t('Players registered as part of a team roster.')}
                 </p>
               </div>
 
@@ -669,7 +671,7 @@ export default function ManagePlayers() {
               {teamsLoading && (
                 <div className="flex items-center justify-center gap-2 py-10 text-sm text-slate-400">
                   <RefreshCw size={17} className="animate-spin" />
-                  Loading team registration players...
+                  {t('Loading team registration players...')}
                 </div>
               )}
 
@@ -707,11 +709,11 @@ export default function ManagePlayers() {
                       <table className="w-full min-w-[720px] text-left text-sm">
                         <thead className="border-b border-[#243B53] bg-[#10233B] text-xs uppercase tracking-wide text-slate-400">
                           <tr>
-                            <th className="px-4 py-4">Player Name</th>
-                            <th className="px-4 py-4">Team Name</th>
-                            <th className="px-4 py-4">College ID</th>
-                            <th className="px-4 py-4">Jersey No.</th>
-                            <th className="px-4 py-4">Contact</th>
+                            <th className="px-4 py-4">{t('Player Name')}</th>
+                            <th className="px-4 py-4">{t('Team Name')}</th>
+                            <th className="px-4 py-4">{t('College ID')}</th>
+                            <th className="px-4 py-4">{t('Jersey No.')}</th>
+                            <th className="px-4 py-4">{t('Contact')}</th>
                           </tr>
                         </thead>
 
@@ -773,7 +775,7 @@ export default function ManagePlayers() {
                 loading={saving}
                 onClick={handleSave}
               >
-                Create Player
+                {t('Create Player')}
               </Button>
             </>
           }
@@ -891,7 +893,7 @@ export default function ManagePlayers() {
               variant="ghost"
               onClick={() => setViewTarget(null)}
             >
-              Close
+              {t('Close')}
             </Button>
           }
         >
@@ -912,7 +914,7 @@ export default function ManagePlayers() {
                     rel="noopener noreferrer"
                     className="mt-1 block break-all text-sm text-orange-400 underline"
                   >
-                    Open Profile
+                    {t('Open Profile')}
                   </a>
                 ) : (
                   <p className="mt-1 break-words text-sm font-medium text-white">
@@ -943,17 +945,17 @@ export default function ManagePlayers() {
                 loading={deleting}
                 onClick={handleDelete}
               >
-                Delete
+                {t('Delete')}
               </Button>
             </>
           }
         >
           <p className="text-sm leading-6 text-slate-300">
-            Are you sure you want to delete{' '}
+            {t('Are you sure you want to delete')}{' '}
             <strong className="text-white">
               {getPlayerName(deleteTarget)}
             </strong>
-            ? This action cannot be undone.
+            {t('? This action cannot be undone.')}
           </p>
         </Modal>
       </div>
