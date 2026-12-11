@@ -1,5 +1,6 @@
 
 import { Link } from 'react-router-dom'
+import { usePreferences } from '../context/PreferencesContext'
 import {
   UserPlus,
   UserRound,
@@ -53,6 +54,7 @@ function FormSection({ icon: Icon, title, children }) {
 }
 
 export default function Register() {
+  const { t } = usePreferences()
   return (
     <main className="relative isolate min-h-screen overflow-hidden bg-[#061326] px-4 py-8 text-white sm:px-6 sm:py-12">
 
@@ -95,7 +97,7 @@ export default function Register() {
           className="mb-7 inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition hover:text-orange-400"
         >
           <ArrowLeft size={16} />
-          Back to Home
+          {t('Back to Home')}
         </Link>
 
         {/* Page Heading */}
@@ -113,8 +115,7 @@ export default function Register() {
           </h1>
 
           <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-300 sm:text-base">
-            Create your player profile and get ready to be part of the
-            ESCL cricket journey.
+            {t('Create your player profile and get ready to be part of the ESCL cricket journey.')}
           </p>
         </div>
 
@@ -126,16 +127,15 @@ export default function Register() {
 
           <div>
             <h2 className="text-sm font-extrabold uppercase tracking-wider text-orange-400 sm:text-base">
-              Invited Participants Only
+              {t('Invited Participants Only')}
             </h2>
 
             <p className="mt-1 text-sm leading-6 text-slate-200">
-              This registration is exclusively for invited ESCL league
-              participants.
+              {t('This registration is exclusively for invited ESCL league participants.')}
             </p>
 
             <p className="mt-1 text-xs font-medium text-orange-300/90">
-              Registration is currently closed to the public.
+              {t('Registration is currently closed to the public.')}
             </p>
           </div>
         </div>
@@ -147,11 +147,11 @@ export default function Register() {
           <div className="flex flex-col gap-3 border-b border-white/10 bg-white/[0.04] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
             <div>
               <h2 className="font-display text-lg font-bold text-white">
-                Create your player profile
+                {t('Create your player profile')}
               </h2>
 
               <p className="mt-1 text-xs text-slate-300">
-                Player registration preview.
+                {t('Player registration preview.')}
               </p>
             </div>
 
@@ -298,8 +298,7 @@ export default function Register() {
 
               <div className="rounded-xl border border-white/[0.10] bg-white/[0.04] px-4 py-3">
                 <p className="text-xs leading-5 text-slate-300">
-                  Please make sure your details are correct before submitting.
-                  Your account will be created using the information provided.
+                  {t('Please make sure your details are correct before submitting. Your account will be created using the information provided.')}
                 </p>
               </div>
 
@@ -309,7 +308,7 @@ export default function Register() {
                 disabled
                 className="mt-1 w-full"
               >
-                Registration Currently Unavailable
+                {t('Registration Currently Unavailable')}
               </Button>
             </fieldset>
           </form>
@@ -317,13 +316,13 @@ export default function Register() {
           {/* Footer */}
           <div className="border-t border-white/10 bg-black/20 px-5 py-5 text-center">
             <p className="text-sm text-slate-300">
-              Registration is available only to invited participants.
+              {t('Registration is available only to invited participants.')}
             </p>
           </div>
         </div>
 
         <p className="mt-6 text-center text-xs text-slate-400">
-          ESCL · Play with passion. Compete with pride.
+          {t('ESCL · Play with passion. Compete with pride.')}
         </p>
       </div>
     </main>
