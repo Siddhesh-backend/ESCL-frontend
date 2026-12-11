@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import MARATHI_TRANSLATIONS from '../i18n/marathi'
 
 const PreferencesContext = createContext(null)
 
@@ -23,7 +24,7 @@ export function PreferencesProvider({ children }) {
     setTheme,
     setLanguage,
     toggleTheme: () => setTheme((current) => current === 'dark' ? 'light' : 'dark'),
-    t: (english, marathi) => language === 'mr' ? (marathi || english) : english,
+    t: (english, marathi) => language === 'mr' ? (marathi || MARATHI_TRANSLATIONS[english] || english) : english,
   }), [theme, language])
 
   return <PreferencesContext.Provider value={value}>{children}</PreferencesContext.Provider>
