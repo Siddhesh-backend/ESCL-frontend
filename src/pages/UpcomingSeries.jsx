@@ -358,10 +358,10 @@ export default function UpcomingSeries() {
 
 
             <h1 className="escl-rise mt-7 font-display text-[2.8rem] font-black leading-[0.98] tracking-tight min-[380px]:text-5xl sm:text-6xl lg:text-7xl">
-              <span className="escl-animated-heading">UPCOMING</span>
+              <span className="escl-animated-heading">{t("UPCOMING")}</span>
 
               <span className="mt-2 block pb-2">
-                <span className="escl-animated-heading">SERIES</span>
+                <span className="escl-animated-heading">{t("SERIES")}</span>
                 <span className="text-[#F5F1E8]"></span>
               </span>
             </h1>
