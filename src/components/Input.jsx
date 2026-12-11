@@ -1,3 +1,4 @@
+import { usePreferences } from '../context/PreferencesContext'
 
 export default function Input({
   label,
@@ -6,6 +7,7 @@ export default function Input({
   className = '',
   ...rest
 }) {
+  const { t } = usePreferences()
   return (
     <div className="flex flex-col gap-2">
       {label && (
@@ -13,7 +15,7 @@ export default function Input({
           htmlFor={id}
           className="text-sm font-semibold text-slate-200"
         >
-          {label}
+          {t(label)}
         </label>
       )}
 
@@ -36,11 +38,14 @@ export default function Input({
           ${className}
         `}
         {...rest}
+        placeholder={rest.placeholder ? t(rest.placeholder) : undefined}
+        title={rest.title ? t(rest.title) : undefined}
+        aria-label={rest['aria-label'] ? t(rest['aria-label']) : undefined}
       />
 
       {error && (
         <span className="text-xs font-medium text-red-400">
-          {error}
+          {t(error)}
         </span>
       )}
     </div>

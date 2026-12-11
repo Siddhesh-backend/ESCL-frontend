@@ -14,6 +14,7 @@ import Input from '../../components/Input'
 import Loader from '../../components/Loader'
 import EmptyState from '../../components/EmptyState'
 import { useToast } from '../../context/ToastContext'
+import { usePreferences } from '../../context/PreferencesContext'
 import { isNotEmpty } from '../../utils/validators'
 import { formatDate, statusColor } from '../../utils/formatters'
 import { MATCH_STATUS } from '../../utils/constants'
@@ -31,6 +32,7 @@ const EMPTY_FORM = {
 }
 
 export default function ManageSchedule() {
+  const { t } = usePreferences()
   const { data, loading, error, refetch } = useFetch(
     () => scheduleService.getAll(),
     []
@@ -195,7 +197,7 @@ export default function ManageSchedule() {
             onClick={() => openEdit(row)}
             className="rounded-lg p-2 text-sky-400 transition hover:bg-sky-400/10 hover:text-sky-300"
             aria-label={`Edit ${row.matchName}`}
-            title="Edit Match"
+            title={t("Edit Match")}
           >
             <Pencil size={16} />
           </button>
@@ -205,7 +207,7 @@ export default function ManageSchedule() {
             onClick={() => setDeleteTarget(row)}
             className="rounded-lg p-2 text-red-400 transition hover:bg-red-500/10 hover:text-red-300"
             aria-label={`Delete ${row.matchName}`}
-            title="Delete Match"
+            title={t("Delete Match")}
           >
             <Trash2 size={16} />
           </button>
@@ -232,18 +234,18 @@ export default function ManageSchedule() {
               </div>
 
               <h1 className="font-display text-2xl font-black tracking-tight text-white sm:text-3xl">
-                Manage Schedule
+                {t('Manage Schedule')}
               </h1>
             </div>
 
             <p className="text-sm text-slate-400 sm:ml-[58px]">
-              Create, edit and manage match fixtures.
+              {t('Create, edit and manage match fixtures.')}
             </p>
           </div>
 
           <Button variant="primary" onClick={openCreate}>
             <Plus size={17} />
-            Add Match
+            {t('Add Match')}
           </Button>
         </div>
 
@@ -302,20 +304,20 @@ export default function ManageSchedule() {
             </div>
 
             <h3 className="text-lg font-bold text-white">
-              No matches found
+              {t('No matches found')}
             </h3>
 
             <p className="mt-2 text-sm text-slate-400">
               {search || status
-                ? 'Try changing your search or status filter.'
-                : 'Add your first fixture to get started.'}
+                ? t('Try changing your search or status filter.')
+                : t('Add your first fixture to get started.')}
             </p>
 
             {!search && !status && (
               <div className="mt-5">
                 <Button variant="primary" onClick={openCreate}>
                   <Plus size={16} />
-                  Add Match
+                  {t('Add Match')}
                 </Button>
               </div>
             )}
@@ -333,7 +335,7 @@ export default function ManageSchedule() {
                 variant="ghost"
                 onClick={() => setModalOpen(false)}
               >
-                Cancel
+                {t('Cancel')}
               </Button>
 
               <Button
@@ -341,7 +343,7 @@ export default function ManageSchedule() {
                 loading={saving}
                 onClick={handleSave}
               >
-                {editingId ? 'Save Changes' : 'Create Match'}
+                {editingId ? t('Save Changes') : t('Create Match')}
               </Button>
             </>
           }
@@ -416,7 +418,7 @@ export default function ManageSchedule() {
                 htmlFor="s-status"
                 className="text-sm font-semibold text-slate-300"
               >
-                Match Status
+                {t('Match Status')}
               </label>
 
               <select
@@ -440,7 +442,7 @@ export default function ManageSchedule() {
                       value={value}
                       className="bg-[#0B1B30] text-white"
                     >
-                      {label}
+                      {t(label)}
                     </option>
                   )
                 })}
@@ -459,7 +461,7 @@ export default function ManageSchedule() {
         <Modal
           open={!!deleteTarget}
           onClose={() => setDeleteTarget(null)}
-          title="Delete Match"
+          title={t("Delete Match")}
           footer={
             <>
               <Button
@@ -474,17 +476,17 @@ export default function ManageSchedule() {
                 loading={deleting}
                 onClick={handleDelete}
               >
-                Delete Match
+                {t('Delete Match')}
               </Button>
             </>
           }
         >
           <p className="text-sm leading-6 text-slate-300">
-            Are you sure you want to delete{' '}
+            {t('Are you sure you want to delete')}{' '}
             <strong className="text-white">
               {deleteTarget?.matchName}
             </strong>
-            ? This action cannot be undone.
+            {t('? This action cannot be undone.')}
           </p>
         </Modal>
       </div>

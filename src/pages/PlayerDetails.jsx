@@ -6,20 +6,22 @@ import Loader from '../components/Loader'
 import EmptyState from '../components/EmptyState'
 import Button from '../components/Button'
 import { useAuth } from '../context/AuthContext'
+import { usePreferences } from '../context/PreferencesContext'
 
 export default function PlayerDetails() {
+  const { t } = usePreferences()
   const { id } = useParams()
   const { isAuthenticated } = useAuth()
   const { data: player, loading, error } = useFetch(() => playerService.getById(id), [id])
 
-  if (loading) return <Loader label="Loading player..." />
+  if (loading) return <Loader label={t("Loading player...")} />
   if (error) return <EmptyState title="Couldn't load player" description={error} />
   if (!player) return <EmptyState title="Player not found" />
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-14 sm:px-6 lg:px-8">
       <Link to="/players" className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-500 hover:underline">
-        <ArrowLeft size={14} /> Back to roster
+        <ArrowLeft size={14} /> {t('Back to roster')}
       </Link>
 
       <div className="rounded-2xl border border-navy-100 p-8 text-center">
@@ -42,7 +44,7 @@ export default function PlayerDetails() {
         {isAuthenticated && (
           <Link to={`/players/${player.id}/edit`} className="mt-6 inline-block">
             <Button variant="outline">
-              <Pencil size={14} /> Edit Player
+              <Pencil size={14} /> {t('Edit Player')}
             </Button>
           </Link>
         )}

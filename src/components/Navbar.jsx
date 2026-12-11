@@ -14,6 +14,8 @@ import {
 import { NAV_LINKS } from '../utils/constants'
 import { useAuth } from '../context/AuthContext'
 import Button from './Button'
+import { usePreferences } from '../context/PreferencesContext'
+import PreferencesControl from './PreferencesControl'
 
 // Compact mobile bottom navigation: 6 equally sized items
 const MOBILE_NAV_LINKS = [
@@ -27,13 +29,15 @@ const MOBILE_NAV_LINKS = [
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const { user, isAuthenticated, logout } = useAuth()
+  const { t } = usePreferences()
+  const translate = (label) => ({ 'Engineering Sports': t('Engineering Sports', 'अभियांत्रिकी क्रीडा'), Home: t('Home', 'मुख्यपृष्ठ'), Schedule: t('Schedule', 'सामन्यांचे वेळापत्रक'), 'Upcoming Series': t('Upcoming Series', 'आगामी मालिका'), 'Points Table': t('Points Table', 'गुणतालिका'), Contact: t('Contact', 'संपर्क'), Tournament: t('Tournament', 'स्पर्धा'), Points: t('Points', 'गुण'), Dashboard: t('Dashboard', 'डॅशबोर्ड'), Login: t('Login', 'लॉगिन'), Register: t('Register', 'नोंदणी'), Logout: t('Logout', 'लॉगआउट'), Website: t('Website', 'वेबसाइट'), 'Mobile bottom navigation': t('Mobile bottom navigation', 'मोबाइल नेव्हिगेशन') }[label] || label)
 
   const isAdmin = user?.role === 'ADMIN'
 
   const closeMenu = () => setOpen(false)
 
   const linkClass = ({ isActive }) =>
-    `group relative py-2 text-sm font-semibold uppercase tracking-wide
+    `group relative py-2 text-[13px] font-semibold uppercase tracking-[0.045em] whitespace-nowrap
      transition-all duration-300
      ${isActive ? 'text-orange-400' : 'text-white/75 hover:text-white'}
      after:absolute after:-bottom-1 after:left-0 after:h-[2px]
@@ -55,7 +59,7 @@ export default function Navbar() {
       >
         <div
           className="
-            mx-auto flex h-[72px] max-w-7xl
+            mx-auto flex h-[68px] max-w-7xl
             items-center justify-between
             px-4 sm:px-6 lg:px-8
           "
@@ -84,13 +88,13 @@ export default function Navbar() {
                 ESCL
               </span>
               <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.22em] text-white/50">
-                Engineering Sports
+                {translate('Engineering Sports')}
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-5 lg:gap-7 md:flex">
+          <nav className="hidden items-center gap-3 xl:gap-5 lg:flex">
             {NAV_LINKS.map((link) => (
               <NavLink
                 key={link.to}
@@ -98,13 +102,13 @@ export default function Navbar() {
                 end={link.to === '/'}
                 className={linkClass}
               >
-                {link.label}
+                {translate(link.label)}
               </NavLink>
             ))}
           </nav>
 
           {/* Desktop Authentication Actions */}
-          <div className="hidden items-center gap-2.5 md:flex">
+          <div className="hidden items-center gap-2.5 lg:flex">
             {isAuthenticated ? (
               <>
                 {isAdmin && (
@@ -119,7 +123,7 @@ export default function Navbar() {
                       "
                     >
                       <ShieldCheck size={16} />
-                      Dashboard
+                      {translate('Dashboard')}
                     </Button>
                   </Link>
                 )}
@@ -132,7 +136,7 @@ export default function Navbar() {
                     hover:!shadow-[0_7px_22px_rgba(249,115,22,0.35)]
                   "
                 >
-                  Logout
+                  {translate('Logout')}
                 </Button>
               </>
             ) : (
@@ -146,7 +150,7 @@ export default function Navbar() {
                       hover:!text-orange-300
                     "
                   >
-                    Login
+                    {translate('Login')}
                   </Button>
                 </Link>
 
@@ -158,11 +162,12 @@ export default function Navbar() {
                       hover:!shadow-[0_7px_22px_rgba(249,115,22,0.35)]
                     "
                   >
-                    Register
+                    {translate('Register')}
                   </Button>
                 </Link>
               </>
             )}
+            <PreferencesControl compact />
           </div>
 
           {/* Mobile Dropdown Toggle */}
@@ -173,10 +178,10 @@ export default function Navbar() {
               border border-white/10 bg-white/[0.05] text-white
               transition-all duration-200
               hover:border-orange-400/40 hover:bg-orange-500/10
-              md:hidden
+              lg:hidden
             "
             onClick={() => setOpen((value) => !value)}
-            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={open ? t('Close navigation menu', 'नेव्हिगेशन मेनू बंद करा') : t('Open navigation menu', 'नेव्हिगेशन मेनू उघडा')}
             aria-expanded={open}
             aria-controls="mobile-navigation-menu"
           >
@@ -191,7 +196,7 @@ export default function Navbar() {
             className="
               border-t border-white/10 bg-[#0b1d35]
               px-4 pb-5 shadow-[0_15px_35px_rgba(0,0,0,0.3)]
-              md:hidden
+              lg:hidden
             "
           >
             <nav className="mx-auto flex max-w-7xl flex-col gap-1.5 pt-3">
@@ -208,9 +213,13 @@ export default function Navbar() {
                     }`
                   }
                 >
-                  {link.label}
+                  {translate(link.label)}
                 </NavLink>
               ))}
+
+              <div className="mb-3 flex justify-end border-b border-white/10 pb-3">
+                <PreferencesControl compact />
+              </div>
 
               {/* Mobile Authentication Actions */}
               <div className="mt-3 border-t border-white/10 pt-4">
@@ -230,7 +239,7 @@ export default function Navbar() {
                           "
                         >
                           <ShieldCheck size={16} />
-                          Dashboard
+                          {translate('Dashboard')}
                         </Button>
                       </Link>
                     )}
@@ -243,7 +252,7 @@ export default function Navbar() {
                         closeMenu()
                       }}
                     >
-                      Logout
+                      {translate('Logout')}
                     </Button>
                   </div>
                 ) : (
@@ -257,7 +266,7 @@ export default function Navbar() {
                         variant="outline"
                         className="!w-full !border-white/25 !text-white"
                       >
-                        Login
+                        {translate('Login')}
                       </Button>
                     </Link>
 
@@ -267,7 +276,7 @@ export default function Navbar() {
                       onClick={closeMenu}
                     >
                       <Button variant="primary" className="!w-full">
-                        Register
+                        {translate('Register')}
                       </Button>
                     </Link>
                   </div>
@@ -280,14 +289,14 @@ export default function Navbar() {
 
       {/* Fixed Mobile Bottom Navigation */}
       <nav
-        aria-label="Mobile bottom navigation"
+        aria-label={translate("Mobile bottom navigation")}
         className="
           fixed inset-x-0 bottom-0 z-40
           border-t border-white/10
           bg-[#0b1d35]/95
           shadow-[0_-4px_25px_rgba(0,0,0,0.3)]
           backdrop-blur-xl
-          md:hidden
+          lg:hidden
         "
       >
         <div className="mx-auto grid w-full max-w-lg grid-cols-5">
@@ -315,7 +324,7 @@ export default function Navbar() {
                     aria-hidden="true"
                   />
                   <span className="max-w-full truncate text-[9px] font-semibold sm:text-[10px]">
-                    {label}
+                    {translate(label)}
                   </span>
                 </>
               )}

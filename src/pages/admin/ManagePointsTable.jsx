@@ -11,10 +11,13 @@ import Input from '../../components/Input'
 import Loader from '../../components/Loader'
 import EmptyState from '../../components/EmptyState'
 import { useToast } from '../../context/ToastContext'
+import { usePreferences } from '../../context/PreferencesContext'
 import { isNotEmpty } from '../../utils/validators'
 
 const EMPTY_FORM = {
   season: '',
+  tableType: 'OVERALL',
+  groupName: '',
   position: '',
   teamName: '',
   matchesPlayed: '',
@@ -37,6 +40,7 @@ const NUMERIC_FIELDS = [
 ]
 
 export default function ManagePointsTable() {
+  const { t } = usePreferences()
   const { data, loading, error, refetch } = useFetch(
     () => pointsTableService.getAll(),
     [],
@@ -45,6 +49,13 @@ export default function ManagePointsTable() {
 
   const [search, setSearch] = useState('')
   const debouncedSearch = useDebounce(search)
+  const [selectedTableType, setSelectedTableType] = useState('OVERALL')
+  const [selectedGroupName, setSelectedGroupName] = useState('')
+  const groupNames = useMemo(
+    () => [...new Set((data || []).filter((row) => row.tableType === 'GROUP' && row.groupName).map((row) => row.groupName))].sort(),
+    [data],
+  )
+  const activeGroupName = groupNames.includes(selectedGroupName) ? selectedGroupName : (groupNames[0] || '')
   const [modalOpen, setModalOpen] = useState(false)
   const [editingId, setEditingId] = useState(null)
   const [form, setForm] = useState(EMPTY_FORM)
@@ -53,15 +64,70 @@ export default function ManagePointsTable() {
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleting, setDeleting] = useState(false)
 
-  const filtered = useMemo(() => {
-    const list = data || []
+  const tableSections = useMemo(() => {
+    const query = debouncedSearch.trim().toLowerCase()
+    const matchesSearch = (row) => !query ||
+      row.teamName?.toLowerCase().includes(query) ||
+      row.groupName?.toLowerCase().includes(query)
+    const sortRows = (rows) => rows
+      .filter(matchesSearch)
+      .sort((left, right) => Number(left.position || 0) - Number(right.position || 0))
+    const rows = data || []
 
-    if (!debouncedSearch) return list
+    if (selectedTableType === 'GROUP') {
+      return [{
+        key: 'group-selected',
+        title: `${activeGroupName || 'Group'} · Group Stage`,
+        description: 'Group stage standings',
+        data: sortRows(rows.filter((row) => row.tableType === 'GROUP' && row.groupName === activeGroupName)),
+      }]
+    }
 
-    return list.filter((row) =>
-      row.teamName?.toLowerCase().includes(debouncedSearch.toLowerCase()),
-    )
-  }, [data, debouncedSearch])
+    if (selectedTableType === 'KNOCKOUT') {
+      return [{
+        key: 'knockout',
+        title: 'Knockout Stage',
+        description: 'Knockout standings',
+        data: sortRows(rows.filter((row) => row.tableType === 'KNOCKOUT')),
+      }]
+    }
+
+    const sections = []
+    const groupRows = rows.filter((row) => row.tableType === 'GROUP')
+    const availableGroups = [...new Set(groupRows.map((row) => row.groupName).filter(Boolean))].sort()
+    availableGroups.forEach((groupName) => {
+      sections.push({
+        key: `group-${groupName}`,
+        title: groupName,
+        description: 'Group stage standings',
+        data: sortRows(groupRows.filter((row) => row.groupName === groupName)),
+      })
+    })
+
+    const knockoutRows = sortRows(rows.filter((row) => row.tableType === 'KNOCKOUT'))
+    if (knockoutRows.length) {
+      sections.push({
+        key: 'knockout',
+        title: 'Knockout Stage',
+        description: 'Knockout standings',
+        data: knockoutRows,
+      })
+    }
+
+    const legacyRows = sortRows(rows.filter((row) => !row.tableType || row.tableType === 'OVERALL'))
+    if (legacyRows.length) {
+      sections.push({
+        key: 'legacy-overall',
+        title: 'Legacy Overall Records',
+        description: 'Existing overall records retained separately for reference',
+        data: legacyRows,
+      })
+    }
+
+    return sections
+  }, [data, debouncedSearch, selectedTableType, activeGroupName])
+
+  const totalVisibleTeams = tableSections.reduce((total, section) => total + section.data.length, 0)
 
   function openCreate() {
     setEditingId(null)
@@ -72,7 +138,7 @@ export default function ManagePointsTable() {
 
   function openEdit(row) {
     setEditingId(row.id)
-    setForm({ ...EMPTY_FORM, ...row })
+    setForm({ ...EMPTY_FORM, ...row, tableType: row.tableType || 'OVERALL' })
     setErrors({})
     setModalOpen(true)
   }
@@ -86,6 +152,7 @@ export default function ManagePointsTable() {
 
     if (!isNotEmpty(form.season)) next.season = 'Required'
     if (!isNotEmpty(form.teamName)) next.teamName = 'Required'
+    if (form.tableType === 'GROUP' && !isNotEmpty(form.groupName)) next.groupName = 'Required'
 
       ;['position', 'matchesPlayed', 'won', 'lost', 'points'].forEach((field) => {
         if (!isNotEmpty(String(form[field]))) next[field] = 'Required'
@@ -101,7 +168,7 @@ export default function ManagePointsTable() {
     setSaving(true)
 
     try {
-      const payload = { ...form }
+      const payload = { ...form, groupName: form.tableType === 'GROUP' ? form.groupName.trim() : null }
 
       NUMERIC_FIELDS.forEach((field) => {
         payload[field] =
@@ -147,6 +214,7 @@ export default function ManagePointsTable() {
 
   const columns = [
     { key: 'season', label: 'Season' },
+    { key: 'tableType', label: 'Create For', render: (row) => row.tableType === 'GROUP' ? `Group - ${row.groupName || ''}` : row.tableType === 'KNOCKOUT' ? 'Knockout' : 'Overall' },
     { key: 'position', label: 'Pos' },
     { key: 'teamName', label: 'Team' },
     { key: 'matchesPlayed', label: 'P' },
@@ -165,7 +233,7 @@ export default function ManagePointsTable() {
             type="button"
             onClick={() => openEdit(row)}
             className="focus-ring rounded-lg border border-[#30445C] bg-[#10243B] p-2 text-orange-400 transition hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-300"
-            aria-label="Edit standing"
+            aria-label={t("Edit standing")}
           >
             <Pencil size={16} />
           </button>
@@ -174,7 +242,7 @@ export default function ManagePointsTable() {
             type="button"
             onClick={() => setDeleteTarget(row)}
             className="focus-ring rounded-lg border border-red-500/20 bg-red-500/10 p-2 text-red-400 transition hover:bg-red-500/20 hover:text-red-300"
-            aria-label="Delete standing"
+            aria-label={t("Delete standing")}
           >
             <Trash2 size={16} />
           </button>
@@ -193,48 +261,76 @@ export default function ManagePointsTable() {
           <div>
             <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-orange-400">
               <Trophy size={15} />
-              Tournament Control
+              {t('Tournament Control')}
             </div>
 
             <h1 className="font-display text-2xl font-bold text-white sm:text-3xl">
-              Manage Points Table
+              {t('Manage Points Table')}
             </h1>
 
             <p className="mt-2 text-sm text-slate-400">
-              Create, edit and manage tournament team standings.
+              {t('Create, edit and manage tournament team standings.')}
             </p>
           </div>
 
           <Button variant="primary" onClick={openCreate}>
             <Plus size={16} />
-            Add Standing
+            {t('Add Standing')}
           </Button>
         </div>
 
-        <div className="mb-5 rounded-2xl border border-[#243B53] bg-[#0B1B30] p-4">
-          <div className="mb-3 text-sm font-semibold text-slate-200">
-            Search standings
+        <div className="mb-5 rounded-2xl border border-[#243B53] bg-[#0B1B30] p-4 sm:p-5">
+          <div className="mb-4">
+            <h2 className="text-sm font-semibold text-white">{t('Points Table View')}</h2>
+            <p className="mt-1 text-xs text-slate-400">{t('View Group Stage and Knockout standings in separate sections, or filter one category.')}</p>
           </div>
-
-          <SearchBox
-            value={search}
-            onChange={setSearch}
-            placeholder="Search by team name..."
-          />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+              {t('Table Category')}
+              <select
+                value={selectedTableType}
+                onChange={(event) => setSelectedTableType(event.target.value)}
+                className="w-full rounded-xl border border-[#30445C] bg-[#08182b] px-4 py-3 text-sm font-semibold normal-case tracking-normal text-white outline-none transition focus:border-orange-500"
+              >
+                <option value="OVERALL">{t("All Tables")}</option>
+                <option value="GROUP">{t("Group Stage")}</option>
+                <option value="KNOCKOUT">{t("Knockout")}</option>
+              </select>
+            </label>
+            {selectedTableType === 'GROUP' && (
+              <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                {t('Select Group')}
+                <select
+                  value={activeGroupName}
+                  onChange={(event) => setSelectedGroupName(event.target.value)}
+                  disabled={groupNames.length === 0}
+                  className="w-full rounded-xl border border-[#30445C] bg-[#08182b] px-4 py-3 text-sm font-semibold normal-case tracking-normal text-white outline-none transition focus:border-orange-500 disabled:opacity-50"
+                >
+                  {groupNames.length > 0
+                    ? groupNames.map((name) => <option key={name} value={name}>{name}</option>)
+                    : <option value="">{t("No groups available")}</option>}
+                </select>
+              </label>
+            )}
+          </div>
+          <div className="mt-4 border-t border-[#243B53] pt-4">
+            <div className="mb-2 text-xs font-semibold text-slate-400">{t('Search within selected table')}</div>
+            <SearchBox value={search} onChange={setSearch} placeholder="Search by team name..." />
+          </div>
         </div>
 
         <div className="overflow-hidden rounded-2xl border border-[#243B53] bg-[#0B1B30] shadow-lg shadow-black/10">
           <div className="flex items-center justify-between gap-3 border-b border-[#243B53] bg-[#10243B] px-4 py-4 sm:px-5">
             <div>
-              <h2 className="font-semibold text-white">Team Standings</h2>
-              <p className="mt-1 text-xs text-slate-400">
-                Tournament performance and points
-              </p>
+              <h2 className="font-semibold text-white">
+                {t(selectedTableType === 'GROUP' ? `${activeGroupName || 'Group'} Standings` : selectedTableType === 'KNOCKOUT' ? 'Knockout Standings' : 'Tournament Standings')}
+              </h2>
+              <p className="mt-1 text-xs text-slate-400">{t(selectedTableType === 'OVERALL' ? 'Each group and the knockout stage has its own clearly separated table.' : 'Showing only the selected points table category.')}</p>
             </div>
 
             {!loading && !error && (
               <span className="rounded-full border border-orange-500/20 bg-orange-500/10 px-3 py-1 text-xs font-semibold text-orange-300">
-                {filtered.length} {filtered.length === 1 ? 'Team' : 'Teams'}
+                {totalVisibleTeams} {t(totalVisibleTeams === 1 ? 'Team' : 'Teams')}
               </span>
             )}
           </div>
@@ -249,22 +345,38 @@ export default function ManagePointsTable() {
               />
             )}
 
-            {!loading && !error && (
-              <Table
-                columns={columns}
-                data={filtered}
-                emptyMessage="No standings found."
-              />
+            {!loading && !error && tableSections.length > 0 && (
+              <div className="space-y-6">
+                {tableSections.map((section, index) => (
+                  <section key={section.key} className="overflow-hidden rounded-xl border border-[#30445C] bg-[#08182b]/70">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#30445C] bg-[#10243B] px-4 py-3">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="font-semibold text-white">{t(section.title)}</h3>
+                          {section.key.startsWith('group-') && <span className="rounded-full border border-sky-400/20 bg-sky-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-300">{t('Group Stage')}</span>}
+                          {section.key === 'knockout' && <span className="rounded-full border border-orange-400/20 bg-orange-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-orange-300">{t('Knockout')}</span>}
+                          {section.key === 'legacy-overall' && <span className="rounded-full border border-slate-400/20 bg-slate-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">{t('Legacy')}</span>}
+                        </div>
+                        <p className="mt-1 text-xs text-slate-400">{t(section.description)}</p>
+                      </div>
+                      <span className="rounded-full border border-[#30445C] bg-[#0B1B30] px-3 py-1 text-xs font-semibold text-slate-300">
+                        {section.data.length} {t(section.data.length === 1 ? 'Team' : 'Teams')}
+                      </span>
+                    </div>
+                    <div className="p-2 sm:p-3">
+                      <Table columns={columns} data={section.data} emptyMessage="No standings found." />
+                    </div>
+                  </section>
+                ))}
+              </div>
             )}
 
-            {!loading && !error && filtered.length === 0 && (
-              <div className="mt-4">
-                <EmptyState
-                  icon={Trophy}
-                  title="No standings yet"
-                  description="Add the first team standing."
-                />
-              </div>
+            {!loading && !error && tableSections.length === 0 && (
+              <EmptyState
+                icon={Trophy}
+                title="No standings in this view"
+                description={debouncedSearch ? 'Try a different team or group name.' : 'Add standings to display them here.'}
+              />
             )}
           </div>
         </div>
@@ -277,7 +389,7 @@ export default function ManagePointsTable() {
         footer={
           <>
             <Button variant="ghost" onClick={() => setModalOpen(false)}>
-              Cancel
+              {t('Cancel')}
             </Button>
 
             <Button
@@ -285,12 +397,36 @@ export default function ManagePointsTable() {
               loading={saving}
               onClick={handleSave}
             >
-              {editingId ? 'Save Changes' : 'Create Standing'}
+              {editingId ? t('Save Changes') : t('Create Standing')}
             </Button>
           </>
         }
       >
         <div className="grid max-h-[60vh] grid-cols-1 gap-4 overflow-y-auto pr-1 sm:grid-cols-2">
+          <div className="sm:col-span-2">
+            <label htmlFor="pt-table-type" className="mb-1.5 block text-sm font-medium text-slate-300">{t("Create For")}</label>
+            <select
+              id="pt-table-type"
+              value={form.tableType}
+              onChange={(e) => update('tableType', e.target.value)}
+              className="w-full rounded-lg border border-[#30445C] bg-[#08182b] px-3 py-2.5 text-sm text-white outline-none focus:border-orange-500"
+            >
+              <option value="OVERALL">{t('Overall')}</option>
+              <option value="GROUP">{t('Group')}</option>
+              <option value="KNOCKOUT">{t("Knockout")}</option>
+            </select>
+          </div>
+
+          {form.tableType === 'GROUP' && (
+            <Input
+              id="pt-group-name"
+              label="Group Name"
+              value={form.groupName}
+              error={errors.groupName}
+              onChange={(e) => update('groupName', e.target.value)}
+            />
+          )}
+
           <Input
             id="pt-season"
             label="Season"
@@ -394,15 +530,15 @@ export default function ManagePointsTable() {
               loading={deleting}
               onClick={handleDelete}
             >
-              Delete
+              {t('Delete')}
             </Button>
           </>
         }
       >
         <p className="text-sm leading-6 text-slate-300">
-          Are you sure you want to delete the standing for{' '}
+          {t('Are you sure you want to delete the standing for')}{' '}
           <strong className="text-white">{deleteTarget?.teamName}</strong>?
-          This action cannot be undone.
+          {t('This action cannot be undone.')}
         </p>
       </Modal>
     </div>

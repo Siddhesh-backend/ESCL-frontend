@@ -10,8 +10,10 @@ import Loader from '../components/Loader'
 import EmptyState from '../components/EmptyState'
 import Card from '../components/Card'
 import Pagination from '../components/Pagination'
+import { usePreferences } from '../context/PreferencesContext'
 
 export default function PlayerList() {
+  const { t } = usePreferences()
   const { data, loading, error } = useFetch(() => playerService.getAll(), [])
   const [search, setSearch] = useState('')
   const debouncedSearch = useDebounce(search)
@@ -35,7 +37,7 @@ export default function PlayerList() {
           <span className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-orange-500">
             Roster
           </span>
-          <h1 className="mt-2 font-display text-4xl font-bold text-navy-900">Registered Players</h1>
+          <h1 className="mt-2 font-display text-4xl font-bold text-navy-900">{t('Registered Players')}</h1>
         </div>
         <SearchBox value={search} onChange={setSearch} placeholder="Search by name or email..." />
       </div>

@@ -1,5 +1,6 @@
 
 import { NavLink } from 'react-router-dom'
+import { usePreferences } from '../context/PreferencesContext'
 import {
   LayoutDashboard,
   Users,
@@ -64,6 +65,8 @@ const LINKS = [
 ]
 
 export default function Sidebar() {
+  const { t } = usePreferences()
+  const translate = (label) => ({ Dashboard: t('Dashboard', 'डॅशबोर्ड'), 'Manage Players': t('Manage Players', 'खेळाडू व्यवस्थापन'), 'Team Registrations': t('Team Registrations', 'संघ नोंदणी'), 'Manage Schedule': t('Manage Schedule', 'वेळापत्रक व्यवस्थापन'), 'Manage Series': t('Manage Series', 'मालिका व्यवस्थापन'), 'Tournament Management': t('Tournament Management', 'स्पर्धा व्यवस्थापन'), 'Manage Points Table': t('Manage Points Table', 'गुणतालिका व्यवस्थापन'), 'Manage Messages': t('Manage Messages', 'संदेश व्यवस्थापन'), Players: t('Players', 'खेळाडू'), Teams: t('Teams', 'संघ'), Schedule: t('Schedule', 'वेळापत्रक'), Series: t('Series', 'मालिका'), Tournament: t('Tournament', 'स्पर्धा'), Points: t('Points', 'गुण'), Messages: t('Messages', 'संदेश'), Website: t('Website', 'वेबसाइट'), 'Admin navigation': t('Admin navigation', 'प्रशासकीय नेव्हिगेशन'), 'Admin mobile navigation': t('Admin mobile navigation', 'प्रशासकीय मोबाइल नेव्हिगेशन'), 'Visit Website': t('Visit Website', 'वेबसाइट पहा') }[label] || label)
   const linkClass = ({ isActive }) =>
     `focus-ring flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${isActive
       ? 'bg-orange-500 text-white'
@@ -80,17 +83,17 @@ export default function Sidebar() {
           </span>
 
           <span className="font-display text-lg font-bold">
-            ESCL Admin
+            {t('ESCL Admin', 'ESCL प्रशासन')}
           </span>
         </div>
 
         <nav
-          aria-label="Admin navigation"
+          aria-label={translate("Admin navigation")}
           className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4"
         >
           <NavLink to="/" end className={linkClass}>
             <Home size={18} />
-            Visit Home page
+            {t('Visit Home page', 'मुख्यपृष्ठाला भेट द्या')}
           </NavLink>
 
           <div className="my-2 border-t border-white/10" />
@@ -102,7 +105,7 @@ export default function Sidebar() {
               className={linkClass}
             >
               <Icon size={18} />
-              <span>{label}</span>
+              <span>{translate(label)}</span>
             </NavLink>
           ))}
         </nav>
@@ -110,14 +113,14 @@ export default function Sidebar() {
 
       {/* Mobile Bottom Navigation */}
       <nav
-        aria-label="Admin mobile navigation"
+        aria-label={translate("Admin mobile navigation")}
         className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-navy-900 pb-[env(safe-area-inset-bottom)] md:hidden"
       >
         <div className="grid grid-cols-4 sm:grid-cols-8">
           <NavLink
             to="/"
             end
-            aria-label="Visit Website"
+            aria-label={translate("Visit Website")}
             className={({ isActive }) =>
               `focus-ring flex min-w-0 flex-col items-center justify-center gap-1 px-0.5 py-3 text-center transition-colors ${isActive
                 ? 'text-orange-400'
@@ -132,7 +135,7 @@ export default function Sidebar() {
                   strokeWidth={isActive ? 2.5 : 1.8}
                 />
                 <span className="w-full truncate text-[9px] font-semibold leading-tight">
-                  Website
+                  {translate('Website')}
                 </span>
               </>
             )}
@@ -142,7 +145,7 @@ export default function Sidebar() {
             <NavLink
               key={to}
               to={to}
-              aria-label={shortLabel}
+              aria-label={translate(shortLabel)}
               className={({ isActive }) =>
                 `focus-ring flex min-w-0 flex-col items-center justify-center gap-1 px-0.5 py-3 text-center transition-colors ${isActive
                   ? 'text-orange-400'

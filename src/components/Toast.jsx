@@ -1,5 +1,6 @@
 
 import { CheckCircle2, AlertTriangle, Info, X } from 'lucide-react'
+import { usePreferences } from '../context/PreferencesContext'
 
 const STYLES = {
   success: {
@@ -20,6 +21,7 @@ const STYLES = {
 }
 
 export default function Toast({ message, type = 'info', onClose }) {
+  const { t } = usePreferences()
   const { bg, icon: Icon, iconColor } = STYLES[type] || STYLES.info
 
   return (
@@ -30,13 +32,13 @@ export default function Toast({ message, type = 'info', onClose }) {
       <Icon size={19} className={`shrink-0 ${iconColor}`} />
 
       <span className="min-w-0 flex-1 break-words leading-5">
-        {message}
+        {t(message)}
       </span>
 
       <button
         type="button"
         onClick={onClose}
-        aria-label="Dismiss notification"
+        aria-label={t("Dismiss notification")}
         className="shrink-0 rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
       >
         <X size={16} />

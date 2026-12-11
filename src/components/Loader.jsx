@@ -1,5 +1,8 @@
 
+import { usePreferences } from '../context/PreferencesContext'
+
 export default function Loader({ label = 'Loading...' }) {
+  const { t } = usePreferences()
   return (
     <div
       role="status"
@@ -12,7 +15,7 @@ export default function Loader({ label = 'Loading...' }) {
       </span>
 
       <span className="text-sm font-medium tracking-wide text-slate-400">
-        {label}
+        {t(label)}
       </span>
     </div>
   )

@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+import { usePreferences } from '../context/PreferencesContext'
 import { Link } from 'react-router-dom'
 import {
   Trophy,
@@ -21,21 +22,22 @@ const HERO_IMAGE = "url('/escl-stadium-hero.png')"
 const SECTION_IMAGE = "url('/escl-stadium-hero%20(1)%20copy.png')"
 
 function SectionHeading({ eyebrow, title, description }) {
+  const { t } = usePreferences()
   return (
     <div className="mb-8">
       <div className="mb-3 flex items-center gap-2">
         <span className="h-px w-8 bg-orange-500" />
         <span className="font-display text-xs font-bold uppercase tracking-[0.22em] text-orange-400">
-          {eyebrow}
+          {t(eyebrow)}
         </span>
       </div>
 
       <h2 className="font-display text-3xl font-extrabold tracking-wide text-[#F3F0E8] sm:text-4xl">
-        {title}
+        {t(title)}
       </h2>
 
       <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
-        {description}
+        {t(description)}
       </p>
     </div>
   )
@@ -78,6 +80,7 @@ function StadiumSection({ children }) {
 }
 
 function StatCard({ label, value, icon: Icon }) {
+  const { t } = usePreferences()
   return (
     <div className="escl-card group flex min-w-[145px] items-center gap-4 rounded-2xl border border-white/10 bg-[#101D2D]/80 px-5 py-4 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-orange-500/40">
       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-orange-400/20 bg-orange-500/10 text-orange-400 transition duration-300 group-hover:bg-orange-500 group-hover:text-[#07111F]">
@@ -89,7 +92,7 @@ function StatCard({ label, value, icon: Icon }) {
           {value}
         </p>
         <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400">
-          {label}
+          {t(label)}
         </p>
       </div>
     </div>
@@ -97,6 +100,7 @@ function StatCard({ label, value, icon: Icon }) {
 }
 
 function SeriesCard({ series, index, onDetails }) {
+  const { t } = usePreferences()
   return (
     <article
       className="escl-card escl-rise group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0C1929]/90 p-5 shadow-xl shadow-black/20 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-orange-500/40 hover:shadow-orange-950/20 sm:p-6"
@@ -120,22 +124,22 @@ function SeriesCard({ series, index, onDetails }) {
 
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
-              Official Tournament
+              {t('Official Tournament')}
             </p>
             <p className="mt-1 text-xs font-semibold text-slate-200">
-              ESCL Championship
+              {t('ESCL Championship')}
             </p>
           </div>
         </div>
 
         <span className="shrink-0 rounded-full border border-orange-400/25 bg-orange-500/10 px-3 py-1.5 font-mono text-[10px] font-bold tracking-wider text-orange-300">
-          SERIES {String(index + 1).padStart(2, '0')}
+          {t('SERIES')} {String(index + 1).padStart(2, '0')}
         </span>
       </div>
 
       <div className="relative mt-7">
         <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
-          The Next Chapter
+          {t('The Next Chapter')}
         </p>
 
         <h3 className="font-display text-2xl font-extrabold leading-tight text-[#F3F0E8] transition-colors group-hover:text-orange-300">
@@ -152,7 +156,7 @@ function SeriesCard({ series, index, onDetails }) {
 
         <div className="min-w-0">
           <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-orange-400">
-            Series Date
+            {t('Series Date')}
           </p>
 
           <p className="mt-1 break-words font-display text-lg font-bold text-[#F3F0E8]">
@@ -169,15 +173,15 @@ function SeriesCard({ series, index, onDetails }) {
 
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
-            Tournament
+            {t('Tournament')}
           </p>
 
           <p className="mt-1 text-sm font-semibold leading-6 text-slate-200">
-            Engineering Sports Championship League
+            {t('Engineering Sports Championship League')}
           </p>
 
           <p className="mt-1 text-xs leading-5 text-slate-400">
-            Official ESCL Series
+            {t('Official ESCL Series')}
           </p>
         </div>
       </div>
@@ -188,7 +192,7 @@ function SeriesCard({ series, index, onDetails }) {
           onClick={() => onDetails(series)}
           className="group/button flex w-full items-center justify-between gap-3 rounded-xl border border-orange-500/30 bg-orange-500/10 px-4 py-3 text-sm font-bold text-orange-300 transition duration-200 hover:border-orange-400 hover:bg-orange-500 hover:text-[#07111F]"
         >
-          <span>Explore Series Details</span>
+          <span>{t('Explore Series Details')}</span>
           <ArrowRight
             size={17}
             className="transition-transform duration-200 group-hover/button:translate-x-1"
@@ -200,6 +204,7 @@ function SeriesCard({ series, index, onDetails }) {
 }
 
 function SeriesDetailsModal({ series, onClose }) {
+  const { t } = usePreferences()
   if (!series) return null
 
   return (
@@ -223,7 +228,7 @@ function SeriesDetailsModal({ series, onClose }) {
         <div className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-5 sm:px-7">
           <div>
             <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-orange-400">
-              ESCL · Series Details
+              {t('ESCL · Series Details')}
             </p>
 
             <h2
@@ -237,7 +242,7 @@ function SeriesDetailsModal({ series, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close series details"
+            aria-label={t('Close series details')}
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:border-orange-400/40 hover:bg-orange-500/10 hover:text-orange-400"
           >
             <X size={20} />
@@ -252,7 +257,7 @@ function SeriesDetailsModal({ series, onClose }) {
 
             <div className="min-w-0">
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-orange-400">
-                Series Date
+                {t('Series Date')}
               </p>
 
               <p className="mt-1 font-display text-lg font-bold text-[#F3F0E8]">
@@ -269,11 +274,11 @@ function SeriesDetailsModal({ series, onClose }) {
 
             <div>
               <p className="font-semibold leading-6 text-[#F3F0E8]">
-                Engineering Sports Championship League
+                {t('Engineering Sports Championship League')}
               </p>
 
               <p className="mt-1 text-sm text-slate-400">
-                Official ESCL Series
+                {t('Official ESCL Series')}
               </p>
             </div>
           </div>
@@ -283,7 +288,7 @@ function SeriesDetailsModal({ series, onClose }) {
             onClick={onClose}
             className="w-full rounded-xl bg-orange-500 px-5 py-3 text-sm font-extrabold text-[#07111F] transition hover:bg-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2 focus:ring-offset-[#0B1727]"
           >
-            Close Details
+            {t('Close Details')}
           </button>
         </div>
       </div>
@@ -292,6 +297,7 @@ function SeriesDetailsModal({ series, onClose }) {
 }
 
 export default function UpcomingSeries() {
+  const { t } = usePreferences()
   const { data, loading, error } = useFetch(
     () => upcomingSeriesService.getAll(),
     []
@@ -345,17 +351,17 @@ export default function UpcomingSeries() {
             <div className="escl-rise inline-flex items-center gap-2 rounded-full border border-orange-400/25 bg-[#111D2B]/80 px-4 py-2 backdrop-blur-md">
               <Sparkles size={15} className="text-orange-400" />
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-200 sm:text-xs">
-                The Road to Glory
+                {t('The Road to Glory')}
               </span>
             </div>
 
 
 
             <h1 className="escl-rise mt-7 font-display text-[2.8rem] font-black leading-[0.98] tracking-tight min-[380px]:text-5xl sm:text-6xl lg:text-7xl">
-              <span className="escl-animated-heading">UPCOMING</span>
+              <span className="escl-animated-heading">{t("UPCOMING")}</span>
 
               <span className="mt-2 block pb-2">
-                <span className="escl-animated-heading">SERIES</span>
+                <span className="escl-animated-heading">{t("SERIES")}</span>
                 <span className="text-[#F5F1E8]"></span>
               </span>
             </h1>
@@ -363,9 +369,7 @@ export default function UpcomingSeries() {
 
 
             <p className="escl-rise mt-6 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base sm:leading-8 lg:text-lg">
-              Every championship has a beginning. Explore the upcoming ESCL
-              series, discover key dates, and get ready for the next chapter
-              of cricket action.
+              {t('Every championship has a beginning. Explore the upcoming ESCL series, discover key dates, and get ready for the next chapter of cricket action.')}
             </p>
 
             <div className="escl-rise mt-8 flex flex-wrap items-center gap-3">
@@ -373,7 +377,7 @@ export default function UpcomingSeries() {
                 href="#upcoming-series-list"
                 className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-extrabold text-[#07111F] shadow-lg shadow-orange-950/30 transition duration-200 hover:-translate-y-0.5 hover:bg-orange-400"
               >
-                Explore Series
+                {t('Explore Series')}
                 <ArrowRight size={17} />
               </a>
 
@@ -381,7 +385,7 @@ export default function UpcomingSeries() {
                 to="/schedule"
                 className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-[#F3F0E8] backdrop-blur-md transition duration-200 hover:border-orange-400/50 hover:bg-white/10"
               >
-                View Match Schedule
+                {t('View Match Schedule')}
                 <ChevronRight size={17} className="text-orange-400" />
               </Link>
             </div>
@@ -422,7 +426,7 @@ export default function UpcomingSeries() {
 
             <div className="mb-8 hidden items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-xs font-semibold text-slate-300 backdrop-blur-md sm:flex">
               <Trophy size={15} className="text-orange-400" />
-              Official ESCL Tournament
+              Official ESCL {t('Tournament')}
             </div>
           </div>
 
@@ -455,16 +459,16 @@ export default function UpcomingSeries() {
             <>
               <div className="mb-6 flex items-center justify-between gap-3">
                 <p className="text-sm text-slate-400">
-                  Showing{' '}
+                  {t('Showing')}{' '}
                   <span className="font-bold text-[#F3F0E8]">
                     {seriesList.length}
                   </span>{' '}
-                  {seriesList.length === 1 ? 'series' : 'series'}
+                  {t('series')}
                 </p>
 
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
                   <span className="h-2 w-2 rounded-full bg-orange-500 shadow-[0_0_10px_rgba(249,115,22,0.7)]" />
-                  ESCL Series
+                  {t('ESCL Series')}
                 </div>
               </div>
 
@@ -491,16 +495,15 @@ export default function UpcomingSeries() {
             <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="max-w-xl">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-400">
-                  Keep the Game Going
+                  {t('Keep the Game Going')}
                 </p>
 
                 <h3 className="mt-2 font-display text-2xl font-extrabold text-[#F3F0E8] sm:text-3xl">
-                  Ready for the Next Match?
+                  {t('Ready for the Next Match?')}
                 </h3>
 
                 <p className="mt-2 text-sm leading-6 text-slate-400">
-                  Check the match schedule and stay up to date with ESCL
-                  cricket action.
+                  {t('Check the match schedule and stay up to date with ESCL cricket action.')}
                 </p>
               </div>
 
@@ -508,7 +511,7 @@ export default function UpcomingSeries() {
                 to="/schedule"
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-extrabold text-[#07111F] transition hover:bg-orange-400"
               >
-                View Schedule
+                {t('View Schedule')}
                 <ArrowRight size={17} />
               </Link>
             </div>

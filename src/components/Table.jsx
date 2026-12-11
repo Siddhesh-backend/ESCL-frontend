@@ -1,3 +1,4 @@
+import { usePreferences } from '../context/PreferencesContext'
 
 export default function Table({
   columns,
@@ -5,10 +6,11 @@ export default function Table({
   keyField = 'id',
   emptyMessage = 'No records found.',
 }) {
+  const { t } = usePreferences()
   if (!data || data.length === 0) {
     return (
       <div className="rounded-xl border border-dashed border-[#243B53] bg-[#0B1B30] py-12 text-center text-sm text-slate-400">
-        {emptyMessage}
+        {t(emptyMessage)}
       </div>
     )
   }
@@ -24,7 +26,7 @@ export default function Table({
                 key={col.key}
                 className="whitespace-nowrap px-5 py-4 text-left text-xs font-bold uppercase tracking-wider text-orange-400"
               >
-                {col.label}
+                {t(col.label)}
               </th>
             ))}
           </tr>

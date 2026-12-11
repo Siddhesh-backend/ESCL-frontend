@@ -14,6 +14,7 @@ import useDebounce from '../hooks/useDebounce'
 import Loader from '../components/Loader'
 import EmptyState from '../components/EmptyState'
 import SearchBox from '../components/SearchBox'
+import { usePreferences } from '../context/PreferencesContext'
 
 const HERO_IMAGE = "url('/escl-stadium-hero.png')"
 const SECTION_IMAGE = "url('/escl-stadium-hero%20(1)%20copy.png')"
@@ -52,22 +53,23 @@ function getTournamentId(row) {
 }
 
 function SectionHeading({ eyebrow, title, description }) {
+  const { t } = usePreferences()
   return (
     <div>
       <div className="mb-3 flex items-center gap-2">
         <span className="h-px w-8 bg-orange-500" />
         <span className="font-display text-xs font-bold uppercase tracking-[0.22em] text-orange-400">
-          {eyebrow}
+          {t(eyebrow)}
         </span>
       </div>
 
       <h2 className="font-display text-3xl font-extrabold tracking-wide text-[#F3F0E8] sm:text-4xl">
-        {title}
+        {t(title)}
       </h2>
 
       {description && (
         <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
-          {description}
+          {t(description)}
         </p>
       )}
     </div>
@@ -75,6 +77,7 @@ function SectionHeading({ eyebrow, title, description }) {
 }
 
 function StatCard({ value, label, icon: Icon }) {
+  const { t } = usePreferences()
   return (
     <div className="escl-card flex min-w-[135px] items-center gap-4 rounded-2xl border border-white/10 bg-[#101D2D]/80 px-5 py-4 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-orange-500/40">
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-orange-400/20 bg-orange-500/10 text-orange-400">
@@ -86,7 +89,7 @@ function StatCard({ value, label, icon: Icon }) {
           {value}
         </p>
         <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400">
-          {label}
+          {t(label)}
         </p>
       </div>
     </div>
@@ -130,6 +133,7 @@ function StadiumSection({ children }) {
 }
 
 export default function PointsTable() {
+  const { t } = usePreferences()
   const { data, loading, error } = useFetch(
     () => pointsTableService.getAll(),
     []
@@ -137,6 +141,8 @@ export default function PointsTable() {
 
   const [search, setSearch] = useState('')
   const [selectedTournament, setSelectedTournament] = useState('all')
+  const [selectedStage, setSelectedStage] = useState('GROUP')
+  const [selectedGroupName, setSelectedGroupName] = useState('')
   const [sortKey, setSortKey] = useState('position')
   const [sortDir, setSortDir] = useState('asc')
 
@@ -164,24 +170,27 @@ export default function PointsTable() {
 
   const tournamentRows = useMemo(() => {
     const list = data || []
+    const selected = selectedTournament === 'all'
+      ? list
+      : list.filter((row) => String(getTournamentId(row)) === selectedTournament)
+    return selected.filter((row) => row.tableType === selectedStage)
+  }, [data, selectedTournament, selectedStage])
 
-    if (selectedTournament === 'all') {
-      return list
-    }
-
-    return list.filter(
-      (row) => String(getTournamentId(row)) === selectedTournament
-    )
-  }, [data, selectedTournament])
+  const groupNames = useMemo(() => [...new Set(
+    tournamentRows.filter((row) => row.tableType === 'GROUP' && row.groupName).map((row) => row.groupName)
+  )].sort(), [tournamentRows])
+  const activeGroupName = groupNames.includes(selectedGroupName)
+    ? selectedGroupName
+    : (groupNames[0] || '')
 
   const rows = useMemo(() => {
-    let list = tournamentRows.filter((row) =>
-      !debouncedSearch
-        ? true
-        : row.teamName
-          ?.toLowerCase()
-          .includes(debouncedSearch.toLowerCase())
-    )
+    let list = tournamentRows
+      .filter((row) => selectedStage !== 'GROUP' || row.groupName === activeGroupName)
+      .filter((row) =>
+        !debouncedSearch
+          ? true
+          : row.teamName?.toLowerCase().includes(debouncedSearch.toLowerCase())
+      )
 
     list = [...list].sort((a, b) => {
       const va = a[sortKey]
@@ -209,7 +218,7 @@ export default function PointsTable() {
     })
 
     return list
-  }, [tournamentRows, debouncedSearch, sortKey, sortDir])
+  }, [tournamentRows, debouncedSearch, sortKey, sortDir, selectedStage, activeGroupName])
 
   const activeTournament = tournaments.find(
     (tournament) => tournament.id === selectedTournament
@@ -266,24 +275,23 @@ export default function PointsTable() {
             <div className="escl-rise inline-flex items-center gap-2 rounded-full border border-orange-400/25 bg-[#111D2B]/80 px-4 py-2 backdrop-blur-md">
               <Sparkles size={15} className="text-orange-400" />
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-200 sm:text-xs">
-                Tournament Standings
+                {t('Tournament Standings')}
               </span>
             </div>
 
 
             <h1 className="escl-rise mt-7 font-display text-[2.8rem] font-black leading-[0.98] tracking-tight min-[380px]:text-5xl sm:text-6xl lg:text-7xl">
-              <span className="escl-animated-heading">POINTS</span>
+              <span className="escl-animated-heading">{t("POINTS")}</span>
 
               <span className="mt-2 block pb-2">
-                <span className="escl-animated-heading">TABLE</span>
+                <span className="escl-animated-heading">{t("TABLE")}</span>
                 <span className="text-[#F5F1E8]"></span>
               </span>
             </h1>
 
 
             <p className="escl-rise mt-6 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base sm:leading-8 lg:text-lg">
-              Explore tournament standings, compare team performances,
-              and follow every team's journey on the road to the title.
+              {t("Explore tournament standings, compare team performances, and follow every team's journey on the road to the title.")}
             </p>
 
             <div className="escl-rise mt-8 flex flex-wrap gap-3 sm:gap-4">
@@ -319,7 +327,7 @@ export default function PointsTable() {
                 htmlFor="tournamentSelect"
                 className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400"
               >
-                Select Tournament
+                {t('Select Tournament')}
               </label>
 
               <div className="relative">
@@ -360,10 +368,30 @@ export default function PointsTable() {
               </div>
             </div>
 
+            {/* STAGE / GROUP FILTERS */}
+            <div className="flex flex-col gap-2">
+              <label htmlFor="stageSelect" className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">{t('Points Table')}</label>
+              <div className="relative">
+                <select id="stageSelect" value={selectedStage} onChange={(event) => { setSelectedStage(event.target.value); setSortKey('position'); setSortDir('asc') }} className="w-full appearance-none rounded-xl border border-white/10 bg-[#101F31] px-4 py-3 text-sm font-semibold text-[#F3F0E8] outline-none transition hover:border-orange-400/40 focus:border-orange-400">
+                  <option value="GROUP">{t('Group Stage')}</option>
+                  <option value="KNOCKOUT">{t('Knockout')}</option>
+                </select>
+                <ChevronDown size={16} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-400" />
+              </div>
+            </div>
+            {selectedStage === 'GROUP' && (
+              <div className="flex flex-col gap-2">
+                <label htmlFor="groupSelect" className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">{t('Select Group')}</label>
+                <select id="groupSelect" value={activeGroupName} onChange={(event) => setSelectedGroupName(event.target.value)} disabled={!groupNames.length} className="w-full rounded-xl border border-white/10 bg-[#101F31] px-4 py-3 text-sm font-semibold text-[#F3F0E8] outline-none transition hover:border-orange-400/40 focus:border-orange-400 disabled:opacity-50">
+                  {groupNames.length ? groupNames.map((name) => <option key={name} value={name}>{name}</option>) : <option value="">{t('No groups available')}</option>}
+                </select>
+              </div>
+            )}
+
             {/* TEAM SEARCH */}
             <div className="flex flex-col gap-2">
               <label className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">
-                Search Team
+                {t('Search Team')}
               </label>
 
               <SearchBox
@@ -384,20 +412,20 @@ export default function PointsTable() {
 
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
-                Currently Viewing
+                {t('Currently Viewing')}
               </p>
 
               <h3 className="mt-1 font-display text-lg font-bold text-[#F3F0E8]">
                 {activeTournament?.name ||
                   (selectedTournament === 'all'
-                    ? 'All Tournaments'
-                    : 'Selected Tournament')}
+                    ? t('All Tournaments')
+                    : t('Selected Tournament'))}
               </h3>
             </div>
           </div>
 
           <span className="rounded-full border border-orange-400/20 bg-orange-500/10 px-3 py-1.5 text-xs font-bold text-orange-300">
-            {rows.length} {rows.length === 1 ? 'Team' : 'Teams'}
+            {rows.length} {t(rows.length === 1 ? 'Team' : 'Teams')}
           </span>
         </div>
 
@@ -446,11 +474,11 @@ export default function PointsTable() {
 
                 <div>
                   <h3 className="font-display font-bold text-[#F3F0E8]">
-                    Points Standings
+                    {t('Points Standings')}
                   </h3>
 
                   <p className="mt-1 text-xs text-slate-400">
-                    Select a column heading to sort
+                    {t('Select a column heading to sort')}
                   </p>
                 </div>
               </div>
@@ -473,7 +501,7 @@ export default function PointsTable() {
                         <button
                           type="button"
                           onClick={() => toggleSort(column.key)}
-                          aria-label={`Sort by ${column.label}`}
+                          aria-label={`Sort by ${t(column.label)}`}
                           className="flex items-center gap-1.5 rounded transition-colors hover:text-orange-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
                         >
                           {column.label}
@@ -575,7 +603,7 @@ export default function PointsTable() {
         )}
 
         <p className="mt-4 text-xs leading-5 text-slate-500">
-          Standings are displayed using the tournament and team data returned by the backend.
+          {t('Standings are displayed using the tournament and team data returned by the backend.')}
         </p>
       </StadiumSection>
     </main>

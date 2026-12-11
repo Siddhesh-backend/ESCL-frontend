@@ -1,3 +1,6 @@
+import { Children } from 'react'
+import { usePreferences } from '../context/PreferencesContext'
+
 
 const VARIANTS = {
   primary:
@@ -26,6 +29,11 @@ export default function Button({
   onClick,
   ...rest
 }) {
+  const { t } = usePreferences()
+  const localizedChildren = Children.map(children, (child) =>
+    typeof child === 'string' ? t(child.trim()) : child
+  )
+
   return (
     <button
       type={type}
@@ -52,7 +60,7 @@ export default function Button({
         />
       )}
 
-      {children}
+      {localizedChildren}
     </button>
   )
 }

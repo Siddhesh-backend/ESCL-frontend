@@ -16,10 +16,12 @@ import {
     RotateCcw,
 } from 'lucide-react'
 import api from '../../services/api'
+import { usePreferences } from '../../context/PreferencesContext'
 
 const DEFAULT_ENTRY_FEE = 2500
 
 export default function TeamRegistrations() {
+    const { t } = usePreferences()
     const [teams, setTeams] = useState([])
     const [loading, setLoading] = useState(true)
     const [updatingId, setUpdatingId] = useState(null)
@@ -146,11 +148,11 @@ export default function TeamRegistrations() {
             status === 'APPROVED' &&
             teams.find(t => t.id === teamId)?.paymentStatus !== 'VERIFIED'
         ) {
-            window.alert('Please verify payment before approving this team.')
+            window.alert(t('Please verify payment before approving this team.'))
             return
         }
 
-        if (!window.confirm(`Are you sure you want to set team status to ${action}?`)) {
+        if (!window.confirm(`${t('Are you sure you want to set team status to')} ${t(status)}?`)) {
             return
         }
 
@@ -164,7 +166,7 @@ export default function TeamRegistrations() {
             )
 
             await fetchTeams()
-            window.alert(`Team status updated to ${status}.`)
+            window.alert(`${t('Team status updated to')} ${t(status)}.`)
         } catch (err) {
             window.alert(
                 err.response?.data?.message ||
@@ -178,7 +180,7 @@ export default function TeamRegistrations() {
 
     // Admin can manually set Payment Status to any of the three statuses.
     const updatePaymentStatus = async (teamId, status) => {
-        if (!window.confirm(`Are you sure you want to set payment status to ${status}?`)) {
+        if (!window.confirm(`${t('Are you sure you want to set payment status to')} ${t(status)}?`)) {
             return
         }
 
@@ -192,7 +194,7 @@ export default function TeamRegistrations() {
             )
 
             await fetchTeams()
-            window.alert(`Payment status updated to ${status}.`)
+            window.alert(`${t('Payment status updated to')} ${t(status)}.`)
         } catch (err) {
             window.alert(
                 err.response?.data?.message ||
@@ -228,7 +230,7 @@ export default function TeamRegistrations() {
             {updatingId !== null ? (
                 <RefreshCw size={16} className="animate-spin" />
             ) : icon}
-            {label}
+            {t(label)}
         </button>
     )
 
@@ -240,13 +242,13 @@ export default function TeamRegistrations() {
                 <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
                         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-orange-400">
-                            Tournament Management
+                            {t('Tournament Management')}
                         </p>
                         <h1 className="mt-2 text-2xl font-bold sm:text-3xl">
-                            Team Registrations
+                            {t('Team Registrations')}
                         </h1>
                         <p className="mt-1 text-sm text-slate-400">
-                            View registered teams, player rosters and registration status.
+                            {t('View registered teams, player rosters and registration status.')}
                         </p>
                     </div>
 
@@ -256,7 +258,7 @@ export default function TeamRegistrations() {
                         className="flex items-center gap-2 rounded-lg border border-orange-500/40 bg-orange-500/10 px-4 py-2.5 text-sm font-semibold text-orange-400 transition hover:bg-orange-500/20 disabled:opacity-50"
                     >
                         <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
-                        Refresh
+                        {t('Refresh')}
                     </button>
                 </div>
 
@@ -269,17 +271,17 @@ export default function TeamRegistrations() {
                                     <IndianRupee size={20} className="text-orange-400" />
                                 </div>
                                 <h2 className="text-lg font-bold">
-                                    Team Entry Fee Settings
+                                    {t('Team Entry Fee Settings')}
                                 </h2>
                             </div>
 
                             <p className="mt-2 text-sm text-slate-400">
-                                Manage the registration fee for upcoming team registrations.
+                                {t('Manage the registration fee for upcoming team registrations.')}
                             </p>
 
                             <div className="mt-4">
                                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                                    Current Entry Fee
+                                    {t('Current Entry Fee')}
                                 </p>
                                 {feeLoading ? (
                                     <p className="mt-1 text-sm text-slate-400">Loading fee...</p>
@@ -293,7 +295,7 @@ export default function TeamRegistrations() {
 
                         <form onSubmit={saveEntryFee} className="w-full space-y-3 lg:max-w-md">
                             <label htmlFor="entryFee" className="block text-sm font-semibold text-slate-300">
-                                Update Entry Fee (₹)
+                                {t('Update Entry Fee (₹)')}
                             </label>
 
                             <div className="flex flex-col gap-3 sm:flex-row">
@@ -330,7 +332,7 @@ export default function TeamRegistrations() {
                                     ) : (
                                         <Save size={16} />
                                     )}
-                                    {feeSaving ? 'Saving...' : 'Update Fee'}
+                                    {feeSaving ? t('Saving...') : t('Update Fee')}
                                 </button>
                             </div>
 
@@ -338,13 +340,12 @@ export default function TeamRegistrations() {
                             {feeSuccess && (
                                 <p className="text-xs text-green-400">
                                     <CheckCircle size={13} className="mr-1 inline" />
-                                    {feeSuccess}
+                                    {t(feeSuccess)}
                                 </p>
                             )}
 
                             <p className="text-xs leading-5 text-slate-500">
-                                Updated fee will apply only to new team registrations.
-                                Existing registrations will retain their original fee.
+                                {t('Updated fee will apply only to new team registrations. Existing registrations will retain their original fee.')}
                             </p>
                         </form>
                     </div>
@@ -353,19 +354,19 @@ export default function TeamRegistrations() {
                 {/* Statistics */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <div className="rounded-xl border border-white/10 bg-[#111c31] p-5">
-                        <p className="text-sm text-slate-400">Total Teams</p>
+                        <p className="text-sm text-slate-400">{t('Total Teams')}</p>
                         <p className="mt-2 text-3xl font-bold">{teams.length}</p>
                     </div>
 
                     <div className="rounded-xl border border-white/10 bg-[#111c31] p-5">
-                        <p className="text-sm text-slate-400">Approved Teams</p>
+                        <p className="text-sm text-slate-400">{t('Approved Teams')}</p>
                         <p className="mt-2 text-3xl font-bold text-green-400">
                             {teams.filter(t => t.teamStatus === 'APPROVED').length}
                         </p>
                     </div>
 
                     <div className="rounded-xl border border-white/10 bg-[#111c31] p-5">
-                        <p className="text-sm text-slate-400">Pending Teams</p>
+                        <p className="text-sm text-slate-400">{t('Pending Teams')}</p>
                         <p className="mt-2 text-3xl font-bold text-yellow-400">
                             {teams.filter(t => !['APPROVED', 'REJECTED'].includes(t.teamStatus)).length}
                         </p>
@@ -374,7 +375,7 @@ export default function TeamRegistrations() {
 
                 {error && (
                     <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300">
-                        {error}
+                        {t(error)}
                     </div>
                 )}
 
@@ -382,14 +383,14 @@ export default function TeamRegistrations() {
                 {loading ? (
                     <div className="py-16 text-center text-slate-400">
                         <RefreshCw className="mx-auto mb-3 animate-spin" />
-                        Loading registrations...
+                        {t('Loading registrations...')}
                     </div>
                 ) : teams.length === 0 ? (
                     <div className="rounded-xl border border-white/10 bg-[#111c31] py-16 text-center">
                         <Users className="mx-auto mb-3 text-slate-500" size={36} />
-                        <h3 className="font-semibold">No Team Registrations Yet</h3>
+                        <h3 className="font-semibold">{t('No Team Registrations Yet')}</h3>
                         <p className="mt-2 text-sm text-slate-400">
-                            New team registrations will appear here.
+                            {t('New team registrations will appear here.')}
                         </p>
                     </div>
                 ) : (
@@ -405,7 +406,7 @@ export default function TeamRegistrations() {
                                         <div className="flex flex-wrap items-center gap-3">
                                             <h2 className="text-lg font-bold">{team.teamName}</h2>
                                             <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${statusStyle(team.teamStatus)}`}>
-                                                {team.teamStatus || 'PENDING'}
+                                                {t(team.teamStatus || 'PENDING')}
                                             </span>
                                         </div>
 
@@ -431,14 +432,14 @@ export default function TeamRegistrations() {
 
                                     <div className="flex flex-wrap items-center gap-2">
                                         <span className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${statusStyle(team.paymentStatus)}`}>
-                                            Payment: {team.paymentStatus || 'PENDING'}
+                                            {t('Payment:')} {t(team.paymentStatus || 'PENDING')}
                                         </span>
 
                                         <button
                                             onClick={() => setExpandedId(expandedId === team.id ? null : team.id)}
                                             className="flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-sm hover:bg-white/5"
                                         >
-                                            {expandedId === team.id ? 'Hide Details' : 'View Details'}
+                                            {expandedId === team.id ? t('Hide Details') : t('View Details')}
                                             {expandedId === team.id ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                                         </button>
                                     </div>
@@ -449,7 +450,7 @@ export default function TeamRegistrations() {
                                     <div className="border-t border-white/10 bg-[#0c172a] p-5">
                                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                                             <div>
-                                                <p className="text-xs text-slate-500">Captain Contact</p>
+                                                <p className="text-xs text-slate-500">{t('Captain Contact')}</p>
                                                 <p className="mt-1 flex items-center gap-2 text-sm">
                                                     <Phone size={14} />
                                                     {team.captainContactNumber || '—'}
@@ -457,16 +458,16 @@ export default function TeamRegistrations() {
                                             </div>
 
                                             <div>
-                                                <p className="text-xs text-slate-500">Entry Fee</p>
+                                                <p className="text-xs text-slate-500">{t('Entry Fee')}</p>
                                                 <p className="mt-1 text-sm">
                                                     ₹{team.entryFee?.toLocaleString('en-IN') ?? '—'}
                                                 </p>
                                             </div>
 
                                             <div>
-                                                <p className="text-xs text-slate-500">Payment Status</p>
+                                                <p className="text-xs text-slate-500">{t('Payment Status')}</p>
                                                 <p className="mt-1 text-sm">
-                                                    {team.paymentStatus || 'PENDING'}
+                                                    {t(team.paymentStatus || 'PENDING')}
                                                 </p>
                                             </div>
                                         </div>
@@ -475,14 +476,14 @@ export default function TeamRegistrations() {
                                         <div className="mt-6 rounded-xl border border-orange-500/20 bg-[#111c31] p-4 sm:p-5">
                                             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                                                 <div>
-                                                    <h3 className="font-semibold text-white">Payment Management</h3>
+                                                    <h3 className="font-semibold text-white">{t('Payment Management')}</h3>
                                                     <p className="mt-1 text-xs text-slate-400">
-                                                        Admin can manually update payment status after checking the transaction.
+                                                        {t('Admin can manually update payment status after checking the transaction.')}
                                                     </p>
                                                 </div>
 
                                                 <span className={`w-fit rounded-full border px-3 py-1.5 text-xs font-semibold ${statusStyle(team.paymentStatus)}`}>
-                                                    {team.paymentStatus || 'PENDING'}
+                                                    {t(team.paymentStatus || 'PENDING')}
                                                 </span>
                                             </div>
 
@@ -518,17 +519,17 @@ export default function TeamRegistrations() {
 
                                         {/* Player Roster */}
                                         <h3 className="mb-3 mt-6 font-semibold text-orange-400">
-                                            Player Roster ({team.players?.length || 0})
+                                            {t('Player Roster')} ({team.players?.length || 0})
                                         </h3>
 
                                         <div className="overflow-x-auto">
                                             <table className="w-full min-w-[560px] text-left text-sm">
                                                 <thead className="border-b border-white/10 text-slate-400">
                                                     <tr>
-                                                        <th className="py-3 pr-4">Player</th>
-                                                        <th className="py-3 pr-4">College ID</th>
-                                                        <th className="py-3 pr-4">Jersey No.</th>
-                                                        <th className="py-3">Contact</th>
+                                                        <th className="py-3 pr-4">{t('Player')}</th>
+                                                        <th className="py-3 pr-4">{t('College ID')}</th>
+                                                        <th className="py-3 pr-4">{t('Jersey No.')}</th>
+                                                        <th className="py-3">{t('Contact')}</th>
                                                     </tr>
                                                 </thead>
 
@@ -549,15 +550,14 @@ export default function TeamRegistrations() {
                                         <div className="mt-6 rounded-xl border border-white/10 bg-[#111c31] p-4 sm:p-5">
                                             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                                                 <div>
-                                                    <h3 className="font-semibold text-white">Team Status Management</h3>
+                                                    <h3 className="font-semibold text-white">{t('Team Status Management')}</h3>
                                                     <p className="mt-1 text-xs text-slate-400">
-                                                        Admin can change team status at any time.
-                                                        Approval requires verified payment.
+                                                        {t('Admin can change team status at any time. Approval requires verified payment.')}
                                                     </p>
                                                 </div>
 
                                                 <span className={`w-fit rounded-full border px-3 py-1.5 text-xs font-semibold ${statusStyle(team.teamStatus)}`}>
-                                                    {team.teamStatus || 'PENDING'}
+                                                    {t(team.teamStatus || 'PENDING')}
                                                 </span>
                                             </div>
 
@@ -593,7 +593,7 @@ export default function TeamRegistrations() {
                                             {team.paymentStatus !== 'VERIFIED' && (
                                                 <p className="mt-3 flex items-center gap-2 text-xs text-yellow-400">
                                                     <Clock size={14} />
-                                                    Payment must be verified before approving this team.
+                                                    {t('Payment must be verified before approving this team.')}
                                                 </p>
                                             )}
                                         </div>

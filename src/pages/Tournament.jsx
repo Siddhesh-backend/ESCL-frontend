@@ -21,6 +21,7 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import api from '../services/api'
+import { usePreferences } from '../context/PreferencesContext'
 
 const tabs = [
     'Overview',
@@ -240,17 +241,18 @@ function combineMatches(schedules, results) {
 }
 
 function SectionTitle({ eyebrow, title, description }) {
+    const { t } = usePreferences()
     return (
         <div className="mb-6">
             <p className="font-display text-xs font-bold uppercase tracking-[0.22em] text-orange-400">
-                {eyebrow}
+                {t(eyebrow)}
             </p>
             <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[#f1eee7] sm:text-3xl">
-                {title}
+                {t(title)}
             </h2>
             {description && (
                 <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300/70">
-                    {description}
+                    {t(description)}
                 </p>
             )}
         </div>
@@ -302,36 +304,42 @@ function StadiumSection({ children, id }) {
 }
 
 function EmptyState({ icon: Icon = ImageIcon, title, text }) {
+    const { t } = usePreferences()
     return (
         <div className="rounded-2xl border border-dashed border-orange-400/20 bg-orange-400/[0.04] px-5 py-10 text-center">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-500/10 text-orange-400">
                 <Icon size={27} />
             </div>
             <h3 className="mt-4 font-display font-extrabold text-[#f1eee7]">
-                {title}
+                {t(title)}
             </h3>
             <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-300/60">
-                {text}
+                {t(text)}
             </p>
         </div>
     )
 }
 
 function LoadingState() {
+    const { t } = usePreferences()
     return (
         <div className="flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-[#0b2038]/80 p-8 text-sm text-slate-300/70">
             <LoaderCircle className="animate-spin text-orange-400" size={22} />
-            Loading tournament information...
+            {t('Loading tournament information...')}
         </div>
     )
 }
 
 export default function Tournament() {
+    const { t } = usePreferences()
     const [activeTab, setActiveTab] = useState('Overview')
     const [matchFilter, setMatchFilter] = useState('All')
     const [data, setData] = useState(emptyData)
     const [loading, setLoading] = useState(true)
     const [apiErrors, setApiErrors] = useState([])
+    const [selectedStage, setSelectedStage] = useState('GROUP')
+    const [selectedGroupName, setSelectedGroupName] = useState('')
+
 
     const fetchTournamentData = async () => {
         setLoading(true)
@@ -401,6 +409,15 @@ export default function Tournament() {
     useEffect(() => {
         fetchTournamentData()
     }, [])
+    const groupNames = [...new Set(data.standings
+        .filter(row => row.tableType === 'GROUP' && row.groupName)
+        .map(row => row.groupName))]
+    const activeGroupName = groupNames.includes(selectedGroupName)
+        ? selectedGroupName : (groupNames[0] || '')
+    const visibleStandings = data.standings
+        .filter(row => row.tableType === selectedStage)
+        .filter(row => selectedStage !== 'GROUP' || row.groupName === activeGroupName)
+        .sort((a, b) => Number(a.position || 0) - Number(b.position || 0))
 
     const matches = combineMatches(data.schedules, data.results)
 
@@ -425,9 +442,7 @@ export default function Tournament() {
         .filter((match) => match.status === 'Upcoming')
         .slice(0, 2)
 
-    const standings = [...data.standings].sort(
-        (a, b) => Number(a.position || 0) - Number(b.position || 0)
-    )
+    const standings = visibleStandings
 
     const showSection = (tab) => {
         setActiveTab(tab)
@@ -462,34 +477,32 @@ export default function Tournament() {
                 <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
                     <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300/60">
                         <Link to="/" className="transition hover:text-orange-400">
-                            Home
+                            {t('Home')}
                         </Link>
                         <ChevronRight size={14} />
-                        <span className="text-orange-400">Tournament</span>
+                        <span className="text-orange-400">{t("Tournament")}</span>
                     </div>
 
                     <div className="mt-8 grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
                         <div className="escl-rise">
                             <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-400/10 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-orange-300">
                                 <Trophy size={14} />
-                                Engineering Students Cricket League
+                                {t('Engineering Students Cricket League')}
                             </div>
 
                             <h1 className="escl-rise mt-7 max-w-3xl font-display text-[2.8rem] font-black leading-[0.98] tracking-tight min-[380px]:text-5xl sm:text-6xl lg:text-7xl">
                                 <span className="escl-animated-heading">
-                                    The Road to
+                                    {t('The Road to')}
                                 </span>
                                 <span className="mt-2 block pb-2">
                                     <span className="escl-animated-heading">
-                                        Championship
+                                        {t('Championship')}
                                     </span>
                                 </span>
                             </h1>
 
                             <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-200/75 sm:text-base">
-                                Follow the tournament journey — explore competing
-                                teams, match fixtures, results, league standings
-                                and the people supporting the game.
+                                {t('Follow the tournament journey — explore competing teams, match fixtures, results, league standings and the people supporting the game.')}
                             </p>
 
                             <div className="mt-7 flex flex-wrap gap-3">
@@ -498,14 +511,14 @@ export default function Tournament() {
                                     className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-orange-950/20 transition hover:-translate-y-0.5 hover:bg-orange-400"
                                 >
                                     <CalendarDays size={17} />
-                                    View Fixtures
+                                    {t('View Fixtures')}
                                 </button>
                                 <button
                                     onClick={() => showSection('Points Table')}
                                     className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-[#f1eee7] transition hover:border-orange-400/40 hover:bg-white/10"
                                 >
                                     <Trophy size={17} />
-                                    Points Table
+                                    {t('Points Table')}
                                 </button>
                             </div>
                         </div>
@@ -513,10 +526,10 @@ export default function Tournament() {
                         <GlassCard className="escl-rise p-5 sm:p-6">
                             <div className="flex items-center justify-between gap-3">
                                 <span className="text-xs font-bold uppercase tracking-[0.18em] text-slate-300/60">
-                                    Tournament profile
+                                    {t('Tournament profile')}
                                 </span>
                                 <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-bold text-emerald-300">
-                                    Official Information
+                                    {t('Official Information')}
                                 </span>
                             </div>
 
@@ -529,7 +542,7 @@ export default function Tournament() {
                                         {tournamentName}
                                     </h2>
                                     <p className="mt-1 text-sm text-slate-300/65">
-                                        Engineering Students Cricket League
+                                        {t('Engineering Students Cricket League')}
                                     </p>
                                 </div>
                             </div>
@@ -548,7 +561,7 @@ export default function Tournament() {
                                 <InfoRow
                                     icon={ShieldCheck}
                                     label="Tournament"
-                                    value="Official Tournament"
+                                    value={t('Official Tournament')}
                                 />
                             </div>
                         </GlassCard>
@@ -578,7 +591,7 @@ export default function Tournament() {
                             },
                         ].map(({ label, value, icon: Icon }) => (
                             <div
-                                key={label}
+                                key={t(label)}
                                 className="rounded-2xl border border-white/10 bg-[#0b2038]/65 p-4 backdrop-blur-sm transition hover:border-orange-400/25 sm:p-5"
                             >
                                 <Icon size={20} className="text-orange-400" />
@@ -586,7 +599,7 @@ export default function Tournament() {
                                     {loading ? '—' : value}
                                 </p>
                                 <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-slate-300/55 sm:text-xs">
-                                    {label}
+                                    {t(label)}
                                 </p>
                             </div>
                         ))}
@@ -607,7 +620,7 @@ export default function Tournament() {
                                         : 'text-slate-300/65 hover:bg-white/5 hover:text-orange-300'
                                     }`}
                             >
-                                {tab}
+                                {t(tab)}
                             </button>
                         ))}
                     </div>
@@ -622,11 +635,10 @@ export default function Tournament() {
                     <div className="flex flex-col gap-3 rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] p-4 sm:flex-row sm:items-center sm:justify-between">
                         <div>
                             <p className="text-sm font-bold text-amber-300">
-                                Some tournament information could not be loaded.
+                                {t('Some tournament information could not be loaded.')}
                             </p>
                             <p className="mt-1 text-xs leading-5 text-slate-300/60">
-                                Check these APIs: {apiErrors.join(', ')}.
-                                Other available information is still displayed.
+                                {t('Check these APIs:')} {apiErrors.join(', ')}. {t('Other available information is still displayed.')}
                             </p>
                         </div>
                         <button
@@ -634,7 +646,7 @@ export default function Tournament() {
                             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-amber-400/20 px-4 py-2.5 text-sm font-bold text-amber-300 transition hover:bg-amber-400/10"
                         >
                             <RefreshCw size={15} />
-                            Retry
+                            {t('Retry')}
                         </button>
                     </div>
                 )}
@@ -706,7 +718,7 @@ export default function Tournament() {
                                             onClick={() => showSection('Fixtures & Results')}
                                             className="mb-6 inline-flex items-center gap-1 text-sm font-bold text-orange-400 transition hover:text-orange-300"
                                         >
-                                            All fixtures <ChevronRight size={16} />
+                                            {t('All fixtures')} <ChevronRight size={16} />
                                         </button>
                                     </div>
 
@@ -729,15 +741,46 @@ export default function Tournament() {
                                     <SectionTitle
                                         eyebrow="Current standings"
                                         title="Points table"
-                                        description="Official league standings updated from tournament records."
+                                        description="Choose Overall, Group or Knockout to view the latest official standings."
                                     />
+                                    <div className="mb-5 grid gap-4 sm:grid-cols-2">
+                                        <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                                            {t('Points Table')}
+                                            <select
+                                                value={selectedStage}
+                                                onChange={(event) => setSelectedStage(event.target.value)}
+                                                className="rounded-xl border border-white/10 bg-[#0b2038] px-4 py-3 text-sm font-semibold normal-case tracking-normal text-white outline-none transition focus:border-orange-400"
+                                            >
+                                                
+                                                <option value="GROUP">{t('Group Stage')}</option>
+                                                <option value="KNOCKOUT">{t('Knockout')}</option>
+                                            </select>
+                                        </label>
+                                        {selectedStage === 'GROUP' && (
+                                            <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                                                {t('Select Group')}
+                                                <select
+                                                    value={activeGroupName}
+                                                    onChange={(event) => setSelectedGroupName(event.target.value)}
+                                                    disabled={groupNames.length === 0}
+                                                    className="rounded-xl border border-white/10 bg-[#0b2038] px-4 py-3 text-sm font-semibold normal-case tracking-normal text-white outline-none transition focus:border-orange-400 disabled:opacity-50"
+                                                >
+                                                    {groupNames.length > 0
+                                                        ? groupNames.map((name) => <option key={name} value={name}>{name}</option>)
+                                                        : <option value="">{t('No groups available')}</option>}
+                                                </select>
+                                            </label>
+                                        )}
+                                    </div>
                                     {standings.length > 0 ? (
                                         <PointsTable standings={standings} />
                                     ) : (
                                         <EmptyState
                                             icon={Trophy}
                                             title="Points table not available"
-                                            text="Official standings will appear here once tournament points are added."
+                                            text={selectedStage === 'GROUP' && !groupNames.length
+                                                ? 'Group standings will appear here once groups are added.'
+                                                : 'Official standings for this category will appear here once they are published.'}
                                         />
                                     )}
                                     <div className="mt-4 text-right">
@@ -745,7 +788,7 @@ export default function Tournament() {
                                             onClick={() => showSection('Points Table')}
                                             className="inline-flex items-center gap-1 text-sm font-bold text-orange-400 hover:text-orange-300"
                                         >
-                                            Full points table <ChevronRight size={16} />
+                                            {t('Full points table')} <ChevronRight size={16} />
                                         </button>
                                     </div>
                                 </StadiumSection>
@@ -792,7 +835,7 @@ export default function Tournament() {
                                                         className="mt-0.5 shrink-0 text-orange-400"
                                                     />
                                                     <span>
-                                                        {team.collegeUniversity || 'College not specified'}
+                                                        {team.collegeUniversity || t('College not specified')}
                                                     </span>
                                                 </div>
                                                 <div className="mt-2 flex items-center gap-2 text-sm text-slate-300/60">
@@ -800,7 +843,7 @@ export default function Tournament() {
                                                         size={16}
                                                         className="shrink-0 text-orange-400"
                                                     />
-                                                    <span>{team.city || 'City not specified'}</span>
+                                                    <span>{team.city || t('City not specified')}</span>
                                                 </div>
                                                 <div className="mt-5 rounded-xl border border-emerald-400/10 bg-emerald-400/[0.06] p-3">
                                                     <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">
@@ -808,7 +851,7 @@ export default function Tournament() {
                                                             size={14}
                                                             className="mr-1 inline"
                                                         />
-                                                        Approved Team
+                                                        {t('Approved Team')}
                                                     </p>
                                                 </div>
                                             </GlassCard>
@@ -835,7 +878,7 @@ export default function Tournament() {
                                 <div className="mb-5 flex flex-wrap gap-2">
                                     {['All', 'Upcoming', 'Completed'].map((filter) => (
                                         <button
-                                            key={filter}
+                                            key={t(filter)}
                                             onClick={() => setMatchFilter(filter)}
                                             className={`rounded-xl px-4 py-2.5 text-sm font-bold transition ${matchFilter === filter
                                                     ? 'bg-orange-500 text-white'
@@ -868,23 +911,29 @@ export default function Tournament() {
 
                         {activeTab === 'Points Table' && (
                             <StadiumSection>
-                                <SectionTitle
-                                    eyebrow="League standings"
-                                    title="Points table"
-                                    description="Official tournament standings."
-                                />
-                                {standings.length > 0 ? (
-                                    <PointsTable standings={standings} />
-                                ) : (
-                                    <EmptyState
-                                        icon={Trophy}
-                                        title="Points table not available"
-                                        text="Standings will appear here once the administrator adds the points table."
-                                    />
-                                )}
-                                <p className="mt-3 text-xs text-slate-300/45">
-                                    P: Played · W: Won · L: Lost · T: Tie · NR: No Result · Pts: Points · NRR: Net Run Rate
-                                </p>
+                                <SectionTitle eyebrow="Tournament standings" title="Points table" description="View the separate Overall, Group and Knockout points tables." />
+                                <div className="mb-5 grid gap-4 sm:grid-cols-2">
+                                    <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                                        {t('Select Points Table')}
+                                        <select value={selectedStage} onChange={e => setSelectedStage(e.target.value)} className="rounded-xl border border-white/10 bg-[#0b2038] px-4 py-3 text-sm font-semibold text-white outline-none focus:border-orange-400">
+                                            
+                                            <option value="GROUP">{t('Group Stage')}</option>
+                                            <option value="KNOCKOUT">{t('Knockout')}</option>
+                                        </select>
+                                    </label>
+                                    {selectedStage === 'GROUP' && groupNames.length > 0 && (
+                                        <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                                            {t('Select Group')}
+                                            <select value={activeGroupName} onChange={e => setSelectedGroupName(e.target.value)} className="rounded-xl border border-white/10 bg-[#0b2038] px-4 py-3 text-sm font-semibold text-white outline-none focus:border-orange-400">
+                                                {groupNames.map(name => <option key={name} value={name}>{name}</option>)}
+                                            </select>
+                                        </label>
+                                    )}
+                                </div>
+                                {visibleStandings.length > 0
+                                    ? <PointsTable standings={visibleStandings} />
+                                    : <EmptyState icon={Trophy} title="No points table available" text="The administrator's points table entries will appear here once created." />}
+                                <p className="mt-4 text-xs text-slate-300/45">{t("P: Played · W: Won · L: Lost · T: Tie · NR: No Result · Pts: Points · NRR: Net Run Rate")}</p>
                             </StadiumSection>
                         )}
 
@@ -901,16 +950,16 @@ export default function Tournament() {
 
                                 <div className="rounded-3xl border border-white/10 bg-[#0b2038] p-6 sm:p-8">
                                     <h3 className="font-display text-xl font-extrabold text-[#f1eee7]">
-                                        Partner with ESCL
+                                        {t('Partner with ESCL')}
                                     </h3>
                                     <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300/65">
-                                        Interested in supporting the league? Submit your sponsorship enquiry to the organising team.
+                                        {t('Interested in supporting the league? Submit your sponsorship enquiry to the organising team.')}
                                     </p>
                                     <Link
                                         to="/sponsor-registration"
                                         className="mt-5 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-400"
                                     >
-                                        Become a sponsor <ChevronRight size={17} />
+                                        {t('Become a sponsor')} <ChevronRight size={17} />
                                     </Link>
                                 </div>
                             </>
@@ -975,7 +1024,7 @@ export default function Tournament() {
                                                                 rel="noreferrer"
                                                                 className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-orange-400 hover:text-orange-300"
                                                             >
-                                                                Watch on YouTube
+                                                                {t('Watch on YouTube')}
                                                                 <ExternalLink size={15} />
                                                             </a>
                                                         )}
@@ -1003,13 +1052,13 @@ export default function Tournament() {
                     <div className="pointer-events-none absolute -right-10 -top-20 -z-10 h-60 w-60 rounded-full bg-orange-500/10 blur-[80px]" />
                     <div>
                         <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-400">
-                            Be part of the league
+                            {t('Be part of the league')}
                         </p>
                         <h2 className="mt-2 font-display text-2xl font-extrabold text-[#f1eee7] sm:text-3xl">
-                            Ready to play or partner with us?
+                            {t('Ready to play or partner with us?')}
                         </h2>
                         <p className="mt-2 max-w-xl text-sm leading-6 text-slate-300/65">
-                            Explore registration options and become part of the ESCL community.
+                            {t('Explore registration options and become part of the ESCL community.')}
                         </p>
                     </div>
                     <div className="flex flex-wrap gap-3">
@@ -1017,13 +1066,13 @@ export default function Tournament() {
                             to="/team-registration"
                             className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-4 py-3 text-sm font-bold text-white transition hover:bg-orange-400"
                         >
-                            Register your team <ChevronRight size={16} />
+                            {t('Register your team')} <ChevronRight size={16} />
                         </Link>
                         <Link
                             to="/sponsor-registration"
                             className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-3 text-sm font-bold text-[#f1eee7] transition hover:border-orange-400/30 hover:bg-white/5"
                         >
-                            Become a sponsor <ChevronRight size={16} />
+                            {t('Become a sponsor')} <ChevronRight size={16} />
                         </Link>
                     </div>
                 </div>
@@ -1033,6 +1082,7 @@ export default function Tournament() {
 }
 
 function InfoRow({ icon: Icon, label, value }) {
+    const { t } = usePreferences()
     return (
         <div className="flex items-center gap-3">
             <Icon size={18} className="shrink-0 text-orange-400" />
@@ -1047,6 +1097,7 @@ function InfoRow({ icon: Icon, label, value }) {
 }
 
 function OverviewCard({ icon: Icon, title, text, action, onClick }) {
+    const { t } = usePreferences()
     return (
         <button
             onClick={onClick}
@@ -1056,10 +1107,10 @@ function OverviewCard({ icon: Icon, title, text, action, onClick }) {
                 <Icon size={22} />
             </div>
             <h3 className="mt-4 font-display font-extrabold text-[#f1eee7]">
-                {title}
+                {t(title)}
             </h3>
             <p className="mt-2 text-sm leading-6 text-slate-300/65">
-                {text}
+                {t(text)}
             </p>
             <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-orange-400">
                 {action} <ArrowUpRight size={16} />
@@ -1069,6 +1120,7 @@ function OverviewCard({ icon: Icon, title, text, action, onClick }) {
 }
 
 function MatchCard({ match }) {
+    const { t } = usePreferences()
     const completed = match.status === 'Completed'
 
     return (
@@ -1088,7 +1140,7 @@ function MatchCard({ match }) {
                             : 'bg-orange-400/10 text-orange-300'
                         }`}
                 >
-                    {match.status}
+                    {t(match.status)}
                 </span>
             </div>
 
@@ -1112,7 +1164,7 @@ function MatchCard({ match }) {
                             {match.away ? getInitials(match.away) : '—'}
                         </div>
                         <p className="mt-2 break-words text-sm font-extrabold text-[#f1eee7]">
-                            {match.away || 'Opponent TBA'}
+                            {match.away || t('Opponent TBA')}
                         </p>
                     </div>
                 </div>
@@ -1124,7 +1176,7 @@ function MatchCard({ match }) {
                             className="mt-0.5 shrink-0 text-orange-400"
                         />
                         <span>
-                            {match.date}
+                            {match.date || t('Date not available')}
                             {match.time && (
                                 <span className="mt-1 block text-xs text-slate-300/45">
                                     {match.time}
@@ -1138,7 +1190,7 @@ function MatchCard({ match }) {
                             size={16}
                             className="mt-0.5 shrink-0 text-orange-400"
                         />
-                        <span>{match.venue || 'Venue to be announced'}</span>
+                        <span>{match.venue || t('Venue to be announced')}</span>
                     </div>
                 </div>
 
@@ -1159,6 +1211,7 @@ function MatchCard({ match }) {
 }
 
 function PointsTable({ standings }) {
+    const { t } = usePreferences()
     return (
         <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b2038]/90 shadow-lg shadow-black/10">
             <div className="overflow-x-auto">
@@ -1167,7 +1220,7 @@ function PointsTable({ standings }) {
                         <tr>
                             {['Pos', 'Team', 'P', 'W', 'L', 'T', 'NR', 'Pts', 'NRR'].map((heading) => (
                                 <th
-                                    key={heading}
+                                    key={t(heading)}
                                     className="whitespace-nowrap px-5 py-4 text-xs font-bold uppercase tracking-wider text-slate-300/70"
                                 >
                                     {heading}
@@ -1225,6 +1278,7 @@ function PointsTable({ standings }) {
 }
 
 function SponsorGrid({ sponsors }) {
+    const { t } = usePreferences()
     if (!sponsors.length) {
         return (
             <EmptyState
@@ -1243,7 +1297,7 @@ function SponsorGrid({ sponsors }) {
                     className="flex min-h-40 flex-col items-center justify-center p-6 text-center"
                 >
                     <span className="rounded-full border border-orange-400/15 bg-orange-400/10 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-orange-300">
-                        {sponsor.sponsorshipCategory || 'Official Partner'}
+                        {sponsor.sponsorshipCategory || t('Official Partner')}
                     </span>
 
                     <div className="mt-4 flex h-12 w-12 items-center justify-center rounded-xl bg-orange-500 text-white">
@@ -1271,7 +1325,7 @@ function SponsorGrid({ sponsors }) {
                             rel="noreferrer"
                             className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-orange-400 hover:text-orange-300"
                         >
-                            Visit Website <ExternalLink size={13} />
+                            {t('Visit Website')} <ExternalLink size={13} />
                         </a>
                     )}
                 </GlassCard>

@@ -20,6 +20,7 @@ import {
 import { MATCH_INTEREST_OPTIONS } from '../utils/constants'
 import contactService from '../services/contactService'
 import { useToast } from '../context/ToastContext'
+import { usePreferences } from '../context/PreferencesContext'
 
 const HERO_IMAGE = "url('/escl-stadium-hero.png')"
 const SECTION_IMAGE = "url('/escl-stadium-hero%20(1)%20copy.png')"
@@ -34,22 +35,23 @@ const INITIAL = {
 }
 
 function SectionHeading({ eyebrow, title, description }) {
+  const { t } = usePreferences()
   return (
     <div>
       <div className="mb-3 flex items-center gap-2">
         <span className="h-px w-8 bg-orange-500" />
         <span className="font-display text-xs font-bold uppercase tracking-[0.22em] text-orange-400">
-          {eyebrow}
+          {t(eyebrow)}
         </span>
       </div>
 
       <h2 className="font-display text-3xl font-extrabold tracking-wide text-[#F3F0E8] sm:text-4xl">
-        {title}
+        {t(title)}
       </h2>
 
       {description && (
         <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
-          {description}
+          {t(description)}
         </p>
       )}
     </div>
@@ -57,6 +59,7 @@ function SectionHeading({ eyebrow, title, description }) {
 }
 
 function ContactInfoCard({ icon: Icon, label, value }) {
+  const { t } = usePreferences()
   return (
     <div className="group flex items-start gap-4 border-b border-white/[0.08] px-5 py-5 last:border-b-0 sm:px-6">
       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-orange-400/20 bg-orange-500/10 text-orange-400 transition duration-300 group-hover:border-orange-400/40 group-hover:bg-orange-500/15">
@@ -65,11 +68,11 @@ function ContactInfoCard({ icon: Icon, label, value }) {
 
       <div className="min-w-0 pt-0.5">
         <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
-          {label}
+          {t(label)}
         </p>
 
         <p className="mt-1 break-words text-sm font-semibold leading-6 text-[#F3F0E8]">
-          {value}
+          {t(value)}
         </p>
       </div>
     </div>
@@ -77,6 +80,7 @@ function ContactInfoCard({ icon: Icon, label, value }) {
 }
 
 function PanelHeader({ icon: Icon, title, subtitle }) {
+  const { t } = usePreferences()
   return (
     <div className="flex items-center gap-3 border-b border-white/10 bg-[#101F31]/90 px-5 py-5 sm:px-6">
       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-500 text-[#07111F] shadow-lg shadow-orange-950/20">
@@ -85,10 +89,10 @@ function PanelHeader({ icon: Icon, title, subtitle }) {
 
       <div>
         <h3 className="font-display text-lg font-bold text-[#F3F0E8]">
-          {title}
+          {t(title)}
         </h3>
         <p className="mt-1 text-xs text-slate-400">
-          {subtitle}
+          {t(subtitle)}
         </p>
       </div>
     </div>
@@ -97,6 +101,7 @@ function PanelHeader({ icon: Icon, title, subtitle }) {
 
 export default function Contact() {
   const { showToast } = useToast()
+  const { t } = usePreferences()
 
   const [form, setForm] = useState(INITIAL)
   const [errors, setErrors] = useState({})
@@ -122,19 +127,19 @@ export default function Contact() {
     const next = {}
 
     if (!isNotEmpty(form.name)) {
-      next.name = 'Name is required'
+      next.name = t('Name is required', 'नाव आवश्यक आहे')
     }
 
     if (!isValidEmail(form.email)) {
-      next.email = 'Enter a valid email address'
+      next.email = t('Enter a valid email address', 'वैध ईमेल पत्ता टाका')
     }
 
     if (form.phone && !isValidPhone(form.phone)) {
-      next.phone = 'Enter a valid 10-digit phone number'
+      next.phone = t('Enter a valid 10-digit phone number', 'वैध १० अंकी फोन नंबर टाका')
     }
 
     if (!isNotEmpty(form.message)) {
-      next.message = 'Message is required'
+      next.message = t('Message is required', 'संदेश आवश्यक आहे')
     }
 
     setErrors(next)
@@ -157,7 +162,7 @@ export default function Contact() {
       setErrors({})
     } catch (err) {
       showToast(
-        err.message || 'Could not send your message',
+        err.message || t('Could not send your message', 'तुमचा संदेश पाठवता आला नाही'),
         'error'
       )
     } finally {
@@ -205,7 +210,7 @@ export default function Contact() {
             <div className="escl-rise inline-flex items-center gap-2 rounded-full border border-orange-400/25 bg-[#111D2B]/80 px-4 py-2 backdrop-blur-md">
               <MessageSquare size={15} className="text-orange-400" />
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-200 sm:text-xs">
-                Get In Touch
+                {t('Get In Touch')}
               </span>
             </div>
 
@@ -221,9 +226,7 @@ export default function Contact() {
 
 
             <p className="escl-rise mt-6 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base sm:leading-8 lg:text-lg">
-              Have questions about registrations, sponsorships, matches
-              or the league? Reach out to the ESCL team and we will get
-              back to you.
+              {t('Have questions about registrations, sponsorships, matches or the league? Reach out to the ESCL team and we will get back to you.')}
             </p>
 
             <div className="escl-rise mt-8 flex flex-wrap gap-3 sm:gap-4">
@@ -234,10 +237,10 @@ export default function Contact() {
 
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500">
-                    Email
+                    {t('Email')}
                   </p>
                   <p className="mt-1 text-sm font-semibold text-[#F3F0E8]">
-                    League Office
+                    {t('League Office')}
                   </p>
                 </div>
               </div>
@@ -249,10 +252,10 @@ export default function Contact() {
 
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500">
-                    Response Time
+                    {t('Response Time')}
                   </p>
                   <p className="mt-1 text-sm font-semibold text-[#F3F0E8]">
-                    Within 2 business days
+                    {t('Within 2 business days')}
                   </p>
                 </div>
               </div>
@@ -331,13 +334,12 @@ export default function Contact() {
                 <div className="flex items-center gap-2 text-orange-300">
                   <Sparkles size={15} />
                   <span className="text-xs font-bold uppercase tracking-wider">
-                    We're Here to Help
+                    {t("We're Here to Help")}
                   </span>
                 </div>
 
                 <p className="mt-2 text-xs leading-6 text-slate-400">
-                  Contact the league office for enquiries about matches,
-                  registrations and sponsorships.
+                  {t('Contact the league office for enquiries about matches, registrations and sponsorships.')}
                 </p>
               </div>
             </div>
@@ -361,12 +363,11 @@ export default function Contact() {
                     </div>
 
                     <h3 className="mt-5 font-display text-2xl font-extrabold text-[#F3F0E8]">
-                      Message sent successfully!
+                      {t('Message sent successfully!')}
                     </h3>
 
                     <p className="mt-3 max-w-md text-sm leading-7 text-slate-400">
-                      Thanks for reaching out. The ESCL team typically
-                      replies within 2 business days.
+                      {t('Thanks for reaching out. The ESCL team typically replies within 2 business days.')}
                     </p>
 
                     <Button
@@ -375,7 +376,7 @@ export default function Contact() {
                       onClick={() => setSubmitted(false)}
                       className="mt-6"
                     >
-                      Send Another Message
+                      {t('Send Another Message')}
                     </Button>
                   </div>
                 </>
@@ -442,7 +443,7 @@ export default function Contact() {
                         htmlFor="matchInterest"
                         className="text-sm font-semibold text-[#D8DEE8]"
                       >
-                        Match Interest
+                        {t('Match Interest')}
                       </label>
 
                       <select
@@ -474,7 +475,7 @@ export default function Contact() {
                         htmlFor="message"
                         className="text-sm font-semibold text-[#D8DEE8]"
                       >
-                        Message
+                        {t('Message')}
                       </label>
 
                       <textarea
@@ -506,7 +507,7 @@ export default function Contact() {
                         loading={loading}
                         className="w-full"
                       >
-                        Send Message
+                        {t('Send Message')}
                         <Send size={17} />
                       </Button>
                     </div>

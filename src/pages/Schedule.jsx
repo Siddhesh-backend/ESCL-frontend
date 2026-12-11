@@ -25,6 +25,7 @@ import Loader from '../components/Loader'
 import EmptyState from '../components/EmptyState'
 import Pagination from '../components/Pagination'
 import { formatDate } from '../utils/formatters'
+import { usePreferences } from '../context/PreferencesContext'
 import { MATCH_STATUS } from '../utils/constants'
 
 const HERO_IMAGE = "url('/escl-stadium-hero.png')"
@@ -55,21 +56,22 @@ function StadiumSection({ children, className = '' }) {
 }
 
 function SectionHeading({ eyebrow, title, description }) {
+  const { t } = usePreferences()
   return (
     <div>
       <p className="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.24em] text-orange-400 sm:text-xs">
         <span className="h-[2px] w-7 bg-orange-500" />
-        {eyebrow}
+        {t(eyebrow)}
       </p>
 
       <h2 className="mt-3 font-display text-3xl font-black tracking-tight text-slate-100 sm:text-4xl lg:text-5xl">
-        {title}
+        {t(title)}
         <span className="text-orange-400">.</span>
       </h2>
 
       {description && (
         <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300/80 sm:text-base">
-          {description}
+          {t(description)}
         </p>
       )}
     </div>
@@ -77,6 +79,7 @@ function SectionHeading({ eyebrow, title, description }) {
 }
 
 function StatCard({ icon: Icon, value, label }) {
+  const { t } = usePreferences()
   return (
     <div className="rounded-2xl border border-slate-300/10 bg-[#09182b]/75 p-4 shadow-lg backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-orange-400/30 hover:bg-orange-500/[0.06] sm:min-w-36 sm:p-5">
       <div className="flex items-center justify-between gap-4">
@@ -89,13 +92,14 @@ function StatCard({ icon: Icon, value, label }) {
       </p>
 
       <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-300/65">
-        {label}
+        {t(label)}
       </p>
     </div>
   )
 }
 
 function MatchCard({ match }) {
+  const { t } = usePreferences()
   const status = String(match.status || 'Scheduled').toLowerCase()
 
   const statusTone =
@@ -118,13 +122,13 @@ function MatchCard({ match }) {
         <div className="relative flex items-start justify-between gap-3">
           <span className="flex min-w-0 items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-300/75">
             <Trophy size={15} className="shrink-0 text-orange-400" />
-            <span className="break-words">{match.seriesName || 'ESCL Fixture'}</span>
+            <span className="break-words">{match.seriesName || t('ESCL Fixture')}</span>
           </span>
 
           <span
             className={`shrink-0 rounded-full border px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-wider ${statusTone}`}
           >
-            {match.status || 'Scheduled'}
+            {t(match.status || 'Scheduled')}
           </span>
         </div>
 
@@ -144,7 +148,7 @@ function MatchCard({ match }) {
 
           <div className="min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-orange-300/80">
-              Match date
+              {t('Match date')}
             </p>
 
             <p className="mt-1 break-words text-sm font-bold text-slate-100">
@@ -161,11 +165,11 @@ function MatchCard({ match }) {
 
             <div className="min-w-0">
               <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                Venue
+                {t('Venue')}
               </p>
 
               <p className="mt-1 break-words text-sm font-semibold text-slate-200">
-                {match.venue || 'Venue to be announced'}
+                {match.venue || t('Venue to be announced')}
               </p>
 
               {match.city && (
@@ -183,11 +187,11 @@ function MatchCard({ match }) {
 
             <div className="min-w-0">
               <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                Match time
+                {t('Match time')}
               </p>
 
               <p className="mt-1 text-sm font-semibold text-slate-200">
-                {match.matchTime || 'Time to be announced'}
+                {match.matchTime || t('Time to be announced')}
               </p>
 
               {match.gmtTime && (
@@ -201,14 +205,14 @@ function MatchCard({ match }) {
 
         <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-300/10 pt-4">
           <span className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-slate-400">
-            ESCL fixture
+            {t('ESCL fixture')}
           </span>
 
           <Link
             to="/schedule"
             className="group/details inline-flex items-center gap-2 text-xs font-extrabold text-orange-300 transition-colors hover:text-amber-200"
           >
-            Match Details
+            {t('Match Details')}
             <ArrowRight
               size={15}
               className="transition-transform duration-300 group-hover/details:translate-x-1"
@@ -221,6 +225,7 @@ function MatchCard({ match }) {
 }
 
 export default function Schedule() {
+  const { t } = usePreferences()
   const { data, loading, error } = useFetch(
     () => scheduleService.getAll(),
     [],
@@ -294,36 +299,35 @@ export default function Schedule() {
               </span>
 
               <Radio size={14} />
-              Engineering Students Cricket League
+              {t('Engineering Students Cricket League')}
             </div>
 
             <h1 className="mt-7 font-display text-[2.8rem] font-black leading-[0.98] tracking-tight min-[380px]:text-5xl sm:text-6xl lg:text-7xl">
-              <span className="escl-animated-heading">Match</span>
+              <span className="escl-animated-heading">{t('Match')}</span>
 
               <span className="mt-2 block pb-2">
-                <span className="escl-animated-heading">Schedule</span>
+                <span className="escl-animated-heading">{t('Schedule')}</span>
                 <span className="text-slate-100"></span>
               </span>
             </h1>
 
 
             <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-200/85 sm:text-lg sm:leading-8">
-              Every fixture. Every rivalry. Every chance to make history.
-              Explore match dates, venues and timings throughout the ESCL
-              championship.
+              {t('Every fixture. Every rivalry. Every chance to make history.')}
+              {t('Explore match dates, venues and timings throughout the ESCL championship.')}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-200/80 sm:text-sm">
               <span className="inline-flex items-center gap-2">
                 <ShieldCheck size={16} className="text-orange-400" />
-                Championship fixtures
+                {t('Championship fixtures')}
               </span>
 
               <span className="hidden text-slate-500 sm:inline">/</span>
 
               <span className="inline-flex items-center gap-2">
                 <Zap size={16} className="text-orange-400" />
-                Follow the action
+                {t('Follow the action')}
               </span>
             </div>
 
@@ -345,7 +349,7 @@ export default function Schedule() {
               to="/upcoming-series"
               className="group mt-7 inline-flex items-center gap-2 text-sm font-extrabold text-orange-300 transition-colors hover:text-amber-200"
             >
-              Explore upcoming series
+              {t('Explore upcoming series')}
               <ChevronRight
                 size={17}
                 className="transition-transform duration-300 group-hover:translate-x-1"
@@ -372,15 +376,15 @@ export default function Schedule() {
 
                 <div>
                   <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-orange-400">
-                    Find your fixture
+                    {t('Find your fixture')}
                   </p>
 
                   <h2 className="mt-1 font-display text-2xl font-bold text-slate-100 sm:text-3xl">
-                    Search Matches
+                    {t('Search Matches')}
                   </h2>
 
                   <p className="mt-1 text-xs leading-6 text-slate-300/70 sm:text-sm">
-                    Search by match, series, venue or city.
+                    {t('Search by match, series, venue or city.')}
                   </p>
                 </div>
               </div>
@@ -408,7 +412,7 @@ export default function Schedule() {
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-300/10 pt-4">
               <p className="text-xs text-slate-300/65">
                 {loading
-                  ? 'Retrieving fixtures...'
+                  ? t('Retrieving fixtures...')
                   : `${filtered.length} fixture${filtered.length === 1 ? '' : 's'} found`}
               </p>
 
@@ -421,7 +425,7 @@ export default function Schedule() {
                   }}
                   className="inline-flex items-center gap-2 rounded-lg border border-orange-400/20 bg-orange-500/[0.07] px-3 py-2 text-xs font-bold text-orange-300 transition hover:border-orange-400/50 hover:bg-orange-500/15"
                 >
-                  Clear filters
+                  {t('Clear filters')}
                   <span aria-hidden="true">×</span>
                 </button>
               )}
@@ -438,7 +442,7 @@ export default function Schedule() {
 
             <div className="hidden items-center gap-2 pb-1 text-xs font-bold text-slate-300/70 sm:flex">
               <Trophy size={17} className="text-orange-400" />
-              ESCL Championship
+              {t('ESCL Championship')}
             </div>
           </div>
 
@@ -503,15 +507,15 @@ export default function Schedule() {
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-orange-400">
-                    Stay in the game
+                    {t('Stay in the game')}
                   </p>
 
                   <h3 className="mt-2 font-display text-2xl font-bold text-slate-100 sm:text-3xl">
-                    The next big moment awaits.
+                    {t('The next big moment awaits.')}
                   </h3>
 
                   <p className="mt-2 text-sm leading-6 text-slate-300/75">
-                    Discover the upcoming series and follow the ESCL journey.
+                    {t('Discover the upcoming series and follow the ESCL journey.')}
                   </p>
                 </div>
 
@@ -519,7 +523,7 @@ export default function Schedule() {
                   to="/upcoming-series"
                   className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-orange-400/30 bg-orange-500/10 px-5 py-3 text-sm font-extrabold text-orange-200 transition duration-300 hover:-translate-y-0.5 hover:border-orange-400/60 hover:bg-orange-500/20"
                 >
-                  Upcoming Series
+                  {t('Upcoming Series')}
                   <ArrowRight
                     size={17}
                     className="transition-transform duration-300 group-hover:translate-x-1"

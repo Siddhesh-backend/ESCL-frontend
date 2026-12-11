@@ -1,4 +1,3 @@
-
 import { Routes, Route } from 'react-router-dom'
 import MainLayout from '../layouts/MainLayout'
 import AdminLayout from '../layouts/AdminLayout'
@@ -35,24 +34,14 @@ export default function AppRouter() {
   return (
     <>
       <ScrollToTop />
-
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/admin/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-
-          <Route
-            path="/team-registration"
-            element={<TeamRegistration />}
-          />
-
-          <Route
-            path="/sponsor-registration"
-            element={<SponsorRegistration />}
-          />
-
+          <Route path="/team-registration" element={<TeamRegistration />} />
+          <Route path="/sponsor-registration" element={<SponsorRegistration />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/schedule" element={<Schedule />} />
           <Route path="/tournament" element={<Tournament />} />
@@ -60,44 +49,20 @@ export default function AppRouter() {
           <Route path="/points-table" element={<PointsTable />} />
           <Route path="/players" element={<PlayerList />} />
           <Route path="/players/:id" element={<PlayerDetails />} />
-
-          <Route
-            path="/players/:id/edit"
-            element={
-              <ProtectedRoute>
-                <EditPlayer />
-              </ProtectedRoute>
-            }
-          />
-
+          <Route path="/players/:id/edit" element={<ProtectedRoute><EditPlayer /></ProtectedRoute>} />
           <Route path="/about" element={<About />} />
           <Route path="*" element={<NotFound />} />
         </Route>
 
-        <Route
-          path="/admin"
-          element={
-            <AdminRoute>
-              <AdminLayout />
-            </AdminRoute>
-          }
-        >
+        <Route path="/admin" element={<AdminRoute><AdminLayout /></AdminRoute>}>
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="players" element={<ManagePlayers />} />
           <Route path="schedule" element={<ManageSchedule />} />
           <Route path="upcoming-series" element={<ManageUpcomingSeries />} />
           <Route path="points-table" element={<ManagePointsTable />} />
           <Route path="messages" element={<ManageContactMessages />} />
-
-          <Route
-            path="team-registrations"
-            element={<TeamRegistrations />}
-          />
-
-          <Route
-            path="tournament-management"
-            element={<TournamentManagement />}
-          />
+          <Route path="team-registrations" element={<TeamRegistrations />} />
+          <Route path="tournament-management" element={<TournamentManagement />} />
         </Route>
       </Routes>
     </>
