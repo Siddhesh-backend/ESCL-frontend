@@ -4,7 +4,6 @@ import AdminLayout from '../layouts/AdminLayout'
 import ProtectedRoute from './ProtectedRoute'
 import AdminRoute from './AdminRoute'
 import ScrollToTop from '../components/ScrollToTop'
-import PreferencesControl from '../components/PreferencesControl'
 
 import Home from '../pages/Home'
 import Login from '../pages/Login'
