@@ -1033,3 +1033,18 @@ html[data-theme="light"] .escl-stadium-section h3,
 html[data-theme="light"] .escl-stadium-section [class*="text-white"] {
   color: #f5f1e8 !important;
 }
+
+/* Hero and photographic stadium sections remain dark editorial canvases in light mode */
+html[data-theme="light"] section:has(> .escl-hero-background),
+html[data-theme="light"] section:has(> .escl-section-background) {
+  background-color: #071426 !important;
+  color: #f5f1e8 !important;
+}
+html[data-theme="light"] section:has(> .escl-hero-background) [class*="text-white"],
+html[data-theme="light"] section:has(> .escl-section-background) [class*="text-white"],
+html[data-theme="light"] section:has(> .escl-hero-background) h1,
+html[data-theme="light"] section:has(> .escl-hero-background) h2,
+html[data-theme="light"] section:has(> .escl-section-background) h1,
+html[data-theme="light"] section:has(> .escl-section-background) h2 {
+  color: #f5f1e8 !important;
+}
