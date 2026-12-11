@@ -317,7 +317,7 @@ export default function ManageSchedule() {
               <div className="mt-5">
                 <Button variant="primary" onClick={openCreate}>
                   <Plus size={16} />
-                  Add Match
+                  {t('Add Match')}
                 </Button>
               </div>
             )}
