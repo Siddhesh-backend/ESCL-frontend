@@ -591,7 +591,7 @@ export default function Tournament() {
                             },
                         ].map(({ label, value, icon: Icon }) => (
                             <div
-                                key={label}
+                                key={t(label)}
                                 className="rounded-2xl border border-white/10 bg-[#0b2038]/65 p-4 backdrop-blur-sm transition hover:border-orange-400/25 sm:p-5"
                             >
                                 <Icon size={20} className="text-orange-400" />
@@ -1082,6 +1082,7 @@ export default function Tournament() {
 }
 
 function InfoRow({ icon: Icon, label, value }) {
+    const { t } = usePreferences()
     return (
         <div className="flex items-center gap-3">
             <Icon size={18} className="shrink-0 text-orange-400" />
@@ -1096,6 +1097,7 @@ function InfoRow({ icon: Icon, label, value }) {
 }
 
 function OverviewCard({ icon: Icon, title, text, action, onClick }) {
+    const { t } = usePreferences()
     return (
         <button
             onClick={onClick}
@@ -1105,10 +1107,10 @@ function OverviewCard({ icon: Icon, title, text, action, onClick }) {
                 <Icon size={22} />
             </div>
             <h3 className="mt-4 font-display font-extrabold text-[#f1eee7]">
-                {title}
+                {t(title)}
             </h3>
             <p className="mt-2 text-sm leading-6 text-slate-300/65">
-                {text}
+                {t(text)}
             </p>
             <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-orange-400">
                 {action} <ArrowUpRight size={16} />
@@ -1118,6 +1120,7 @@ function OverviewCard({ icon: Icon, title, text, action, onClick }) {
 }
 
 function MatchCard({ match }) {
+    const { t } = usePreferences()
     const completed = match.status === 'Completed'
 
     return (
@@ -1137,7 +1140,7 @@ function MatchCard({ match }) {
                             : 'bg-orange-400/10 text-orange-300'
                         }`}
                 >
-                    {match.status}
+                    {t(match.status)}
                 </span>
             </div>
 
@@ -1161,7 +1164,7 @@ function MatchCard({ match }) {
                             {match.away ? getInitials(match.away) : '—'}
                         </div>
                         <p className="mt-2 break-words text-sm font-extrabold text-[#f1eee7]">
-                            {match.away || 'Opponent TBA'}
+                            {match.away || t('Opponent TBA')}
                         </p>
                     </div>
                 </div>
@@ -1173,7 +1176,7 @@ function MatchCard({ match }) {
                             className="mt-0.5 shrink-0 text-orange-400"
                         />
                         <span>
-                            {match.date}
+                            {match.date || t('Date not available')}
                             {match.time && (
                                 <span className="mt-1 block text-xs text-slate-300/45">
                                     {match.time}
@@ -1187,7 +1190,7 @@ function MatchCard({ match }) {
                             size={16}
                             className="mt-0.5 shrink-0 text-orange-400"
                         />
-                        <span>{match.venue || 'Venue to be announced'}</span>
+                        <span>{match.venue || t('Venue to be announced')}</span>
                     </div>
                 </div>
 
@@ -1208,6 +1211,7 @@ function MatchCard({ match }) {
 }
 
 function PointsTable({ standings }) {
+    const { t } = usePreferences()
     return (
         <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b2038]/90 shadow-lg shadow-black/10">
             <div className="overflow-x-auto">
@@ -1216,7 +1220,7 @@ function PointsTable({ standings }) {
                         <tr>
                             {['Pos', 'Team', 'P', 'W', 'L', 'T', 'NR', 'Pts', 'NRR'].map((heading) => (
                                 <th
-                                    key={heading}
+                                    key={t(heading)}
                                     className="whitespace-nowrap px-5 py-4 text-xs font-bold uppercase tracking-wider text-slate-300/70"
                                 >
                                     {heading}
@@ -1274,6 +1278,7 @@ function PointsTable({ standings }) {
 }
 
 function SponsorGrid({ sponsors }) {
+    const { t } = usePreferences()
     if (!sponsors.length) {
         return (
             <EmptyState
@@ -1292,7 +1297,7 @@ function SponsorGrid({ sponsors }) {
                     className="flex min-h-40 flex-col items-center justify-center p-6 text-center"
                 >
                     <span className="rounded-full border border-orange-400/15 bg-orange-400/10 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-orange-300">
-                        {sponsor.sponsorshipCategory || 'Official Partner'}
+                        {sponsor.sponsorshipCategory || t('Official Partner')}
                     </span>
 
                     <div className="mt-4 flex h-12 w-12 items-center justify-center rounded-xl bg-orange-500 text-white">
@@ -1320,7 +1325,7 @@ function SponsorGrid({ sponsors }) {
                             rel="noreferrer"
                             className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-orange-400 hover:text-orange-300"
                         >
-                            Visit Website <ExternalLink size={13} />
+                            {t('Visit Website')} <ExternalLink size={13} />
                         </a>
                     )}
                 </GlassCard>
