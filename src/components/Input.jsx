@@ -38,6 +38,9 @@ export default function Input({
           ${className}
         `}
         {...rest}
+        placeholder={rest.placeholder ? t(rest.placeholder) : undefined}
+        title={rest.title ? t(rest.title) : undefined}
+        aria-label={rest['aria-label'] ? t(rest['aria-label']) : undefined}
       />
 
       {error && (
