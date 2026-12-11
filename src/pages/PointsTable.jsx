@@ -275,24 +275,23 @@ export default function PointsTable() {
             <div className="escl-rise inline-flex items-center gap-2 rounded-full border border-orange-400/25 bg-[#111D2B]/80 px-4 py-2 backdrop-blur-md">
               <Sparkles size={15} className="text-orange-400" />
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-200 sm:text-xs">
-                Tournament Standings
+                {t('Tournament Standings')}
               </span>
             </div>
 
 
             <h1 className="escl-rise mt-7 font-display text-[2.8rem] font-black leading-[0.98] tracking-tight min-[380px]:text-5xl sm:text-6xl lg:text-7xl">
-              <span className="escl-animated-heading">POINTS</span>
+              <span className="escl-animated-heading">{t("POINTS")}</span>
 
               <span className="mt-2 block pb-2">
-                <span className="escl-animated-heading">TABLE</span>
+                <span className="escl-animated-heading">{t("TABLE")}</span>
                 <span className="text-[#F5F1E8]"></span>
               </span>
             </h1>
 
 
             <p className="escl-rise mt-6 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base sm:leading-8 lg:text-lg">
-              Explore tournament standings, compare team performances,
-              and follow every team's journey on the road to the title.
+              {t("Explore tournament standings, compare team performances, and follow every team's journey on the road to the title.")}
             </p>
 
             <div className="escl-rise mt-8 flex flex-wrap gap-3 sm:gap-4">
@@ -328,7 +327,7 @@ export default function PointsTable() {
                 htmlFor="tournamentSelect"
                 className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400"
               >
-                Select Tournament
+                {t('Select Tournament')}
               </label>
 
               <div className="relative">
@@ -392,7 +391,7 @@ export default function PointsTable() {
             {/* TEAM SEARCH */}
             <div className="flex flex-col gap-2">
               <label className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">
-                Search Team
+                {t('Search Team')}
               </label>
 
               <SearchBox
@@ -413,20 +412,20 @@ export default function PointsTable() {
 
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
-                Currently Viewing
+                {t('Currently Viewing')}
               </p>
 
               <h3 className="mt-1 font-display text-lg font-bold text-[#F3F0E8]">
                 {activeTournament?.name ||
                   (selectedTournament === 'all'
-                    ? 'All Tournaments'
-                    : 'Selected Tournament')}
+                    ? t('All Tournaments')
+                    : t('Selected Tournament'))}
               </h3>
             </div>
           </div>
 
           <span className="rounded-full border border-orange-400/20 bg-orange-500/10 px-3 py-1.5 text-xs font-bold text-orange-300">
-            {rows.length} {rows.length === 1 ? 'Team' : 'Teams'}
+            {rows.length} {t(rows.length === 1 ? 'Team' : 'Teams')}
           </span>
         </div>
 
@@ -475,11 +474,11 @@ export default function PointsTable() {
 
                 <div>
                   <h3 className="font-display font-bold text-[#F3F0E8]">
-                    Points Standings
+                    {t('Points Standings')}
                   </h3>
 
                   <p className="mt-1 text-xs text-slate-400">
-                    Select a column heading to sort
+                    {t('Select a column heading to sort')}
                   </p>
                 </div>
               </div>
@@ -502,7 +501,7 @@ export default function PointsTable() {
                         <button
                           type="button"
                           onClick={() => toggleSort(column.key)}
-                          aria-label={`Sort by ${column.label}`}
+                          aria-label={`Sort by ${t(column.label)}`}
                           className="flex items-center gap-1.5 rounded transition-colors hover:text-orange-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
                         >
                           {column.label}
@@ -604,7 +603,7 @@ export default function PointsTable() {
         )}
 
         <p className="mt-4 text-xs leading-5 text-slate-500">
-          Standings are displayed using the tournament and team data returned by the backend.
+          {t('Standings are displayed using the tournament and team data returned by the backend.')}
         </p>
       </StadiumSection>
     </main>
