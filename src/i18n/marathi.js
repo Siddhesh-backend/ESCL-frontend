@@ -569,7 +569,21 @@ const MARATHI_TRANSLATIONS = {
   "Send Another Message": "आणखी एक संदेश पाठवा",
   "Match Interest": "सामन्याबद्दल आवड",
   "Select an option": "पर्याय निवडा",
-  "Send Message": "संदेश पाठवा"
+  "Send Message": "संदेश पाठवा",
+  "Championship fixtures": "अजिंक्यपद स्पर्धेचे सामने",
+  "Follow the action": "प्रत्येक क्षणाचा मागोवा घ्या",
+  "Explore upcoming series": "आगामी मालिका पाहा",
+  "Find your fixture": "तुमचा सामना शोधा",
+  "Search Matches": "सामने शोधा",
+  "Search by match, series, venue or city.": "सामना, मालिका, मैदान किंवा शहराने शोधा.",
+  "Retrieving fixtures...": "सामन्यांची माहिती मिळवत आहोत...",
+  "Clear filters": "फिल्टर काढा",
+  "ESCL Championship": "ESCL अजिंक्यपद स्पर्धा",
+  "Stay in the game": "खेळाशी जोडलेले राहा",
+  "The next big moment awaits.": "पुढील मोठा क्षण तुमची वाट पाहत आहे.",
+  "Discover the upcoming series and follow the ESCL journey.": "आगामी मालिका पाहा आणि ESCL च्या प्रवासाचा मागोवा घ्या.",
+  "ESCL Fixture": "ESCL सामना",
+  "Time to be announced": "वेळ लवकरच जाहीर केली जाईल"
 }
 
 export default MARATHI_TRANSLATIONS
