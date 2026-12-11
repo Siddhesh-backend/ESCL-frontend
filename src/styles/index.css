@@ -773,9 +773,9 @@ html[data-theme="light"] .escl-preferences-dock {
 html[data-theme="light"] .escl-preferences-dock select {
   color: #172033;
 }
-html[data-theme="light"] [class*="bg-[#071426"],
-html[data-theme="light"] [class*="bg-[#0b1d35"],
-html[data-theme="light"] [class*="bg-[#0b1b30"],
+html[data-theme="light"] [class*="bg-[#071426"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *),
+html[data-theme="light"] [class*="bg-[#0b1d35"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *),
+html[data-theme="light"] [class*="bg-[#0b1b30"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *),
 html[data-theme="light"] [class*="bg-navy-950"],
 html[data-theme="light"] [class*="bg-navy-900"] {
   background-color: #ffffff !important;
@@ -877,14 +877,14 @@ html[data-theme="light"] body {
   color: var(--escl-text);
   background: var(--escl-bg);
 }
-html[data-theme="light"] [class*="bg-[#0"],
+html[data-theme="light"] [class*="bg-[#0"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *),
 html[data-theme="light"] [class*="bg-navy-950"],
 html[data-theme="light"] [class*="bg-navy-900"],
 html[data-theme="light"] [class*="bg-navy-800"] {
   background-color: var(--escl-bg-elevated) !important;
   background-image: none;
 }
-html[data-theme="light"] [class*="bg-[#0"] [class*="text-white"],
+html[data-theme="light"] [class*="bg-[#0"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *) [class*="text-white"],
 html[data-theme="light"] [class*="bg-navy-950"] [class*="text-white"],
 html[data-theme="light"] [class*="bg-navy-900"] [class*="text-white"],
 html[data-theme="light"] [class*="bg-navy-800"] [class*="text-white"] {
@@ -1050,8 +1050,8 @@ html[data-theme="light"] section:has(> .escl-section-background) h2 {
 }
 
 /* Refined neutral surfaces and readable text for light mode */
-html[data-theme="light"] [class*="bg-[#1"],
-html[data-theme="light"] [class*="bg-[#2"] {
+html[data-theme="light"] [class*="bg-[#1"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *),
+html[data-theme="light"] [class*="bg-[#2"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *) {
   background-color: #f1f5f9 !important;
   background-image: none;
 }
@@ -1096,9 +1096,9 @@ html[data-theme="light"] .text-navy-600 {
   color: #475569 !important;
 }
 
-html[data-theme="light"] [class*="bg-[#0"][class*="text-white"],
-html[data-theme="light"] [class*="bg-[#1"][class*="text-white"],
-html[data-theme="light"] [class*="bg-[#2"][class*="text-white"] {
+html[data-theme="light"] [class*="bg-[#0"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *)[class*="text-white"],
+html[data-theme="light"] [class*="bg-[#1"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *)[class*="text-white"],
+html[data-theme="light"] [class*="bg-[#2"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *)[class*="text-white"] {
   color: #172033 !important;
 }
 
@@ -1151,37 +1151,37 @@ html[data-theme="light"] main,
 html[data-theme="light"] .min-h-screen.bg-pitch-50 {
   background-color: #f3f6fb;
 }
-html[data-theme="light"] [class*="bg-[#061326"],
-html[data-theme="light"] [class*="bg-[#071426"],
-html[data-theme="light"] [class*="bg-[#08172A"],
-html[data-theme="light"] [class*="bg-[#0B1B30"],
-html[data-theme="light"] [class*="bg-[#10243b"],
-html[data-theme="light"] [class*="bg-[#10243B"] {
+html[data-theme="light"] [class*="bg-[#061326"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *),
+html[data-theme="light"] [class*="bg-[#071426"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *),
+html[data-theme="light"] [class*="bg-[#08172A"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *),
+html[data-theme="light"] [class*="bg-[#0B1B30"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *),
+html[data-theme="light"] [class*="bg-[#10243b"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *),
+html[data-theme="light"] [class*="bg-[#10243B"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *) {
   background-color: #ffffff !important;
   background-image: none !important;
 }
-html[data-theme="light"] [class*="bg-[#061326"] *,
-html[data-theme="light"] [class*="bg-[#071426"] *,
-html[data-theme="light"] [class*="bg-[#08172A"] *,
-html[data-theme="light"] [class*="bg-[#0B1B30"] *,
-html[data-theme="light"] [class*="bg-[#10243b"] *,
-html[data-theme="light"] [class*="bg-[#10243B"] * {
+html[data-theme="light"] [class*="bg-[#061326"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *) *,
+html[data-theme="light"] [class*="bg-[#071426"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *) *,
+html[data-theme="light"] [class*="bg-[#08172A"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *) *,
+html[data-theme="light"] [class*="bg-[#0B1B30"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *) *,
+html[data-theme="light"] [class*="bg-[#10243b"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *) *,
+html[data-theme="light"] [class*="bg-[#10243B"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *) * {
   --tw-text-opacity: 1;
 }
-html[data-theme="light"] [class*="bg-[#061326"] [class*="text-white"],
-html[data-theme="light"] [class*="bg-[#071426"] [class*="text-white"],
-html[data-theme="light"] [class*="bg-[#08172A"] [class*="text-white"],
-html[data-theme="light"] [class*="bg-[#0B1B30"] [class*="text-white"],
-html[data-theme="light"] [class*="bg-[#10243b"] [class*="text-white"],
-html[data-theme="light"] [class*="bg-[#10243B"] [class*="text-white"] {
+html[data-theme="light"] [class*="bg-[#061326"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *) [class*="text-white"],
+html[data-theme="light"] [class*="bg-[#071426"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *) [class*="text-white"],
+html[data-theme="light"] [class*="bg-[#08172A"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *) [class*="text-white"],
+html[data-theme="light"] [class*="bg-[#0B1B30"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *) [class*="text-white"],
+html[data-theme="light"] [class*="bg-[#10243b"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *) [class*="text-white"],
+html[data-theme="light"] [class*="bg-[#10243B"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *) [class*="text-white"] {
   color: #17263d !important;
 }
-html[data-theme="light"] [class*="bg-[#061326"] [class*="text-slate-"],
-html[data-theme="light"] [class*="bg-[#071426"] [class*="text-slate-"],
-html[data-theme="light"] [class*="bg-[#08172A"] [class*="text-slate-"],
-html[data-theme="light"] [class*="bg-[#0B1B30"] [class*="text-slate-"],
-html[data-theme="light"] [class*="bg-[#10243b"] [class*="text-slate-"],
-html[data-theme="light"] [class*="bg-[#10243B"] [class*="text-slate-"] {
+html[data-theme="light"] [class*="bg-[#061326"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *) [class*="text-slate-"],
+html[data-theme="light"] [class*="bg-[#071426"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *) [class*="text-slate-"],
+html[data-theme="light"] [class*="bg-[#08172A"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *) [class*="text-slate-"],
+html[data-theme="light"] [class*="bg-[#0B1B30"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *) [class*="text-slate-"],
+html[data-theme="light"] [class*="bg-[#10243b"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *) [class*="text-slate-"],
+html[data-theme="light"] [class*="bg-[#10243B"]:not(.escl-hero-background):not(.escl-hero-background *):not(.escl-stadium-section):not(.escl-stadium-section *) [class*="text-slate-"] {
   color: #58677d !important;
 }
 html[data-theme="light"] [class*="rounded-2xl"][class*="border"],
@@ -1240,4 +1240,26 @@ html[data-theme="light"] table tbody tr:hover { background: #f1f5f9; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* Photographic stadium canvases stay cinematic in both themes */
+html[data-theme="light"] .escl-hero-background,
+html[data-theme="light"] .escl-stadium-section {
+  background-color: #071426 !important;
+  color: #f5f1e8 !important;
+}
+html[data-theme="light"] .escl-hero-background [class*="bg-gradient-to-r"] {
+  background-image: linear-gradient(to right, rgb(5 13 25 / 95%), rgb(7 20 38 / 80%), rgb(7 20 38 / 55%)) !important;
+}
+html[data-theme="light"] .escl-hero-background [class*="bg-gradient-to-t"] {
+  background-image: linear-gradient(to top, #07111f, transparent, rgb(7 20 38 / 30%)) !important;
+}
+html[data-theme="light"] .escl-stadium-section [class*="bg-[#"] {
+  background-color: rgb(7 20 38 / 85%) !important;
+}
+html[data-theme="light"] .escl-hero-background [class*="text-[#F3F0E8"],
+html[data-theme="light"] .escl-hero-background [class*="text-[#F5F1E8"],
+html[data-theme="light"] .escl-stadium-section [class*="text-[#F3F0E8"],
+html[data-theme="light"] .escl-stadium-section [class*="text-[#F5F1E8"] {
+  color: #f5f1e8 !important;
 }
