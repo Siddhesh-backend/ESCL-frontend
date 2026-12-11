@@ -542,7 +542,7 @@ export default function SponsorRegistration() {
                                     <option>{t('Products / Equipment')}</option>
                                     <option>{t('Services / Facilities')}</option>
                                     <option>{t('Mixed Contribution')}</option>
-                                    <option>To be discussed</option>
+                                    <option>{t('To be discussed')}</option>
                                 </select>
                             </Field>
 
@@ -666,7 +666,7 @@ export default function SponsorRegistration() {
                 </form>
 
                 <footer className="sponsor-footer py-8 text-center text-xs text-gray-500">
-                    ESCL · Engineering Students Cricket League
+                    {t('ESCL · Engineering Students Cricket League')}
                     <span className="mx-2 text-orange-500">✦</span>
                     {t('Building Partnerships Through Cricket')}
                 </footer>
