@@ -561,7 +561,7 @@ export default function Home() {
 
                             <div>
                               <p className="text-[10px] font-bold uppercase tracking-widest text-white/45">
-                                Start date
+                                {t('Start date')}
                               </p>
 
                               <p className="mt-1 text-sm font-bold text-white/90">
@@ -572,7 +572,7 @@ export default function Home() {
 
                           <div className="mt-5 flex items-center gap-2 text-xs font-semibold text-orange-200/80">
                             <span className="h-1.5 w-1.5 rounded-full bg-orange-400" />
-                            The next chapter starts here
+                            {t('The next chapter starts here')}
                           </div>
                         </div>
                       </GlassCard>
@@ -617,13 +617,13 @@ export default function Home() {
                                 size={15}
                                 className="text-orange-400"
                               />
-                              ESCL fixture
+                              {t('ESCL fixture')}
                             </span>
 
                             <span
                               className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase ${statusColor(match.status)}`}
                             >
-                              {match.status}
+                              {t(match.status)}
                             </span>
                           </div>
 
@@ -642,7 +642,7 @@ export default function Home() {
 
                             <div>
                               <p className="text-[10px] font-bold uppercase tracking-widest text-white/45">
-                                Match date
+                                {t('Match date')}
                               </p>
 
                               <p className="mt-1 text-sm font-bold text-white/90">
@@ -658,7 +658,7 @@ export default function Home() {
 
                             <div className="min-w-0">
                               <p className="text-[10px] font-bold uppercase tracking-widest text-white/45">
-                                Venue
+                                {t('Venue')}
                               </p>
 
                               <p className="mt-1 break-words text-sm font-bold text-white/90">
@@ -678,7 +678,7 @@ export default function Home() {
 
                             <div>
                               <p className="text-[10px] font-bold uppercase tracking-widest text-white/45">
-                                Match time
+                                {t('Match time')}
                               </p>
 
                               <p className="mt-1 text-sm font-bold text-white/90">
@@ -725,7 +725,7 @@ export default function Home() {
                   title="Points Table"
                   action={
                     <SectionAction to="/points-table">
-                      Full table
+                      {t('Full table')}
                     </SectionAction>
                   }
                 />
@@ -741,7 +741,7 @@ export default function Home() {
                 </label>
                 {selectedPointsStage === 'GROUP' && (
                   <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-300/70">
-                    Select Group
+                    {t('Select Group')}
                     <select value={activeHomeGroup} onChange={(event) => setSelectedPointsGroup(event.target.value)} disabled={!homeGroupNames.length} className="rounded-xl border border-white/10 bg-[#0b2038] px-4 py-3 text-sm font-semibold normal-case tracking-normal text-white outline-none focus:border-orange-400 disabled:opacity-50">
                       {homeGroupNames.length ? homeGroupNames.map((name) => <option key={name} value={name}>{name}</option>) : <option value="">{t('No groups available')}</option>}
                     </select>
@@ -764,17 +764,17 @@ export default function Home() {
 
                         <div>
                           <p className="font-extrabold text-white">
-                            League standings
+                            {t('League standings')}
                           </p>
 
                           <p className="mt-0.5 text-xs text-white/50">
-                            Current available team rankings
+                            {t('Current available team rankings')}
                           </p>
                         </div>
                       </div>
 
                       <span className="rounded-full border border-orange-400/20 bg-orange-500/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-orange-300">
-                        Standings
+                        {t('Standings')}
                       </span>
                     </div>
 
@@ -894,11 +894,11 @@ export default function Home() {
                   </div>
 
                   <h3 className="mt-5 font-extrabold text-white">
-                    {title}
+                    {t(title)}
                   </h3>
 
                   <p className="mt-2 text-xs leading-6 text-white/60">
-                    {text}
+                    {t(text)}
                   </p>
                 </GlassCard>
               </Reveal>
