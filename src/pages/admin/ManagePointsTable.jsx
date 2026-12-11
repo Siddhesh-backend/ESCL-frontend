@@ -11,6 +11,7 @@ import Input from '../../components/Input'
 import Loader from '../../components/Loader'
 import EmptyState from '../../components/EmptyState'
 import { useToast } from '../../context/ToastContext'
+import { usePreferences } from '../../context/PreferencesContext'
 import { isNotEmpty } from '../../utils/validators'
 
 const EMPTY_FORM = {
@@ -39,6 +40,7 @@ const NUMERIC_FIELDS = [
 ]
 
 export default function ManagePointsTable() {
+  const { t } = usePreferences()
   const { data, loading, error, refetch } = useFetch(
     () => pointsTableService.getAll(),
     [],
@@ -259,28 +261,28 @@ export default function ManagePointsTable() {
           <div>
             <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-orange-400">
               <Trophy size={15} />
-              Tournament Control
+              {t('Tournament Control')}
             </div>
 
             <h1 className="font-display text-2xl font-bold text-white sm:text-3xl">
-              Manage Points Table
+              {t('Manage Points Table')}
             </h1>
 
             <p className="mt-2 text-sm text-slate-400">
-              Create, edit and manage tournament team standings.
+              {t('Create, edit and manage tournament team standings.')}
             </p>
           </div>
 
           <Button variant="primary" onClick={openCreate}>
             <Plus size={16} />
-            Add Standing
+            {t('Add Standing')}
           </Button>
         </div>
 
         <div className="mb-5 rounded-2xl border border-[#243B53] bg-[#0B1B30] p-4 sm:p-5">
           <div className="mb-4">
-            <h2 className="text-sm font-semibold text-white">Points Table View</h2>
-            <p className="mt-1 text-xs text-slate-400">View Group Stage and Knockout standings in separate sections, or filter one category.</p>
+            <h2 className="text-sm font-semibold text-white">{t('Points Table View')}</h2>
+            <p className="mt-1 text-xs text-slate-400">{t('View Group Stage and Knockout standings in separate sections, or filter one category.')}</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
@@ -312,7 +314,7 @@ export default function ManagePointsTable() {
             )}
           </div>
           <div className="mt-4 border-t border-[#243B53] pt-4">
-            <div className="mb-2 text-xs font-semibold text-slate-400">Search within selected table</div>
+            <div className="mb-2 text-xs font-semibold text-slate-400">{t('Search within selected table')}</div>
             <SearchBox value={search} onChange={setSearch} placeholder="Search by team name..." />
           </div>
         </div>
@@ -321,14 +323,14 @@ export default function ManagePointsTable() {
           <div className="flex items-center justify-between gap-3 border-b border-[#243B53] bg-[#10243B] px-4 py-4 sm:px-5">
             <div>
               <h2 className="font-semibold text-white">
-                {selectedTableType === 'GROUP' ? `${activeGroupName || 'Group'} Standings` : selectedTableType === 'KNOCKOUT' ? 'Knockout Standings' : 'Tournament Standings'}
+                {t(selectedTableType === 'GROUP' ? `${activeGroupName || 'Group'} Standings` : selectedTableType === 'KNOCKOUT' ? 'Knockout Standings' : 'Tournament Standings')}
               </h2>
-              <p className="mt-1 text-xs text-slate-400">{selectedTableType === 'OVERALL' ? 'Each group and the knockout stage has its own clearly separated table.' : 'Showing only the selected points table category.'}</p>
+              <p className="mt-1 text-xs text-slate-400">{t(selectedTableType === 'OVERALL' ? 'Each group and the knockout stage has its own clearly separated table.' : 'Showing only the selected points table category.')}</p>
             </div>
 
             {!loading && !error && (
               <span className="rounded-full border border-orange-500/20 bg-orange-500/10 px-3 py-1 text-xs font-semibold text-orange-300">
-                {totalVisibleTeams} {totalVisibleTeams === 1 ? 'Team' : 'Teams'}
+                {totalVisibleTeams} {t(totalVisibleTeams === 1 ? 'Team' : 'Teams')}
               </span>
             )}
           </div>
@@ -387,7 +389,7 @@ export default function ManagePointsTable() {
         footer={
           <>
             <Button variant="ghost" onClick={() => setModalOpen(false)}>
-              Cancel
+              {t('Cancel')}
             </Button>
 
             <Button
@@ -395,7 +397,7 @@ export default function ManagePointsTable() {
               loading={saving}
               onClick={handleSave}
             >
-              {editingId ? 'Save Changes' : 'Create Standing'}
+              {editingId ? t('Save Changes') : t('Create Standing')}
             </Button>
           </>
         }
@@ -409,8 +411,8 @@ export default function ManagePointsTable() {
               onChange={(e) => update('tableType', e.target.value)}
               className="w-full rounded-lg border border-[#30445C] bg-[#08182b] px-3 py-2.5 text-sm text-white outline-none focus:border-orange-500"
             >
-              <option value="OVERALL">Overall</option>
-              <option value="GROUP">Group</option>
+              <option value="OVERALL">{t('Overall')}</option>
+              <option value="GROUP">{t('Group')}</option>
               <option value="KNOCKOUT">Knockout</option>
             </select>
           </div>
@@ -528,15 +530,15 @@ export default function ManagePointsTable() {
               loading={deleting}
               onClick={handleDelete}
             >
-              Delete
+              {t('Delete')}
             </Button>
           </>
         }
       >
         <p className="text-sm leading-6 text-slate-300">
-          Are you sure you want to delete the standing for{' '}
+          {t('Are you sure you want to delete the standing for')}{' '}
           <strong className="text-white">{deleteTarget?.teamName}</strong>?
-          This action cannot be undone.
+          {t('This action cannot be undone.')}
         </p>
       </Modal>
     </div>
