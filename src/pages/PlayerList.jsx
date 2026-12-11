@@ -10,6 +10,7 @@ import Loader from '../components/Loader'
 import EmptyState from '../components/EmptyState'
 import Card from '../components/Card'
 import Pagination from '../components/Pagination'
+import { usePreferences } from '../context/PreferencesContext'
 
 export default function PlayerList() {
   const { t } = usePreferences()
