@@ -1381,3 +1381,50 @@ html[data-theme="light"] header nav a:hover,
 html[data-theme="light"] header nav a[aria-current="page"] {
   color: #e85d25 !important;
 }
+/* Light-theme contrast correction for photographic stadium sections */
+html[data-theme="light"] .escl-stadium-section {
+  color: #f5f1e8 !important;
+}
+
+html[data-theme="light"] .escl-stadium-section .escl-card {
+  color: #f5f1e8 !important;
+  background-color: rgb(7 20 38 / 92%) !important;
+  border-color: rgb(203 213 225 / 55%) !important;
+}
+
+html[data-theme="light"] .escl-stadium-section h1,
+html[data-theme="light"] .escl-stadium-section h2,
+html[data-theme="light"] .escl-stadium-section h3,
+html[data-theme="light"] .escl-stadium-section h4,
+html[data-theme="light"] .escl-stadium-section h5,
+html[data-theme="light"] .escl-stadium-section h6,
+html[data-theme="light"] .escl-stadium-section .escl-card h1,
+html[data-theme="light"] .escl-stadium-section .escl-card h2,
+html[data-theme="light"] .escl-stadium-section .escl-card h3,
+html[data-theme="light"] .escl-stadium-section .escl-card h4 {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="light"] .escl-stadium-section .escl-card p,
+html[data-theme="light"] .escl-stadium-section .escl-card label,
+html[data-theme="light"] .escl-stadium-section .escl-card small,
+html[data-theme="light"] .escl-stadium-section .escl-card time {
+  color: #dbe5f1 !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="light"] .escl-stadium-section .escl-card [class*="text-white/"],
+html[data-theme="light"] .escl-stadium-section [class*="text-white/"] {
+  color: #dbe5f1 !important;
+}
+
+html[data-theme="light"] .escl-stadium-section .escl-card [class*="text-orange-"],
+html[data-theme="light"] .escl-stadium-section [class*="text-orange-"] {
+  color: #fdba74 !important;
+}
+
+html[data-theme="light"] .escl-stadium-section .escl-card [class*="border-white/"] {
+  border-color: rgb(203 213 225 / 35%) !important;
+}
+
