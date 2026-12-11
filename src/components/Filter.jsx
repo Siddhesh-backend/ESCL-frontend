@@ -1,10 +1,12 @@
+import { usePreferences } from '../context/PreferencesContext'
 
 export default function Filter({ label, value, onChange, options }) {
+  const { t } = usePreferences()
   return (
     <div className="flex w-full flex-col gap-1.5">
       {label && (
         <label className="text-xs font-semibold text-slate-300">
-          {label}
+          {t(label)}
         </label>
       )}
 
@@ -30,7 +32,7 @@ export default function Filter({ label, value, onChange, options }) {
 
         {options.map((opt) => (
           <option
-            key={opt}
+            key={t(opt)}
             value={opt}
             className="bg-[#0B1B30] text-white"
           >
