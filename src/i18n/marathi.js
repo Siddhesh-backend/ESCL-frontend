@@ -597,7 +597,8 @@ const MARATHI_TRANSLATIONS = {
   "Campus Sports Council": "कॅम्पस स्पोर्ट्स कौन्सिल",
   "Governance & Compliance": "प्रशासन आणि नियमपालन",
   "ESCL Media Desk": "ESCL मीडिया विभाग",
-  "Broadcast & Press": "प्रसारण आणि प्रसिद्धी"
+  "Broadcast & Press": "प्रसारण आणि प्रसिद्धी",
+  "This page has been given out — the innings you're looking for doesn't exist.": "हे पृष्ठ उपलब्ध नाही — तुम्ही शोधत असलेले पृष्ठ सापडले नाही."
 }
 
 export default MARATHI_TRANSLATIONS
