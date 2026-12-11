@@ -1,8 +1,10 @@
 
 import { X } from 'lucide-react'
 import { useEffect } from 'react'
+import { usePreferences } from '../context/PreferencesContext'
 
 export default function Modal({ open, onClose, title, children, footer }) {
+  const { t } = usePreferences()
   useEffect(() => {
     function onKey(e) {
       if (e.key === 'Escape') onClose?.()
@@ -22,12 +24,12 @@ export default function Modal({ open, onClose, title, children, footer }) {
         {/* Modal Header */}
         <div className="flex items-center justify-between border-b border-[#243B53] px-6 py-5">
           <h3 className="text-xl font-bold text-white">
-            {title}
+            {t(title)}
           </h3>
 
           <button
             type="button"
-            aria-label="Close"
+            aria-label={t("Close")}
             onClick={onClose}
             className="rounded-full p-2 text-slate-400 transition hover:bg-orange-500/10 hover:text-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
           >
