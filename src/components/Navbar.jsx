@@ -29,7 +29,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const { user, isAuthenticated, logout } = useAuth()
   const { t } = usePreferences()
-  const translate = (label) => ({ Home: t('Home', 'मुख्यपृष्ठ'), Schedule: t('Schedule', 'सामन्यांचे वेळापत्रक'), 'Upcoming Series': t('Upcoming Series', 'आगामी मालिका'), 'Points Table': t('Points Table', 'गुणतालिका'), Contact: t('Contact', 'संपर्क'), Tournament: t('Tournament', 'स्पर्धा'), Points: t('Points', 'गुण'), Dashboard: t('Dashboard', 'डॅशबोर्ड') }[label] || label)
+  const translate = (label) => ({ 'Engineering Sports': t('Engineering Sports', 'अभियांत्रिकी क्रीडा'), Home: t('Home', 'मुख्यपृष्ठ'), Schedule: t('Schedule', 'सामन्यांचे वेळापत्रक'), 'Upcoming Series': t('Upcoming Series', 'आगामी मालिका'), 'Points Table': t('Points Table', 'गुणतालिका'), Contact: t('Contact', 'संपर्क'), Tournament: t('Tournament', 'स्पर्धा'), Points: t('Points', 'गुण'), Dashboard: t('Dashboard', 'डॅशबोर्ड'), Login: t('Login', 'लॉगिन'), Register: t('Register', 'नोंदणी'), Logout: t('Logout', 'लॉगआउट'), Website: t('Website', 'वेबसाइट'), 'Mobile bottom navigation': t('Mobile bottom navigation', 'मोबाइल नेव्हिगेशन') }[label] || label)
 
   const isAdmin = user?.role === 'ADMIN'
 
@@ -87,7 +87,7 @@ export default function Navbar() {
                 ESCL
               </span>
               <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.22em] text-white/50">
-                Engineering Sports
+                {translate('Engineering Sports')}
               </span>
             </div>
           </Link>
@@ -122,7 +122,7 @@ export default function Navbar() {
                       "
                     >
                       <ShieldCheck size={16} />
-                      Dashboard
+                      {translate('Dashboard')}
                     </Button>
                   </Link>
                 )}
@@ -135,7 +135,7 @@ export default function Navbar() {
                     hover:!shadow-[0_7px_22px_rgba(249,115,22,0.35)]
                   "
                 >
-                  Logout
+                  {translate('Logout')}
                 </Button>
               </>
             ) : (
@@ -149,7 +149,7 @@ export default function Navbar() {
                       hover:!text-orange-300
                     "
                   >
-                    Login
+                    {translate('Login')}
                   </Button>
                 </Link>
 
@@ -161,7 +161,7 @@ export default function Navbar() {
                       hover:!shadow-[0_7px_22px_rgba(249,115,22,0.35)]
                     "
                   >
-                    Register
+                    {translate('Register')}
                   </Button>
                 </Link>
               </>
@@ -211,7 +211,7 @@ export default function Navbar() {
                     }`
                   }
                 >
-                  {link.label}
+                  {translate(link.label)}
                 </NavLink>
               ))}
 
@@ -233,7 +233,7 @@ export default function Navbar() {
                           "
                         >
                           <ShieldCheck size={16} />
-                          Dashboard
+                          {translate('Dashboard')}
                         </Button>
                       </Link>
                     )}
@@ -246,7 +246,7 @@ export default function Navbar() {
                         closeMenu()
                       }}
                     >
-                      Logout
+                      {translate('Logout')}
                     </Button>
                   </div>
                 ) : (
@@ -260,7 +260,7 @@ export default function Navbar() {
                         variant="outline"
                         className="!w-full !border-white/25 !text-white"
                       >
-                        Login
+                        {translate('Login')}
                       </Button>
                     </Link>
 
@@ -270,7 +270,7 @@ export default function Navbar() {
                       onClick={closeMenu}
                     >
                       <Button variant="primary" className="!w-full">
-                        Register
+                        {translate('Register')}
                       </Button>
                     </Link>
                   </div>
@@ -283,7 +283,7 @@ export default function Navbar() {
 
       {/* Fixed Mobile Bottom Navigation */}
       <nav
-        aria-label="Mobile bottom navigation"
+        aria-label={translate("Mobile bottom navigation")}
         className="
           fixed inset-x-0 bottom-0 z-40
           border-t border-white/10
@@ -318,7 +318,7 @@ export default function Navbar() {
                     aria-hidden="true"
                   />
                   <span className="max-w-full truncate text-[9px] font-semibold sm:text-[10px]">
-                    {label}
+                    {translate(label)}
                   </span>
                 </>
               )}
