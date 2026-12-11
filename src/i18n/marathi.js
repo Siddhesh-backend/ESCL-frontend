@@ -427,7 +427,30 @@ const MARATHI_TRANSLATIONS = {
   "Are you sure you want to delete the message from": "तुम्हाला या व्यक्तीचा संदेश हटवायचा आहे का",
   "Series updated": "मालिका अपडेट केली",
   "Series created": "मालिका तयार केली",
-  "Series deleted": "मालिका हटवली"
+  "Series deleted": "मालिका हटवली",
+  "Welcome": "स्वागत आहे",
+  "Back": "पुन्हा",
+  "Sign in to continue to your ESCL account.": "तुमच्या ESCL खात्यात प्रवेश करण्यासाठी साइन इन करा.",
+  "Sign in with your registered email and password.": "नोंदणीकृत ईमेल आणि पासवर्ड वापरून साइन इन करा.",
+  "Login As": "म्हणून लॉगिन करा",
+  "Admin": "प्रशासक",
+  "Player (Coming Soon)": "खेळाडू (लवकरच)",
+  "Sign In to ESCL": "ESCL मध्ये साइन इन करा",
+  "Don't have an account?": "खाते नाही?",
+  "Register as a Player": "खेळाडू म्हणून नोंदणी करा",
+  "ESCL · Play with passion. Compete with pride.": "ESCL · जिद्दीने खेळा. अभिमानाने स्पर्धा करा.",
+  "Password is required": "पासवर्ड आवश्यक आहे",
+  "Admin logged in successfully": "प्रशासक यशस्वीरित्या लॉगिन झाला",
+  "Login failed": "लॉगिन अयशस्वी झाले",
+  "Create your player profile and get ready to be part of the ESCL cricket journey.": "तुमचे खेळाडू प्रोफाइल तयार करा आणि ESCL क्रिकेट प्रवासाचा भाग होण्यासाठी सज्ज व्हा.",
+  "Invited Participants Only": "फक्त आमंत्रित सहभागी",
+  "This registration is exclusively for invited ESCL league participants.": "ही नोंदणी फक्त आमंत्रित ESCL लीग सहभागींसाठी आहे.",
+  "Registration is currently closed to the public.": "सध्या सार्वजनिक नोंदणी बंद आहे.",
+  "Create your player profile": "तुमचे खेळाडू प्रोफाइल तयार करा",
+  "Player registration preview.": "खेळाडू नोंदणी पूर्वावलोकन.",
+  "Please make sure your details are correct before submitting. Your account will be created using the information provided.": "सबमिट करण्यापूर्वी तुमची माहिती अचूक असल्याची खात्री करा. दिलेल्या माहितीनुसार तुमचे खाते तयार केले जाईल.",
+  "Registration Currently Unavailable": "नोंदणी सध्या उपलब्ध नाही",
+  "Registration is available only to invited participants.": "नोंदणी फक्त आमंत्रित सहभागींसाठी उपलब्ध आहे."
 }
 
 export default MARATHI_TRANSLATIONS
