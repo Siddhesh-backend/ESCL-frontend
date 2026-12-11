@@ -116,7 +116,7 @@ export default function About() {
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {ORGANIZERS.map((organizer) => (
-              <Card key={organizer.name} hover>
+              <Card key={t(organizer.name)} hover>
                 <div className="mb-4 h-1 w-12 rounded-full bg-orange-500" />
 
                 <h3 className="font-display text-lg font-semibold text-white">
@@ -124,7 +124,7 @@ export default function About() {
                 </h3>
 
                 <p className="mt-2 text-sm text-slate-400">
-                  {organizer.role}
+                  {t(organizer.role)}
                 </p>
               </Card>
             ))}
