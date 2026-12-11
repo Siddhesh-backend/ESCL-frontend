@@ -1086,3 +1086,12 @@ html[data-theme="light"] [class*="bg-gradient-to-br"][class*="text-white"],
 html[data-theme="light"] [class*="bg-gradient-to-r"][class*="text-white"] {
   color: #ffffff !important;
 }
+
+html[data-theme="light"] .text-navy-900,
+html[data-theme="light"] .text-navy-800 {
+  color: #172033 !important;
+}
+html[data-theme="light"] .text-navy-700,
+html[data-theme="light"] .text-navy-600 {
+  color: #475569 !important;
+}
