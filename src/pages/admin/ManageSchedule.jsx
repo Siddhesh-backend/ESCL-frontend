@@ -197,7 +197,7 @@ export default function ManageSchedule() {
             onClick={() => openEdit(row)}
             className="rounded-lg p-2 text-sky-400 transition hover:bg-sky-400/10 hover:text-sky-300"
             aria-label={`Edit ${row.matchName}`}
-            title="Edit Match"
+            title={t("Edit Match")}
           >
             <Pencil size={16} />
           </button>
@@ -207,7 +207,7 @@ export default function ManageSchedule() {
             onClick={() => setDeleteTarget(row)}
             className="rounded-lg p-2 text-red-400 transition hover:bg-red-500/10 hover:text-red-300"
             aria-label={`Delete ${row.matchName}`}
-            title="Delete Match"
+            title={t("Delete Match")}
           >
             <Trash2 size={16} />
           </button>
@@ -461,7 +461,7 @@ export default function ManageSchedule() {
         <Modal
           open={!!deleteTarget}
           onClose={() => setDeleteTarget(null)}
-          title="Delete Match"
+          title={t("Delete Match")}
           footer={
             <>
               <Button
