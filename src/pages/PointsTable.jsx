@@ -137,6 +137,8 @@ export default function PointsTable() {
 
   const [search, setSearch] = useState('')
   const [selectedTournament, setSelectedTournament] = useState('all')
+  const [selectedStage, setSelectedStage] = useState('GROUP')
+  const [selectedGroupName, setSelectedGroupName] = useState('')
   const [sortKey, setSortKey] = useState('position')
   const [sortDir, setSortDir] = useState('asc')
 
@@ -164,24 +166,27 @@ export default function PointsTable() {
 
   const tournamentRows = useMemo(() => {
     const list = data || []
+    const selected = selectedTournament === 'all'
+      ? list
+      : list.filter((row) => String(getTournamentId(row)) === selectedTournament)
+    return selected.filter((row) => row.tableType === selectedStage)
+  }, [data, selectedTournament, selectedStage])
 
-    if (selectedTournament === 'all') {
-      return list
-    }
-
-    return list.filter(
-      (row) => String(getTournamentId(row)) === selectedTournament
-    )
-  }, [data, selectedTournament])
+  const groupNames = useMemo(() => [...new Set(
+    tournamentRows.filter((row) => row.tableType === 'GROUP' && row.groupName).map((row) => row.groupName)
+  )].sort(), [tournamentRows])
+  const activeGroupName = groupNames.includes(selectedGroupName)
+    ? selectedGroupName
+    : (groupNames[0] || '')
 
   const rows = useMemo(() => {
-    let list = tournamentRows.filter((row) =>
-      !debouncedSearch
-        ? true
-        : row.teamName
-          ?.toLowerCase()
-          .includes(debouncedSearch.toLowerCase())
-    )
+    let list = tournamentRows
+      .filter((row) => selectedStage !== 'GROUP' || row.groupName === activeGroupName)
+      .filter((row) =>
+        !debouncedSearch
+          ? true
+          : row.teamName?.toLowerCase().includes(debouncedSearch.toLowerCase())
+      )
 
     list = [...list].sort((a, b) => {
       const va = a[sortKey]
@@ -209,7 +214,7 @@ export default function PointsTable() {
     })
 
     return list
-  }, [tournamentRows, debouncedSearch, sortKey, sortDir])
+  }, [tournamentRows, debouncedSearch, sortKey, sortDir, selectedStage, activeGroupName])
 
   const activeTournament = tournaments.find(
     (tournament) => tournament.id === selectedTournament
@@ -359,6 +364,26 @@ export default function PointsTable() {
                 />
               </div>
             </div>
+
+            {/* STAGE / GROUP FILTERS */}
+            <div className="flex flex-col gap-2">
+              <label htmlFor="stageSelect" className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Points Table</label>
+              <div className="relative">
+                <select id="stageSelect" value={selectedStage} onChange={(event) => { setSelectedStage(event.target.value); setSortKey('position'); setSortDir('asc') }} className="w-full appearance-none rounded-xl border border-white/10 bg-[#101F31] px-4 py-3 text-sm font-semibold text-[#F3F0E8] outline-none transition hover:border-orange-400/40 focus:border-orange-400">
+                  <option value="GROUP">Group Stage</option>
+                  <option value="KNOCKOUT">Knockout</option>
+                </select>
+                <ChevronDown size={16} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-400" />
+              </div>
+            </div>
+            {selectedStage === 'GROUP' && (
+              <div className="flex flex-col gap-2">
+                <label htmlFor="groupSelect" className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Select Group</label>
+                <select id="groupSelect" value={activeGroupName} onChange={(event) => setSelectedGroupName(event.target.value)} disabled={!groupNames.length} className="w-full rounded-xl border border-white/10 bg-[#101F31] px-4 py-3 text-sm font-semibold text-[#F3F0E8] outline-none transition hover:border-orange-400/40 focus:border-orange-400 disabled:opacity-50">
+                  {groupNames.length ? groupNames.map((name) => <option key={name} value={name}>{name}</option>) : <option value="">No groups available</option>}
+                </select>
+              </div>
+            )}
 
             {/* TEAM SEARCH */}
             <div className="flex flex-col gap-2">
