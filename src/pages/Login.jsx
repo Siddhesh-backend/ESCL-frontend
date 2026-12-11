@@ -13,6 +13,7 @@ import CricketAnimation from '../components/CricketAnimation'
 
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
+import { usePreferences } from '../context/PreferencesContext'
 
 import { isValidEmail, isNotEmpty } from '../utils/validators'
 
@@ -23,6 +24,7 @@ export default function Login() {
   const navigate = useNavigate()
   const { login } = useAuth()
   const { showToast } = useToast()
+  const { t } = usePreferences()
 
   const [form, setForm] = useState({
     email: '',
@@ -48,11 +50,11 @@ export default function Login() {
     const next = {}
 
     if (!isValidEmail(form.email)) {
-      next.email = 'Enter a valid email address'
+      next.email = t('Enter a valid email address')
     }
 
     if (!isNotEmpty(form.password)) {
-      next.password = 'Password is required'
+      next.password = t('Password is required')
     }
 
     setErrors(next)
@@ -122,7 +124,7 @@ export default function Login() {
           className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition hover:text-orange-400"
         >
           <ArrowLeft size={16} />
-          Back to Home
+          {t('Back to Home')}
         </Link>
 
         <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#0b1b30]/90 shadow-2xl shadow-black/30 backdrop-blur-xl">
@@ -134,15 +136,15 @@ export default function Login() {
             </span>
 
             <p className="mt-5 text-xs font-bold uppercase tracking-[0.24em] text-orange-400">
-              Engineering Students Cricket League
+              {t('Engineering Students Cricket League')}
             </p>
 
             <h1 className="mt-3 font-display text-3xl font-black tracking-tight text-white">
-              Welcome <span className="text-orange-400">Back</span>
+              {t('Welcome')} <span className="text-orange-400">{t('Back')}</span>
             </h1>
 
             <p className="mt-2 text-sm leading-6 text-slate-400">
-              Sign in to continue to your ESCL account.
+              {t('Sign in to continue to your ESCL account.')}
             </p>
           </div>
 
@@ -155,7 +157,7 @@ export default function Login() {
             <div className="flex items-center gap-3 rounded-xl border border-orange-400/15 bg-orange-500/[0.06] px-4 py-3">
               <ShieldCheck className="shrink-0 text-orange-400" size={19} />
               <p className="text-xs leading-5 text-slate-300">
-                Sign in with your registered email and password.
+                {t('Sign in with your registered email and password.')}
               </p>
             </div>
 
@@ -165,7 +167,7 @@ export default function Login() {
                 htmlFor="loginRole"
                 className="mb-2 block text-sm font-medium text-slate-300"
               >
-                Login As
+                {t('Login As')}
               </label>
 
               <select
@@ -174,9 +176,9 @@ export default function Login() {
                 onChange={() => { }}
                 className="w-full rounded-xl border border-white/10 bg-[#0b1b30] px-4 py-3 text-sm text-white outline-none transition focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20"
               >
-                <option value="ADMIN">Admin</option>
+                <option value="ADMIN">{t('Admin')}</option>
                 <option value="PLAYER" disabled>
-                  Player (Coming Soon)
+                  {t('Player (Coming Soon)')}
                 </option>
               </select>
             </div>
@@ -213,14 +215,14 @@ export default function Login() {
               loading={loading}
               className="mt-1 w-full"
             >
-              Sign In to ESCL
+              {t('Sign In to ESCL')}
             </Button>
           </form>
 
           {/* Registration Link */}
           <div className="border-t border-white/10 bg-black/10 px-5 py-5 text-center">
             <p className="text-sm text-slate-400">
-              Don't have an account?
+              {t("Don't have an account?")}
             </p>
 
             <Link
@@ -228,13 +230,13 @@ export default function Login() {
               className="mt-2 inline-flex items-center gap-2 font-bold text-orange-400 transition hover:text-orange-300 hover:underline"
             >
               <Trophy size={16} />
-              Register as a Player
+              {t('Register as a Player')}
             </Link>
           </div>
         </div>
 
         <p className="mt-5 text-center text-xs text-slate-500">
-          ESCL · Play with passion. Compete with pride.
+          {t('ESCL · Play with passion. Compete with pride.')}
         </p>
       </div>
     </main>
