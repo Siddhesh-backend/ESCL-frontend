@@ -14,6 +14,7 @@ import {
 import { NAV_LINKS } from '../utils/constants'
 import { useAuth } from '../context/AuthContext'
 import Button from './Button'
+import { usePreferences } from '../context/PreferencesContext'
 
 // Compact mobile bottom navigation: 6 equally sized items
 const MOBILE_NAV_LINKS = [
@@ -27,6 +28,8 @@ const MOBILE_NAV_LINKS = [
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const { user, isAuthenticated, logout } = useAuth()
+  const { t } = usePreferences()
+  const translate = (label) => ({ Home: t('Home', 'मुख्यपृष्ठ'), Schedule: t('Schedule', 'सामन्यांचे वेळापत्रक'), 'Upcoming Series': t('Upcoming Series', 'आगामी मालिका'), 'Points Table': t('Points Table', 'गुणतालिका'), Contact: t('Contact', 'संपर्क'), Tournament: t('Tournament', 'स्पर्धा') }[label] || label)
 
   const isAdmin = user?.role === 'ADMIN'
 
@@ -98,7 +101,7 @@ export default function Navbar() {
                 end={link.to === '/'}
                 className={linkClass}
               >
-                {link.label}
+                {translate(link.label)}
               </NavLink>
             ))}
           </nav>
