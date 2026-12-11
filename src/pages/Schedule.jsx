@@ -25,6 +25,7 @@ import Loader from '../components/Loader'
 import EmptyState from '../components/EmptyState'
 import Pagination from '../components/Pagination'
 import { formatDate } from '../utils/formatters'
+import { usePreferences } from '../context/PreferencesContext'
 import { MATCH_STATUS } from '../utils/constants'
 
 const HERO_IMAGE = "url('/escl-stadium-hero.png')"
@@ -55,21 +56,22 @@ function StadiumSection({ children, className = '' }) {
 }
 
 function SectionHeading({ eyebrow, title, description }) {
+  const { t } = usePreferences()
   return (
     <div>
       <p className="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.24em] text-orange-400 sm:text-xs">
         <span className="h-[2px] w-7 bg-orange-500" />
-        {eyebrow}
+        {t(eyebrow)}
       </p>
 
       <h2 className="mt-3 font-display text-3xl font-black tracking-tight text-slate-100 sm:text-4xl lg:text-5xl">
-        {title}
+        {t(title)}
         <span className="text-orange-400">.</span>
       </h2>
 
       {description && (
         <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300/80 sm:text-base">
-          {description}
+          {t(description)}
         </p>
       )}
     </div>
@@ -77,6 +79,7 @@ function SectionHeading({ eyebrow, title, description }) {
 }
 
 function StatCard({ icon: Icon, value, label }) {
+  const { t } = usePreferences()
   return (
     <div className="rounded-2xl border border-slate-300/10 bg-[#09182b]/75 p-4 shadow-lg backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-orange-400/30 hover:bg-orange-500/[0.06] sm:min-w-36 sm:p-5">
       <div className="flex items-center justify-between gap-4">
@@ -89,13 +92,14 @@ function StatCard({ icon: Icon, value, label }) {
       </p>
 
       <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-300/65">
-        {label}
+        {t(label)}
       </p>
     </div>
   )
 }
 
 function MatchCard({ match }) {
+  const { t } = usePreferences()
   const status = String(match.status || 'Scheduled').toLowerCase()
 
   const statusTone =
@@ -144,7 +148,7 @@ function MatchCard({ match }) {
 
           <div className="min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-orange-300/80">
-              Match date
+              {t('Match date')}
             </p>
 
             <p className="mt-1 break-words text-sm font-bold text-slate-100">
@@ -161,7 +165,7 @@ function MatchCard({ match }) {
 
             <div className="min-w-0">
               <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                Venue
+                {t('Venue')}
               </p>
 
               <p className="mt-1 break-words text-sm font-semibold text-slate-200">
@@ -183,7 +187,7 @@ function MatchCard({ match }) {
 
             <div className="min-w-0">
               <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                Match time
+                {t('Match time')}
               </p>
 
               <p className="mt-1 text-sm font-semibold text-slate-200">
@@ -201,14 +205,14 @@ function MatchCard({ match }) {
 
         <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-300/10 pt-4">
           <span className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-slate-400">
-            ESCL fixture
+            {t('ESCL fixture')}
           </span>
 
           <Link
             to="/schedule"
             className="group/details inline-flex items-center gap-2 text-xs font-extrabold text-orange-300 transition-colors hover:text-amber-200"
           >
-            Match Details
+            {t('Match Details')}
             <ArrowRight
               size={15}
               className="transition-transform duration-300 group-hover/details:translate-x-1"
@@ -221,6 +225,7 @@ function MatchCard({ match }) {
 }
 
 export default function Schedule() {
+  const { t } = usePreferences()
   const { data, loading, error } = useFetch(
     () => scheduleService.getAll(),
     [],
@@ -294,7 +299,7 @@ export default function Schedule() {
               </span>
 
               <Radio size={14} />
-              Engineering Students Cricket League
+              {t('Engineering Students Cricket League')}
             </div>
 
             <h1 className="mt-7 font-display text-[2.8rem] font-black leading-[0.98] tracking-tight min-[380px]:text-5xl sm:text-6xl lg:text-7xl">
@@ -308,9 +313,8 @@ export default function Schedule() {
 
 
             <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-200/85 sm:text-lg sm:leading-8">
-              Every fixture. Every rivalry. Every chance to make history.
-              Explore match dates, venues and timings throughout the ESCL
-              championship.
+              {t('Every fixture. Every rivalry. Every chance to make history.')}
+              {t('Explore match dates, venues and timings throughout the ESCL championship.')}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-200/80 sm:text-sm">
