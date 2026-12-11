@@ -152,7 +152,7 @@ function EmptyState({ title, description, action, onAction }) {
                     className="mt-5 inline-flex items-center gap-2 rounded-lg bg-orange-500 px-4 py-2.5 text-sm font-bold text-white hover:bg-orange-600"
                 >
                     <Plus size={16} />
-                    {action}
+                    {t(action)}
                 </button>
             )}
         </div>
@@ -183,13 +183,13 @@ function TextAreaField({ label, value, onChange, placeholder = '', rows = 3 }) {
     return (
         <label className="block">
             <span className="mb-2 block text-sm font-medium text-slate-300">
-                {label}
+                {t(label)}
             </span>
             <textarea
                 rows={rows}
                 value={value ?? ''}
                 onChange={(event) => onChange(event.target.value)}
-                placeholder={placeholder}
+                placeholder={t(placeholder)}
                 className="w-full resize-y rounded-xl border border-white/10 bg-[#0B1220] px-4 py-3 text-sm text-white outline-none placeholder:text-slate-600 focus:border-orange-500"
             />
         </label>
@@ -201,7 +201,7 @@ function SelectField({ label, value, onChange, options }) {
     return (
         <label className="block">
             <span className="mb-2 block text-sm font-medium text-slate-300">
-                {label}
+                {t(label)}
             </span>
             <select
                 value={value ?? ''}
