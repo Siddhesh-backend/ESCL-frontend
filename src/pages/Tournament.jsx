@@ -437,9 +437,7 @@ export default function Tournament() {
         .filter((match) => match.status === 'Upcoming')
         .slice(0, 2)
 
-    const standings = data.standings.filter(row => !row.tableType || row.tableType === 'OVERALL').sort(
-        (a, b) => Number(a.position || 0) - Number(b.position || 0)
-    )
+    const standings = visibleStandings
 
     const showSection = (tab) => {
         setActiveTab(tab)
@@ -741,15 +739,46 @@ export default function Tournament() {
                                     <SectionTitle
                                         eyebrow="Current standings"
                                         title="Points table"
-                                        description="Official league standings updated from tournament records."
+                                        description="Choose Overall, Group or Knockout to view the latest official standings."
                                     />
+                                    <div className="mb-5 grid gap-4 sm:grid-cols-2">
+                                        <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                                            Points Table
+                                            <select
+                                                value={selectedStage}
+                                                onChange={(event) => setSelectedStage(event.target.value)}
+                                                className="rounded-xl border border-white/10 bg-[#0b2038] px-4 py-3 text-sm font-semibold normal-case tracking-normal text-white outline-none transition focus:border-orange-400"
+                                            >
+                                                <option value="OVERALL">Overall</option>
+                                                <option value="GROUP">Group Stage</option>
+                                                <option value="KNOCKOUT">Knockout</option>
+                                            </select>
+                                        </label>
+                                        {selectedStage === 'GROUP' && (
+                                            <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                                                Select Group
+                                                <select
+                                                    value={activeGroupName}
+                                                    onChange={(event) => setSelectedGroupName(event.target.value)}
+                                                    disabled={groupNames.length === 0}
+                                                    className="rounded-xl border border-white/10 bg-[#0b2038] px-4 py-3 text-sm font-semibold normal-case tracking-normal text-white outline-none transition focus:border-orange-400 disabled:opacity-50"
+                                                >
+                                                    {groupNames.length > 0
+                                                        ? groupNames.map((name) => <option key={name} value={name}>{name}</option>)
+                                                        : <option value="">No groups available</option>}
+                                                </select>
+                                            </label>
+                                        )}
+                                    </div>
                                     {standings.length > 0 ? (
                                         <PointsTable standings={standings} />
                                     ) : (
                                         <EmptyState
                                             icon={Trophy}
                                             title="Points table not available"
-                                            text="Official standings will appear here once tournament points are added."
+                                            text={selectedStage === 'GROUP' && !groupNames.length
+                                                ? 'Group standings will appear here once groups are added.'
+                                                : 'Official standings for this category will appear here once they are published.'}
                                         />
                                     )}
                                     <div className="mt-4 text-right">
