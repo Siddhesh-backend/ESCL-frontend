@@ -10,8 +10,10 @@ import Modal from '../../components/Modal'
 import Loader from '../../components/Loader'
 import EmptyState from '../../components/EmptyState'
 import { useToast } from '../../context/ToastContext'
+import { usePreferences } from '../../context/PreferencesContext'
 
 export default function ManageContactMessages() {
+  const { t } = usePreferences()
   const { data, loading, error, refetch } = useFetch(
     () => contactService.getAll(),
     [],
@@ -99,15 +101,15 @@ export default function ManageContactMessages() {
         <div className="mb-7">
           <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-orange-400">
             <Mail size={15} />
-            Communication Center
+            {t('Communication Center')}
           </div>
 
           <h1 className="font-display text-2xl font-bold text-white sm:text-3xl">
-            Manage Contact Messages
+            {t('Manage Contact Messages')}
           </h1>
 
           <p className="mt-2 text-sm text-slate-400">
-            Review and manage messages submitted through the contact form.
+            {t('Review and manage messages submitted through the contact form.')}
           </p>
         </div>
 
@@ -115,7 +117,7 @@ export default function ManageContactMessages() {
         <div className="mb-5 rounded-2xl border border-[#243B53] bg-[#0B1B30] p-4">
           <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-200">
             <MessageSquare size={16} className="text-orange-400" />
-            Search Messages
+            {t('Search Messages')}
           </div>
 
           <SearchBox
@@ -130,17 +132,17 @@ export default function ManageContactMessages() {
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#243B53] bg-[#10243B] px-4 py-4 sm:px-5">
             <div>
               <h2 className="font-semibold text-white">
-                Contact Submissions
+                {t('Contact Submissions')}
               </h2>
               <p className="mt-1 text-xs text-slate-400">
-                Messages received from website visitors
+                {t('Messages received from website visitors')}
               </p>
             </div>
 
             {!loading && !error && (
               <span className="rounded-full border border-orange-500/20 bg-orange-500/10 px-3 py-1 text-xs font-semibold text-orange-300">
                 {filtered.length}{' '}
-                {filtered.length === 1 ? 'Message' : 'Messages'}
+                {t(filtered.length === 1 ? 'Message' : 'Messages')}
               </span>
             )}
           </div>
@@ -232,7 +234,7 @@ export default function ManageContactMessages() {
             <div>
               <p className="mb-2 font-semibold text-white">Message</p>
               <div className="whitespace-pre-wrap break-words rounded-xl border border-[#243B53] bg-[#061326] p-4 leading-6 text-slate-300">
-                {viewTarget.message || 'No message content provided.'}
+                {t(viewTarget.message || 'No message content provided.')}
               </div>
             </div>
 
@@ -241,7 +243,7 @@ export default function ManageContactMessages() {
                 variant="primary"
                 onClick={() => setViewTarget(null)}
               >
-                Close
+                {t('Close')}
               </Button>
             </div>
           </div>
@@ -274,11 +276,11 @@ export default function ManageContactMessages() {
         }
       >
         <p className="text-sm leading-6 text-slate-300">
-          Are you sure you want to delete the message from{' '}
+          {t('Are you sure you want to delete the message from')}{' '}
           <strong className="text-white">
             {deleteTarget?.name}
           </strong>
-          ? This action cannot be undone.
+          {t('? This action cannot be undone.')}
         </p>
       </Modal>
     </div>
