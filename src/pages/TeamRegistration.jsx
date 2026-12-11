@@ -507,10 +507,10 @@ export default function TeamRegistration() {
 
                                             <div>
                                                 <p className="text-sm font-bold text-white">
-                                                    Player {index + 1}
+                                                    {t('Player')} {index + 1}
                                                 </p>
                                                 <p className="text-xs text-slate-500">
-                                                    Squad member details
+                                                    {t('Squad member details')}
                                                 </p>
                                             </div>
                                         </div>
@@ -523,7 +523,7 @@ export default function TeamRegistration() {
                                                 className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-red-400 transition hover:bg-red-400/10"
                                             >
                                                 <Trash2 size={14} />
-                                                Remove
+                                                {t('Remove')}
                                             </button>
                                         )}
 
@@ -857,9 +857,7 @@ export default function TeamRegistration() {
                             />
 
                             <span className="text-sm leading-6 text-slate-300">
-                                I confirm that the information provided is accurate
-                                and agree to follow ESCL tournament rules and
-                                eligibility requirements.
+                                {t('I confirm that the information provided is accurate and agree to follow ESCL tournament rules and eligibility requirements.')}
                                 <span className="text-orange-400"> *</span>
                             </span>
                         </label>
@@ -901,7 +899,7 @@ export default function TeamRegistration() {
 
                 <footer className="mt-10 border-t border-slate-800/70 pt-6 text-center">
                     <p className="text-xs font-semibold tracking-wider text-slate-500">
-                        ESCL · ENGINEERING STUDENTS CRICKET LEAGUE
+                        {t('ESCL · ENGINEERING STUDENTS CRICKET LEAGUE')}
                     </p>
                     <p className="mt-2 text-[10px] text-slate-600">
                         {t('Play Together. Compete Together. Win Together.')}
