@@ -10,7 +10,7 @@ import {
   Activity,
   BarChart3,
   ShieldCheck,
-  {t('Refresh', 'रिफ्रेश')}Cw,
+  RefreshCw,
   Clock3,
 } from 'lucide-react'
 
@@ -23,27 +23,27 @@ import Loader from '../../components/Loader'
 import { useAuth } from '../../context/AuthContext'
 import { usePreferences } from '../../context/PreferencesContext'
 
-const MR = {
+const MARATHI = {
   'Registered Players': 'नोंदणीकृत खेळाडू', 'Total player profiles': 'एकूण खेळाडू प्रोफाइल',
   'Scheduled Matches': 'नियोजित सामने', 'Matches in the schedule': 'वेळापत्रकातील सामने',
   'Upcoming Series': 'आगामी मालिका', 'Published series': 'प्रकाशित मालिका',
   'Contact Messages': 'संपर्क संदेश', 'Messages received': 'प्राप्त झालेले संदेश',
   Total: 'एकूण', 'Analytics not connected yet': 'विश्लेषण अद्याप जोडलेले नाही',
   'Connect historical data to display accurate trends and visual reports here.': 'अचूक ट्रेंड आणि अहवाल पाहण्यासाठी ऐतिहासिक डेटा जोडा.',
-  '{t('ESCL Administration', 'ESCL प्रशासन')}': 'ESCL प्रशासन', '{t('Welcome back', 'पुन्हा स्वागत आहे')}': 'पुन्हा स्वागत आहे',
-  '{t('Monitor your league activity, registrations and upcoming cricket events from one place.', 'लीगची हालचाल, नोंदणी आणि आगामी क्रिकेट सामने एकाच ठिकाणी पाहा.')}': 'लीगची हालचाल, नोंदणी आणि आगामी क्रिकेट सामने एकाच ठिकाणी पाहा.',
-  {t('Refresh', 'रिफ्रेश')}: 'रिफ्रेश', '{t('League Overview', 'लीगचा आढावा')}': 'लीगचा आढावा',
-  '{t('Summary based on available ESCL records', 'उपलब्ध ESCL नोंदींवर आधारित सारांश')}': 'उपलब्ध ESCL नोंदींवर आधारित सारांश',
-  '{t('Admin overview', 'प्रशासकीय आढावा')}': 'प्रशासकीय आढावा', 'Some data could not be loaded. Failed sections are shown as unavailable; try {t('Refresh', 'रिफ्रेश')} to retry.': 'काही माहिती लोड झाली नाही. संबंधित विभाग उपलब्ध नाहीत; पुन्हा प्रयत्न करण्यासाठी रिफ्रेश करा.',
-  '{t('Analytics & Insights', 'विश्लेषण आणि माहिती')}': 'विश्लेषण आणि माहिती',
-  '{t('Visual reporting will be available when historical analytics data is connected.', 'ऐतिहासिक विश्लेषण डेटा जोडल्यानंतर दृश्य अहवाल उपलब्ध होतील.')}': 'ऐतिहासिक विश्लेषण डेटा जोडल्यानंतर दृश्य अहवाल उपलब्ध होतील.',
-  '{t('Registrations Over Time', 'कालावधीनुसार नोंदणी')}': 'कालावधीनुसार नोंदणी', '{t('Track player registration trends across the season.', 'संपूर्ण हंगामातील खेळाडू नोंदणीचा कल पाहा.')}': 'संपूर्ण हंगामातील खेळाडू नोंदणीचा कल पाहा.',
-  '{t('Points Table Movement', 'गुणतालिकेतील बदल')}': 'गुणतालिकेतील बदल', '{t('Follow team standings and performance over time.', 'संघांची क्रमवारी आणि कामगिरीतील बदल पाहा.')}': 'संघांची क्रमवारी आणि कामगिरीतील बदल पाहा.',
-  '{t('ESCL Admin Dashboard', 'ESCL प्रशासकीय डॅशबोर्ड')}': 'ESCL प्रशासकीय डॅशबोर्ड',
-  '{t('Statistics reflect the records currently returned by the services.', 'आकडेवारी सध्या सेवांकडून मिळालेल्या नोंदींवर आधारित आहे.')}': 'आकडेवारी सध्या सेवांकडून मिळालेल्या नोंदींवर आधारित आहे.'
+  'ESCL Administration': 'ESCL प्रशासन', 'Welcome back': 'पुन्हा स्वागत आहे',
+  'Monitor your league activity, registrations and upcoming cricket events from one place.': 'लीगची हालचाल, नोंदणी आणि आगामी क्रिकेट सामने एकाच ठिकाणी पाहा.',
+  Refresh: 'रिफ्रेश', 'League Overview': 'लीगचा आढावा',
+  'Summary based on available ESCL records': 'उपलब्ध ESCL नोंदींवर आधारित सारांश',
+  'Admin overview': 'प्रशासकीय आढावा',
+  'Some data could not be loaded. Failed sections are shown as unavailable; try Refresh to retry.': 'काही माहिती लोड झाली नाही. संबंधित विभाग उपलब्ध नाहीत; पुन्हा प्रयत्न करण्यासाठी रिफ्रेश करा.',
+  'Analytics & Insights': 'विश्लेषण आणि माहिती',
+  'Visual reporting will be available when historical analytics data is connected.': 'ऐतिहासिक विश्लेषण डेटा जोडल्यानंतर दृश्य अहवाल उपलब्ध होतील.',
+  'Registrations Over Time': 'कालावधीनुसार नोंदणी', 'Track player registration trends across the season.': 'संपूर्ण हंगामातील खेळाडू नोंदणीचा कल पाहा.',
+  'Points Table Movement': 'गुणतालिकेतील बदल', 'Follow team standings and performance over time.': 'संघांची क्रमवारी आणि कामगिरीतील बदल पाहा.',
+  'ESCL Admin Dashboard': 'ESCL प्रशासकीय डॅशबोर्ड',
+  'Statistics reflect the records currently returned by the services.': 'आकडेवारी सध्या सेवांकडून मिळालेल्या नोंदींवर आधारित आहे.'
 }
-
-function localize(text, t) { return t(text, MR[text] || text) }
+function localizeDashboard(value, t) { return t(value, MARATHI[value] || value) }
 
 const STAT_CONFIG = [
   {
@@ -105,10 +105,10 @@ function DashboardStat({ item, value }) {
         <div className="relative flex items-start justify-between gap-3">
           <div>
             <p className="text-sm font-medium text-slate-400">
-              {localize(item.label, t)}
+              {localizeDashboard(item.label, t)}
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              {localize(item.description, t)}
+              {localizeDashboard(item.description, t)}
             </p>
           </div>
 
@@ -126,7 +126,7 @@ function DashboardStat({ item, value }) {
 
           <span className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
             <Activity size={13} />
-            Total
+            {t('Total', 'एकूण')}
           </span>
         </div>
 
@@ -147,9 +147,9 @@ function AnalyticsPlaceholder({ icon: Icon, title, description }) {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h2 className="font-display text-lg font-bold text-white">
-            {title}
+            {localizeDashboard(title, t)}
           </h2>
-          <p className="mt-1 text-sm text-slate-400">{localize(description, t)}</p>
+          <p className="mt-1 text-sm text-slate-400">{localizeDashboard(description, t)}</p>
         </div>
 
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-orange-400">
@@ -163,11 +163,11 @@ function AnalyticsPlaceholder({ icon: Icon, title, description }) {
         </span>
 
         <p className="mt-4 text-sm font-semibold text-slate-300">
-          Analytics not connected yet
+          {t('Analytics not connected yet', 'विश्लेषण अद्याप जोडलेले नाही')}
         </p>
 
         <p className="mt-2 max-w-xs text-xs leading-5 text-slate-500">
-          Connect historical data to display accurate trends and visual reports here.
+          {t('Connect historical data to display accurate trends and visual reports here.', 'अचूक ट्रेंड आणि अहवाल पाहण्यासाठी ऐतिहासिक डेटा जोडा.')}
         </p>
       </div>
     </Card>
@@ -180,7 +180,7 @@ export default function Dashboard() {
   const [stats, setStats] = useState(null)
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState(false)
-  const [refreshKey, set{t('Refresh', 'रिफ्रेश')}Key] = useState(0)
+  const [refreshKey, setRefreshKey] = useState(0)
 
   useEffect(() => {
     let active = true
@@ -276,11 +276,11 @@ export default function Dashboard() {
 
             <button
               type="button"
-              onClick={() => set{t('Refresh', 'रिफ्रेश')}Key((key) => key + 1)}
+              onClick={() => setRefreshKey((key) => key + 1)}
               disabled={loading}
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-orange-400/25 bg-orange-500/10 px-4 py-3 text-sm font-semibold text-orange-300 transition hover:border-orange-400/50 hover:bg-orange-500/15 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <{t('Refresh', 'रिफ्रेश')}Cw
+              <RefreshCw
                 size={16}
                 className={loading ? 'animate-spin' : ''}
               />
@@ -320,7 +320,7 @@ export default function Dashboard() {
                   role="status"
                   className="mb-4 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3 text-sm leading-6 text-amber-200"
                 >
-                  Some data could not be loaded. Failed sections are shown as unavailable; try {t('Refresh', 'रिफ्रेश')} to retry.
+                  {t('Some data could not be loaded. Failed sections are shown as unavailable; try Refresh to retry.', 'काही माहिती लोड झाली नाही. संबंधित विभाग उपलब्ध नाहीत; पुन्हा प्रयत्न करण्यासाठी रिफ्रेश करा.')}
                 </div>
               )}
 
@@ -359,14 +359,14 @@ export default function Dashboard() {
             <div className="grid gap-5 xl:grid-cols-2">
               <AnalyticsPlaceholder
                 icon={TrendingUp}
-                title="{t('Registrations Over Time', 'कालावधीनुसार नोंदणी')}"
-                description="{t('Track player registration trends across the season.', 'संपूर्ण हंगामातील खेळाडू नोंदणीचा कल पाहा.')}"
+                title="Registrations Over Time"
+                description="Track player registration trends across the season."
               />
 
               <AnalyticsPlaceholder
                 icon={Trophy}
-                title="{t('Points Table Movement', 'गुणतालिकेतील बदल')}"
-                description="{t('Follow team standings and performance over time.', 'संघांची क्रमवारी आणि कामगिरीतील बदल पाहा.')}"
+                title="Points Table Movement"
+                description="Follow team standings and performance over time."
               />
             </div>
           </section>
