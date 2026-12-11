@@ -24,6 +24,7 @@ import {
 } from 'lucide-react'
 
 import api from '../../services/api'
+import { usePreferences } from '../../context/PreferencesContext'
 
 const SECTIONS = [
     { id: 'overview', label: 'Overview', icon: LayoutDashboard },
@@ -88,17 +89,18 @@ const EMPTY_DETAILS = {
 }
 
 function SectionHeading({ eyebrow, title, description, action, onAction }) {
+    const { t } = usePreferences()
     return (
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-500">
-                    {eyebrow}
+                    {t(eyebrow)}
                 </p>
                 <h1 className="mt-2 text-2xl font-extrabold text-white sm:text-3xl">
-                    {title}
+                    {t(title)}
                 </h1>
                 <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
-                    {description}
+                    {t(description)}
                 </p>
             </div>
 
@@ -109,7 +111,7 @@ function SectionHeading({ eyebrow, title, description, action, onAction }) {
                     className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-3 text-sm font-bold text-white transition hover:bg-orange-600"
                 >
                     <Plus size={17} />
-                    {action}
+                    {t(action)}
                 </button>
             )}
         </div>
@@ -117,13 +119,14 @@ function SectionHeading({ eyebrow, title, description, action, onAction }) {
 }
 
 function StatCard({ label, value, note, icon: Icon }) {
+    const { t } = usePreferences()
     return (
         <div className="rounded-2xl border border-white/10 bg-navy-900 p-5">
             <div className="flex items-start justify-between gap-3">
                 <div>
-                    <p className="text-sm text-slate-400">{label}</p>
+                    <p className="text-sm text-slate-400">{t(label)}</p>
                     <p className="mt-3 text-3xl font-extrabold text-white">{value}</p>
-                    <p className="mt-2 text-xs text-slate-500">{note}</p>
+                    <p className="mt-2 text-xs text-slate-500">{t(note)}</p>
                 </div>
                 <span className="rounded-xl bg-orange-500/10 p-3 text-orange-400">
                     <Icon size={21} />
@@ -134,12 +137,13 @@ function StatCard({ label, value, note, icon: Icon }) {
 }
 
 function EmptyState({ title, description, action, onAction }) {
+    const { t } = usePreferences()
     return (
         <div className="rounded-2xl border border-dashed border-white/15 bg-white/[0.02] px-5 py-12 text-center">
             <Trophy className="mx-auto text-orange-400" size={30} />
-            <h3 className="mt-4 font-bold text-white">{title}</h3>
+            <h3 className="mt-4 font-bold text-white">{t(title)}</h3>
             <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-400">
-                {description}
+                {t(description)}
             </p>
             {action && (
                 <button
@@ -156,17 +160,18 @@ function EmptyState({ title, description, action, onAction }) {
 }
 
 function Field({ label, value, onChange, placeholder = '', type = 'text', required = false }) {
+    const { t } = usePreferences()
     return (
         <label className="block">
             <span className="mb-2 block text-sm font-medium text-slate-300">
-                {label}
+                {t(label)}
             </span>
             <input
                 type={type}
                 required={required}
                 value={value ?? ''}
                 onChange={(event) => onChange(event.target.value)}
-                placeholder={placeholder}
+                placeholder={t(placeholder)}
                 className="w-full rounded-xl border border-white/10 bg-[#0B1220] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-orange-500"
             />
         </label>
@@ -174,6 +179,7 @@ function Field({ label, value, onChange, placeholder = '', type = 'text', requir
 }
 
 function TextAreaField({ label, value, onChange, placeholder = '', rows = 3 }) {
+    const { t } = usePreferences()
     return (
         <label className="block">
             <span className="mb-2 block text-sm font-medium text-slate-300">
@@ -191,6 +197,7 @@ function TextAreaField({ label, value, onChange, placeholder = '', rows = 3 }) {
 }
 
 function SelectField({ label, value, onChange, options }) {
+    const { t } = usePreferences()
     return (
         <label className="block">
             <span className="mb-2 block text-sm font-medium text-slate-300">
@@ -203,7 +210,7 @@ function SelectField({ label, value, onChange, options }) {
             >
                 {options.map((option) => (
                     <option key={option.value} value={option.value}>
-                        {option.label}
+                        {t(option.label)}
                     </option>
                 ))}
             </select>
@@ -212,6 +219,7 @@ function SelectField({ label, value, onChange, options }) {
 }
 
 function ActionButtons({ onEdit, onDelete }) {
+    const { t } = usePreferences()
     return (
         <div className="flex items-center gap-2">
             {onEdit && (
@@ -219,7 +227,7 @@ function ActionButtons({ onEdit, onDelete }) {
                     type="button"
                     onClick={onEdit}
                     className="rounded-lg p-2 text-orange-300 hover:bg-orange-500/10"
-                    title="Edit"
+                    title={t("Edit")}
                 >
                     <Pencil size={17} />
                 </button>
@@ -229,7 +237,7 @@ function ActionButtons({ onEdit, onDelete }) {
                     type="button"
                     onClick={onDelete}
                     className="rounded-lg p-2 text-red-300 hover:bg-red-500/10"
-                    title="Delete"
+                    title={t("Delete")}
                 >
                     <Trash2 size={17} />
                 </button>
@@ -239,6 +247,7 @@ function ActionButtons({ onEdit, onDelete }) {
 }
 
 export default function TournamentManagement() {
+    const { t } = usePreferences()
     const [activeSection, setActiveSection] = useState('overview')
     const [search, setSearch] = useState('')
     const [notice, setNotice] = useState('')
@@ -778,13 +787,13 @@ export default function TournamentManagement() {
                     <div>
                         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-orange-400">
                             <ShieldCheck size={15} />
-                            Administrator workspace
+                            {t('Administrator workspace')}
                         </div>
                         <h1 className="mt-3 text-2xl font-extrabold sm:text-3xl">
-                            Tournament Management
+                            {t('Tournament Management')}
                         </h1>
                         <p className="mt-2 text-sm text-slate-400">
-                            Manage tournament operations from one place.
+                            {t('Manage tournament operations from one place.')}
                         </p>
                     </div>
 
@@ -794,10 +803,10 @@ export default function TournamentManagement() {
                         </span>
                         <div>
                             <p className="font-bold">
-                                {activeTournament?.tournamentName || 'Tournament'}
+                                {activeTournament?.tournamentName || t('Tournament')}
                             </p>
                             <p className="mt-1 text-xs text-slate-400">
-                                {activeTournament?.startDate || 'Tournament Workspace'}
+                                {activeTournament?.startDate || t('Tournament Workspace')}
                             </p>
                         </div>
                     </div>
@@ -832,7 +841,7 @@ export default function TournamentManagement() {
                         className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-sm font-semibold text-slate-300 hover:border-orange-500/40 hover:text-white disabled:opacity-50"
                     >
                         <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
-                        {loading ? 'Loading...' : 'Refresh Data'}
+                        {loading ? t('Loading...') : t('Refresh Data')}
                     </button>
                 </div>
 
@@ -883,7 +892,7 @@ export default function TournamentManagement() {
                                     <div>
                                         <h2 className="text-lg font-bold">Recent Fixtures</h2>
                                         <p className="mt-1 text-sm text-slate-400">
-                                            Tournament match schedule
+                                            {t('Tournament match schedule')}
                                         </p>
                                     </div>
                                     <button
@@ -910,14 +919,14 @@ export default function TournamentManagement() {
                                                 </p>
                                             </div>
                                             <span className="w-fit rounded-full border border-orange-400/20 bg-orange-400/10 px-3 py-1 text-xs font-semibold text-orange-300">
-                                                {match.status}
+                                                {t(match.status)}
                                             </span>
                                         </div>
                                     ))}
 
                                     {matches.length === 0 && (
                                         <p className="py-8 text-center text-sm text-slate-400">
-                                            No fixtures available.
+                                            {t('No fixtures available.')}
                                         </p>
                                     )}
                                 </div>
@@ -926,7 +935,7 @@ export default function TournamentManagement() {
                             <section className="rounded-2xl border border-white/10 bg-navy-900 p-5 sm:p-6">
                                 <h2 className="text-lg font-bold">Quick Actions</h2>
                                 <p className="mt-1 text-sm text-slate-400">
-                                    Common tournament tasks
+                                    {t('Common tournament tasks')}
                                 </p>
 
                                 <div className="mt-5 space-y-3">
@@ -960,10 +969,10 @@ export default function TournamentManagement() {
                                 <div className="mt-5 rounded-xl bg-orange-500/10 p-4">
                                     <div className="flex items-center gap-2 text-sm font-bold text-orange-300">
                                         <TrendingUp size={17} />
-                                        Live backend data
+                                        {t('Live backend data')}
                                     </div>
                                     <p className="mt-2 text-xs leading-5 text-slate-400">
-                                        Dashboard information is loaded from the ESCL backend APIs.
+                                        {t('Dashboard information is loaded from the ESCL backend APIs.')}
                                     </p>
                                 </div>
                             </section>
@@ -1020,11 +1029,11 @@ export default function TournamentManagement() {
                                                     ₹{team.entryFee ?? 0}
                                                 </td>
                                                 <td className="px-5 py-4 text-slate-300">
-                                                    {team.paymentStatus || 'PENDING'}
+                                                    {t(team.paymentStatus || 'PENDING')}
                                                 </td>
                                                 <td className="px-5 py-4">
                                                     <span className="rounded-full bg-orange-500/10 px-3 py-1 text-xs font-semibold text-orange-300">
-                                                        {team.teamStatus || 'PENDING'}
+                                                        {t(team.teamStatus || 'PENDING')}
                                                     </span>
                                                 </td>
                                                 <td className="px-5 py-4">
@@ -1357,7 +1366,7 @@ export default function TournamentManagement() {
                                 <div>
                                     <h2 className="text-lg font-bold">Points Table</h2>
                                     <p className="mt-1 text-sm text-slate-400">
-                                        Manage tournament team standings.
+                                        {t('Manage tournament team standings.')}
                                     </p>
                                 </div>
 
@@ -1371,7 +1380,7 @@ export default function TournamentManagement() {
                                     className="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-3 text-sm font-bold hover:bg-orange-600"
                                 >
                                     <Plus size={17} />
-                                    Add Points Entry
+                                    {t('Add Points Entry')}
                                 </button>
                             </div>
 
