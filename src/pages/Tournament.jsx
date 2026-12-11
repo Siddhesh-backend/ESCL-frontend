@@ -437,7 +437,7 @@ export default function Tournament() {
         .filter((match) => match.status === 'Upcoming')
         .slice(0, 2)
 
-    const standings = [...data.standings].sort(
+    const standings = data.standings.filter(row => !row.tableType || row.tableType === 'OVERALL').sort(
         (a, b) => Number(a.position || 0) - Number(b.position || 0)
     )
 
