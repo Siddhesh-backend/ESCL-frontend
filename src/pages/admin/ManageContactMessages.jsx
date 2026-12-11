@@ -234,7 +234,7 @@ export default function ManageContactMessages() {
             <div>
               <p className="mb-2 font-semibold text-white">Message</p>
               <div className="whitespace-pre-wrap break-words rounded-xl border border-[#243B53] bg-[#061326] p-4 leading-6 text-slate-300">
-                {t(viewTarget.message || 'No message content provided.')}
+                {viewTarget.message || t('No message content provided.')}
               </div>
             </div>
 
