@@ -62,16 +62,70 @@ export default function ManagePointsTable() {
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleting, setDeleting] = useState(false)
 
-  const filtered = useMemo(() => {
-    const query = debouncedSearch.toLowerCase()
-    return (data || [])
-      .filter((row) => selectedTableType === 'OVERALL' || row.tableType === selectedTableType)
-      .filter((row) => selectedTableType !== 'GROUP' || row.groupName === activeGroupName)
-      .filter((row) => !query ||
-        row.teamName?.toLowerCase().includes(query) ||
-        row.groupName?.toLowerCase().includes(query))
+  const tableSections = useMemo(() => {
+    const query = debouncedSearch.trim().toLowerCase()
+    const matchesSearch = (row) => !query ||
+      row.teamName?.toLowerCase().includes(query) ||
+      row.groupName?.toLowerCase().includes(query)
+    const sortRows = (rows) => rows
+      .filter(matchesSearch)
       .sort((left, right) => Number(left.position || 0) - Number(right.position || 0))
+    const rows = data || []
+
+    if (selectedTableType === 'GROUP') {
+      return [{
+        key: 'group-selected',
+        title: `${activeGroupName || 'Group'} · Group Stage`,
+        description: 'Group stage standings',
+        data: sortRows(rows.filter((row) => row.tableType === 'GROUP' && row.groupName === activeGroupName)),
+      }]
+    }
+
+    if (selectedTableType === 'KNOCKOUT') {
+      return [{
+        key: 'knockout',
+        title: 'Knockout Stage',
+        description: 'Knockout standings',
+        data: sortRows(rows.filter((row) => row.tableType === 'KNOCKOUT')),
+      }]
+    }
+
+    const sections = []
+    const groupRows = rows.filter((row) => row.tableType === 'GROUP')
+    const availableGroups = [...new Set(groupRows.map((row) => row.groupName).filter(Boolean))].sort()
+    availableGroups.forEach((groupName) => {
+      sections.push({
+        key: `group-${groupName}`,
+        title: groupName,
+        description: 'Group stage standings',
+        data: sortRows(groupRows.filter((row) => row.groupName === groupName)),
+      })
+    })
+
+    const knockoutRows = sortRows(rows.filter((row) => row.tableType === 'KNOCKOUT'))
+    if (knockoutRows.length) {
+      sections.push({
+        key: 'knockout',
+        title: 'Knockout Stage',
+        description: 'Knockout standings',
+        data: knockoutRows,
+      })
+    }
+
+    const legacyRows = sortRows(rows.filter((row) => !row.tableType || row.tableType === 'OVERALL'))
+    if (legacyRows.length) {
+      sections.push({
+        key: 'legacy-overall',
+        title: 'Legacy Overall Records',
+        description: 'Existing overall records retained separately for reference',
+        data: legacyRows,
+      })
+    }
+
+    return sections
   }, [data, debouncedSearch, selectedTableType, activeGroupName])
+
+  const totalVisibleTeams = tableSections.reduce((total, section) => total + section.data.length, 0)
 
   function openCreate() {
     setEditingId(null)
@@ -226,7 +280,7 @@ export default function ManagePointsTable() {
         <div className="mb-5 rounded-2xl border border-[#243B53] bg-[#0B1B30] p-4 sm:p-5">
           <div className="mb-4">
             <h2 className="text-sm font-semibold text-white">Points Table View</h2>
-            <p className="mt-1 text-xs text-slate-400">Choose a category to manage its standings separately.</p>
+            <p className="mt-1 text-xs text-slate-400">View Group Stage and Knockout standings in separate sections, or filter one category.</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
@@ -236,7 +290,7 @@ export default function ManagePointsTable() {
                 onChange={(event) => setSelectedTableType(event.target.value)}
                 className="w-full rounded-xl border border-[#30445C] bg-[#08182b] px-4 py-3 text-sm font-semibold normal-case tracking-normal text-white outline-none transition focus:border-orange-500"
               >
-                <option value="OVERALL">Overall Points Table</option>
+                <option value="OVERALL">All Tables</option>
                 <option value="GROUP">Group Stage</option>
                 <option value="KNOCKOUT">Knockout</option>
               </select>
@@ -267,14 +321,14 @@ export default function ManagePointsTable() {
           <div className="flex items-center justify-between gap-3 border-b border-[#243B53] bg-[#10243B] px-4 py-4 sm:px-5">
             <div>
               <h2 className="font-semibold text-white">
-                {selectedTableType === 'GROUP' ? `${activeGroupName || 'Group'} Standings` : selectedTableType === 'KNOCKOUT' ? 'Knockout Standings' : 'All Points Tables'}
+                {selectedTableType === 'GROUP' ? `${activeGroupName || 'Group'} Standings` : selectedTableType === 'KNOCKOUT' ? 'Knockout Standings' : 'Tournament Standings'}
               </h2>
-              <p className="mt-1 text-xs text-slate-400">{selectedTableType === 'OVERALL' ? 'Group Stage and Knockout standings are shown together, with their categories clearly labelled.' : 'Showing only the selected points table category.'}</p>
+              <p className="mt-1 text-xs text-slate-400">{selectedTableType === 'OVERALL' ? 'Each group and the knockout stage has its own clearly separated table.' : 'Showing only the selected points table category.'}</p>
             </div>
 
             {!loading && !error && (
               <span className="rounded-full border border-orange-500/20 bg-orange-500/10 px-3 py-1 text-xs font-semibold text-orange-300">
-                {filtered.length} {filtered.length === 1 ? 'Team' : 'Teams'}
+                {totalVisibleTeams} {totalVisibleTeams === 1 ? 'Team' : 'Teams'}
               </span>
             )}
           </div>
@@ -289,22 +343,38 @@ export default function ManagePointsTable() {
               />
             )}
 
-            {!loading && !error && (
-              <Table
-                columns={columns}
-                data={filtered}
-                emptyMessage="No standings found."
-              />
+            {!loading && !error && tableSections.length > 0 && (
+              <div className="space-y-6">
+                {tableSections.map((section, index) => (
+                  <section key={section.key} className="overflow-hidden rounded-xl border border-[#30445C] bg-[#08182b]/70">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#30445C] bg-[#10243B] px-4 py-3">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="font-semibold text-white">{section.title}</h3>
+                          {section.key.startsWith('group-') && <span className="rounded-full border border-sky-400/20 bg-sky-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-300">Group Stage</span>}
+                          {section.key === 'knockout' && <span className="rounded-full border border-orange-400/20 bg-orange-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-orange-300">Knockout</span>}
+                          {section.key === 'legacy-overall' && <span className="rounded-full border border-slate-400/20 bg-slate-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">Legacy</span>}
+                        </div>
+                        <p className="mt-1 text-xs text-slate-400">{section.description}</p>
+                      </div>
+                      <span className="rounded-full border border-[#30445C] bg-[#0B1B30] px-3 py-1 text-xs font-semibold text-slate-300">
+                        {section.data.length} {section.data.length === 1 ? 'Team' : 'Teams'}
+                      </span>
+                    </div>
+                    <div className="p-2 sm:p-3">
+                      <Table columns={columns} data={section.data} emptyMessage="No standings found." />
+                    </div>
+                  </section>
+                ))}
+              </div>
             )}
 
-            {!loading && !error && filtered.length === 0 && (
-              <div className="mt-4">
-                <EmptyState
-                  icon={Trophy}
-                  title="No standings yet"
-                  description="Add the first team standing."
-                />
-              </div>
+            {!loading && !error && tableSections.length === 0 && (
+              <EmptyState
+                icon={Trophy}
+                title="No standings in this view"
+                description={debouncedSearch ? 'Try a different team or group name.' : 'Add standings to display them here.'}
+              />
             )}
           </div>
         </div>
