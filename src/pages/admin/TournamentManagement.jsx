@@ -1043,14 +1043,14 @@ export default function TournamentManagement() {
                                                             onClick={() => updateTeamStatus(team.id, 'APPROVED')}
                                                             className="rounded-lg bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20"
                                                         >
-                                                            Approve
+                                                            {t('Approve')}
                                                         </button>
                                                         <button
                                                             type="button"
                                                             onClick={() => updateTeamStatus(team.id, 'REJECTED')}
                                                             className="rounded-lg bg-red-500/10 px-3 py-2 text-xs font-bold text-red-300 hover:bg-red-500/20"
                                                         >
-                                                            Reject
+                                                            {t('Reject')}
                                                         </button>
                                                     </div>
                                                 </td>
@@ -1062,7 +1062,7 @@ export default function TournamentManagement() {
 
                             {filteredTeams.length === 0 && (
                                 <p className="p-8 text-center text-sm text-slate-400">
-                                    No team registrations found.
+                                    {t('No team registrations found.')}
                                 </p>
                             )}
                         </div>
@@ -1177,7 +1177,7 @@ export default function TournamentManagement() {
                                             {match.seriesName}
                                         </span>
                                         <span className="text-xs text-slate-400">
-                                            {match.status}
+                                            {t(match.status)}
                                         </span>
                                     </div>
 
@@ -1195,7 +1195,7 @@ export default function TournamentManagement() {
                                             {match.venue}, {match.city}
                                         </p>
                                         <p className="text-xs text-slate-500">
-                                            GMT: {match.gmtTime} · Local: {match.localTime}
+                                            {t('GMT:')} {match.gmtTime} · {t('Local:')} {match.localTime}
                                         </p>
                                     </div>
 
@@ -1331,7 +1331,7 @@ export default function TournamentManagement() {
                                                 {result.team1Score} - {result.team2Score}
                                             </p>
                                             <p className="mt-1 text-xs text-emerald-300">
-                                                Winner: {result.winner || 'Not specified'}
+                                                {t('Winner:')} {result.winner || t('Not specified')}
                                             </p>
                                         </div>
                                     </div>
@@ -1458,7 +1458,7 @@ export default function TournamentManagement() {
 
                                 {pointsTable.length === 0 && (
                                     <p className="p-8 text-center text-sm text-slate-400">
-                                        No points table entries available.
+                                        {t('No points table entries available.')}
                                     </p>
                                 )}
                             </div>
@@ -1496,12 +1496,12 @@ export default function TournamentManagement() {
                                     </p>
 
                                     <div className="mt-4 space-y-2 text-sm text-slate-400">
-                                        <p>Contact: {sponsor.contactFullName}</p>
-                                        <p>Email: {sponsor.businessEmail}</p>
-                                        <p>Mobile: {sponsor.mobileNumber}</p>
-                                        <p>Category: {sponsor.sponsorshipCategory}</p>
-                                        <p>Budget: {sponsor.budgetRange}</p>
-                                        <p>Contribution: {sponsor.contributionType}</p>
+                                        <p>{t('Contact:')} {sponsor.contactFullName}</p>
+                                        <p>{t('Email:')} {sponsor.businessEmail}</p>
+                                        <p>{t('Mobile:')} {sponsor.mobileNumber}</p>
+                                        <p>{t('Category:')} {t(sponsor.sponsorshipCategory)}</p>
+                                        <p>{t('Budget:')} {t(sponsor.budgetRange)}</p>
+                                        <p>{t('Contribution:')} {t(sponsor.contributionType)}</p>
                                     </div>
 
                                     {sponsor.website && (
@@ -1808,7 +1808,7 @@ export default function TournamentManagement() {
                                     {item.rules && (
                                         <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.02] p-4">
                                             <h3 className="font-bold text-orange-300">
-                                                Rules & Regulations
+                                                {t('Rules & Regulations')}
                                             </h3>
                                             <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-slate-400">
                                                 {item.rules}
@@ -1831,10 +1831,10 @@ export default function TournamentManagement() {
                         <div className="rounded-2xl border border-white/10 bg-navy-900 p-5">
                             <div className="flex items-center gap-2 text-sm font-bold text-orange-300">
                                 <Film size={18} />
-                                Tournament Videos
+                                {t('Tournament Videos')}
                             </div>
                             <p className="mt-2 text-sm leading-6 text-slate-400">
-                                Video management is available in the Highlights section. Videos added there are stored in the Tournament Media module and displayed together in Highlights.
+                                {t('Video management is available in the Highlights section. Videos added there are stored in the Tournament Media module and displayed together in Highlights.')}
                             </p>
                             <button
                                 type="button"
