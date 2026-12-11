@@ -542,7 +542,7 @@ export default function Tournament() {
                                         {tournamentName}
                                     </h2>
                                     <p className="mt-1 text-sm text-slate-300/65">
-                                        Engineering Students Cricket League
+                                        {t('Engineering Students Cricket League')}
                                     </p>
                                 </div>
                             </div>
@@ -561,7 +561,7 @@ export default function Tournament() {
                                 <InfoRow
                                     icon={ShieldCheck}
                                     label="Tournament"
-                                    value="Official Tournament"
+                                    value={t('Official Tournament')}
                                 />
                             </div>
                         </GlassCard>
@@ -599,7 +599,7 @@ export default function Tournament() {
                                     {loading ? '—' : value}
                                 </p>
                                 <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-slate-300/55 sm:text-xs">
-                                    {label}
+                                    {t(label)}
                                 </p>
                             </div>
                         ))}
@@ -718,7 +718,7 @@ export default function Tournament() {
                                             onClick={() => showSection('Fixtures & Results')}
                                             className="mb-6 inline-flex items-center gap-1 text-sm font-bold text-orange-400 transition hover:text-orange-300"
                                         >
-                                            All fixtures <ChevronRight size={16} />
+                                            {t('All fixtures')} <ChevronRight size={16} />
                                         </button>
                                     </div>
 
@@ -745,7 +745,7 @@ export default function Tournament() {
                                     />
                                     <div className="mb-5 grid gap-4 sm:grid-cols-2">
                                         <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-                                            Points Table
+                                            {t('Points Table')}
                                             <select
                                                 value={selectedStage}
                                                 onChange={(event) => setSelectedStage(event.target.value)}
@@ -878,7 +878,7 @@ export default function Tournament() {
                                 <div className="mb-5 flex flex-wrap gap-2">
                                     {['All', 'Upcoming', 'Completed'].map((filter) => (
                                         <button
-                                            key={filter}
+                                            key={t(filter)}
                                             onClick={() => setMatchFilter(filter)}
                                             className={`rounded-xl px-4 py-2.5 text-sm font-bold transition ${matchFilter === filter
                                                     ? 'bg-orange-500 text-white'
@@ -917,8 +917,8 @@ export default function Tournament() {
                                         {t('Select Points Table')}
                                         <select value={selectedStage} onChange={e => setSelectedStage(e.target.value)} className="rounded-xl border border-white/10 bg-[#0b2038] px-4 py-3 text-sm font-semibold text-white outline-none focus:border-orange-400">
                                             
-                                            <option value="GROUP">Group Stage</option>
-                                            <option value="KNOCKOUT">Knockout</option>
+                                            <option value="GROUP">{t('Group Stage')}</option>
+                                            <option value="KNOCKOUT">{t('Knockout')}</option>
                                         </select>
                                     </label>
                                     {selectedStage === 'GROUP' && groupNames.length > 0 && (
@@ -1024,7 +1024,7 @@ export default function Tournament() {
                                                                 rel="noreferrer"
                                                                 className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-orange-400 hover:text-orange-300"
                                                             >
-                                                                Watch on YouTube
+                                                                {t('Watch on YouTube')}
                                                                 <ExternalLink size={15} />
                                                             </a>
                                                         )}
@@ -1052,13 +1052,13 @@ export default function Tournament() {
                     <div className="pointer-events-none absolute -right-10 -top-20 -z-10 h-60 w-60 rounded-full bg-orange-500/10 blur-[80px]" />
                     <div>
                         <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-400">
-                            Be part of the league
+                            {t('Be part of the league')}
                         </p>
                         <h2 className="mt-2 font-display text-2xl font-extrabold text-[#f1eee7] sm:text-3xl">
-                            Ready to play or partner with us?
+                            {t('Ready to play or partner with us?')}
                         </h2>
                         <p className="mt-2 max-w-xl text-sm leading-6 text-slate-300/65">
-                            Explore registration options and become part of the ESCL community.
+                            {t('Explore registration options and become part of the ESCL community.')}
                         </p>
                     </div>
                     <div className="flex flex-wrap gap-3">
