@@ -480,7 +480,7 @@ export default function Tournament() {
                             {t('Home')}
                         </Link>
                         <ChevronRight size={14} />
-                        <span className="text-orange-400">Tournament</span>
+                        <span className="text-orange-400">{t("Tournament")}</span>
                     </div>
 
                     <div className="mt-8 grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
@@ -788,7 +788,7 @@ export default function Tournament() {
                                             onClick={() => showSection('Points Table')}
                                             className="inline-flex items-center gap-1 text-sm font-bold text-orange-400 hover:text-orange-300"
                                         >
-                                            Full points table <ChevronRight size={16} />
+                                            {t('Full points table')} <ChevronRight size={16} />
                                         </button>
                                     </div>
                                 </StadiumSection>
@@ -923,7 +923,7 @@ export default function Tournament() {
                                     </label>
                                     {selectedStage === 'GROUP' && groupNames.length > 0 && (
                                         <label className="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-                                            Select Group
+                                            {t('Select Group')}
                                             <select value={activeGroupName} onChange={e => setSelectedGroupName(e.target.value)} className="rounded-xl border border-white/10 bg-[#0b2038] px-4 py-3 text-sm font-semibold text-white outline-none focus:border-orange-400">
                                                 {groupNames.map(name => <option key={name} value={name}>{name}</option>)}
                                             </select>
@@ -933,7 +933,7 @@ export default function Tournament() {
                                 {visibleStandings.length > 0
                                     ? <PointsTable standings={visibleStandings} />
                                     : <EmptyState icon={Trophy} title="No points table available" text="The administrator's points table entries will appear here once created." />}
-                                <p className="mt-4 text-xs text-slate-300/45">P: Played · W: Won · L: Lost · T: Tie · NR: No Result · Pts: Points · NRR: Net Run Rate</p>
+                                <p className="mt-4 text-xs text-slate-300/45">{t("P: Played · W: Won · L: Lost · T: Tie · NR: No Result · Pts: Points · NRR: Net Run Rate")}</p>
                             </StadiumSection>
                         )}
 
@@ -959,7 +959,7 @@ export default function Tournament() {
                                         to="/sponsor-registration"
                                         className="mt-5 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-400"
                                     >
-                                        Become a sponsor <ChevronRight size={17} />
+                                        {t('Become a sponsor')} <ChevronRight size={17} />
                                     </Link>
                                 </div>
                             </>
@@ -1066,13 +1066,13 @@ export default function Tournament() {
                             to="/team-registration"
                             className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-4 py-3 text-sm font-bold text-white transition hover:bg-orange-400"
                         >
-                            Register your team <ChevronRight size={16} />
+                            {t('Register your team')} <ChevronRight size={16} />
                         </Link>
                         <Link
                             to="/sponsor-registration"
                             className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-3 text-sm font-bold text-[#f1eee7] transition hover:border-orange-400/30 hover:bg-white/5"
                         >
-                            Become a sponsor <ChevronRight size={16} />
+                            {t('Become a sponsor')} <ChevronRight size={16} />
                         </Link>
                     </div>
                 </div>
