@@ -1428,3 +1428,67 @@ html[data-theme="light"] .escl-stadium-section .escl-card [class*="border-white/
   border-color: rgb(203 213 225 / 35%) !important;
 }
 
+
+
+/* ================================================
+   ESCL LIGHT THEME — GLOBAL TEXT CONTRAST SAFEGUARD
+   Keep cinematic stadium panels dark; make every
+   text tier readable in light mode across the site.
+================================================ */
+html[data-theme="light"] body {
+  color: #24364d;
+}
+
+/* Regular/light surfaces: replace pale slate text with accessible dark tones. */
+html[data-theme="light"] body :is(p, span, label, small, li, td, th, dt, dd, a, button, h1, h2, h3, h4, h5, h6):not(.escl-stadium-section *):not(.escl-hero-background *)[class~="text-slate-100"],
+html[data-theme="light"] body :is(p, span, label, small, li, td, th, dt, dd, a, button, h1, h2, h3, h4, h5, h6):not(.escl-stadium-section *):not(.escl-hero-background *)[class~="text-slate-200"] {
+  color: #24364d !important;
+}
+html[data-theme="light"] body :is(p, span, label, small, li, td, th, dt, dd, a, button):not(.escl-stadium-section *):not(.escl-hero-background *)[class~="text-slate-300"],
+html[data-theme="light"] body :is(p, span, label, small, li, td, th, dt, dd, a, button):not(.escl-stadium-section *):not(.escl-hero-background *)[class~="text-slate-400"],
+html[data-theme="light"] body :is(p, span, label, small, li, td, th, dt, dd, a, button):not(.escl-stadium-section *):not(.escl-hero-background *)[class~="text-slate-500"] {
+  color: #53647a !important;
+}
+html[data-theme="light"] body :is(p, span, label, small, li, td, th, dt, dd):not(.escl-stadium-section *):not(.escl-hero-background *)[class~="text-gray-400"],
+html[data-theme="light"] body :is(p, span, label, small, li, td, th, dt, dd):not(.escl-stadium-section *):not(.escl-hero-background *)[class~="text-gray-500"] {
+  color: #53647a !important;
+}
+
+/* Cinematic stadium sections intentionally retain their dark navy canvas.
+   Force strong foreground contrast for headings, descriptions and card content. */
+html[data-theme="light"] .escl-stadium-section,
+html[data-theme="light"] .escl-hero-background {
+  color: #f5f1e8 !important;
+}
+html[data-theme="light"] .escl-stadium-section :is(h1, h2, h3, h4, h5, h6),
+html[data-theme="light"] .escl-hero-background :is(h1, h2, h3, h4, h5, h6) {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #ffffff;
+}
+html[data-theme="light"] .escl-stadium-section :is(p, span, label, small, li, time, strong, a),
+html[data-theme="light"] .escl-hero-background :is(p, span, label, small, li, time, strong, a) {
+  color: #e2eaf4 !important;
+  opacity: 1 !important;
+}
+html[data-theme="light"] .escl-stadium-section :is(.text-orange-200, .text-orange-300, .text-orange-400, .text-orange-500),
+html[data-theme="light"] .escl-hero-background :is(.text-orange-200, .text-orange-300, .text-orange-400, .text-orange-500) {
+  color: #fdba74 !important;
+}
+html[data-theme="light"] .escl-stadium-section :is(input, textarea, select, option, button),
+html[data-theme="light"] .escl-hero-background :is(input, textarea, select, option, button) {
+  opacity: 1;
+}
+html[data-theme="light"] .escl-stadium-section .escl-card {
+  background-color: rgb(7 20 38 / 94%) !important;
+  color: #f5f1e8 !important;
+}
+html[data-theme="light"] .escl-stadium-section .escl-card :is(p, span, label, small, time, strong, a) {
+  color: #e2eaf4 !important;
+}
+html[data-theme="light"] .escl-stadium-section .escl-card h1,
+html[data-theme="light"] .escl-stadium-section .escl-card h2,
+html[data-theme="light"] .escl-stadium-section .escl-card h3,
+html[data-theme="light"] .escl-stadium-section .escl-card h4 {
+  color: #ffffff !important;
+}
