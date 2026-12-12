@@ -4,14 +4,14 @@ import MARATHI_TRANSLATIONS from '../i18n/marathi'
 const PreferencesContext = createContext(null)
 
 export function PreferencesProvider({ children }) {
-  const [theme, setTheme] = useState(() => localStorage.getItem('escl-theme') || 'dark')
   const [language, setLanguage] = useState(() => localStorage.getItem('escl-language') || 'en')
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    document.documentElement.style.colorScheme = theme
-    localStorage.setItem('escl-theme', theme)
-  }, [theme])
+    // ESCL now uses the original dark theme site-wide.
+    document.documentElement.dataset.theme = 'dark'
+    document.documentElement.style.colorScheme = 'dark'
+    localStorage.setItem('escl-theme', 'dark')
+  }, [])
 
   useEffect(() => {
     document.documentElement.lang = language === 'mr' ? 'mr' : 'en'
@@ -19,13 +19,10 @@ export function PreferencesProvider({ children }) {
   }, [language])
 
   const value = useMemo(() => ({
-    theme,
     language,
-    setTheme,
     setLanguage,
-    toggleTheme: () => setTheme((current) => current === 'dark' ? 'light' : 'dark'),
     t: (english, marathi) => language === 'mr' ? (marathi || MARATHI_TRANSLATIONS[english] || english) : english,
-  }), [theme, language])
+  }), [language])
 
   return <PreferencesContext.Provider value={value}>{children}</PreferencesContext.Provider>
 }
