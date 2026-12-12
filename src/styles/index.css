@@ -1381,8 +1381,6 @@ html[data-theme="light"] header nav a:hover,
 html[data-theme="light"] header nav a[aria-current="page"] {
   color: #e85d25 !important;
 }
-
-
 /* Light-theme contrast correction for photographic stadium sections */
 html[data-theme="light"] .escl-stadium-section {
   color: #f5f1e8 !important;
@@ -1429,3 +1427,4 @@ html[data-theme="light"] .escl-stadium-section [class*="text-orange-"] {
 html[data-theme="light"] .escl-stadium-section .escl-card [class*="border-white/"] {
   border-color: rgb(203 213 225 / 35%) !important;
 }
+
